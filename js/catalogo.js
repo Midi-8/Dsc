@@ -1,220 +1,189 @@
 /**
- * DSC (Domingos Silva & Cunha, Lda.)
- * Filtros de Catálogo & Modal de Ficha Técnica (100% Português)
+ * DSC — Domingos Silva & Cunha, Lda.
+ * Catálogo de Produtos
  */
 
-const DSC_SPECS = {
-  "DSC-T550-COM": {
-    ref: "DSC-T550-COM",
-    gsm: "550 g/m²",
-    title: "Toalha Turco Algodão Penteado",
-    comp: "100% Algodão Penteado Long-Staple",
-    yarn: "Ne 16/1 Ring Spun",
-    loop: "Dupla laçada reforçada 4.5mm",
-    absorb: "< 3.5 segundos (DIN 53923)",
-    wash: "Lavagem a 60°C / Secagem industrial",
-    cert: "OEKO-TEX Standard 100 Classe I",
-    btnSample: "Solicitar Amostra Deste Artigo →",
-    btnClose: "Fechar"
+const DSC_PRODUCTS = [
+  {
+    id: 'banho-essencial',
+    category: 'banho',
+    categoryLabel: 'Toalhas de Banho',
+    name: 'Toalhas de Banho Clássicas',
+    subtitle: 'Felpo de algodão macio e absorvente para uso diário.',
+    description: 'Toalhas de banho confecionadas com bainhas duplas cuidadas e toque equilibrado, preparadas para retalho, lar e coleções de marca própria.',
+    image: '../assets/folded_towels.png',
+    use: 'Lar, Retalho e Marca Própria',
+    finish: 'Bainha dupla · Etiquetagem à medida',
+    custom: 'Cores, medidas, bordado e embalagem'
   },
-  "DSC-T700-HT": {
-    ref: "DSC-T700-HT",
-    gsm: "700 g/m²",
-    title: "Toalha Linha Heavy Contract",
-    comp: "100% Algodão Cardado Retorcido",
-    yarn: "Ne 24/2 Fio Duplo",
-    loop: "Laçada curta compacta anti-desfiamento",
-    absorb: "< 4.0 segundos (DIN 53923)",
-    wash: "Lavagem intensiva a 90°C e cloro-resistente",
-    cert: "OEKO-TEX Standard 100 / ISO 9001",
-    btnSample: "Solicitar Amostra Deste Artigo →",
-    btnClose: "Fechar"
+  {
+    id: 'banho-hotelaria',
+    category: 'banho',
+    categoryLabel: 'Toalhas de Banho',
+    name: 'Linha Hotelaria',
+    subtitle: 'Atoalhado encorpado desenvolvido para lavagens frequentes.',
+    description: 'Concebida para responder às exigências de hotelaria e alojamento, unindo conforto no toque com costuras reforçadas e estabilidade dimensional.',
+    image: '../assets/terry_macro.png',
+    use: 'Hotelaria, Spas e Alojamento',
+    finish: 'Costuras reforçadas · Alta durabilidade',
+    custom: 'Personalização com logótipo ou etiqueta'
   },
-  "DSC-W420-ECO": {
-    ref: "DSC-W420-ECO",
-    gsm: "420 g/m²",
-    title: "Toalha Ninho de Abelha (Waffle)",
-    comp: "80% Algodão Orgânico GOTS / 20% Linho Europeu",
-    yarn: "Ne 20/2 Urdidura e Trama",
-    loop: "Estrutura Honeycomb 3D aerada",
-    absorb: "< 2.0 segundos (DIN 53923)",
-    wash: "Lavagem suave a 40°C / Secagem rápida ao ar",
-    cert: "GOTS & OEKO-TEX Standard 100",
-    btnSample: "Solicitar Amostra Deste Artigo →",
-    btnClose: "Fechar"
+  {
+    id: 'banho-leve',
+    category: 'banho',
+    categoryLabel: 'Toalhas de Banho',
+    name: 'Felpo Volumoso',
+    subtitle: 'Toque leve e esponjoso com secagem prática.',
+    description: 'Atoalhado de elevada suavidade para coleções residenciais e boutiques que privilegiam leveza, volume e apresentação discreta.',
+    image: '../assets/zero_twist.jpg',
+    use: 'Boutiques e Uso Residencial',
+    finish: 'Acabamento macio · Paleta neutra',
+    custom: 'Conjuntos de rosto, mão, banho e lençol'
   },
-  "DSC-Z600-PL": {
-    ref: "DSC-Z600-PL",
-    gsm: "600 g/m²",
-    title: "Toalha Turco Zero-Twist Premium",
-    comp: "100% Algodão Egípcio Nobre",
-    yarn: "Zero-Twist com dissolução de PVA",
-    loop: "Laçada aberta ultra volumosa",
-    absorb: "< 2.5 segundos (DIN 53923)",
-    wash: "Lavagem a 40°C com amaciador moderado",
-    cert: "OEKO-TEX Standard 100 Classe I",
-    btnSample: "Solicitar Amostra Deste Artigo →",
-    btnClose: "Fechar"
+  {
+    id: 'roupao-spa',
+    category: 'roupoes',
+    categoryLabel: 'Roupões',
+    name: 'Roupões de Banho',
+    subtitle: 'Confeção cuidada em felpo ou ninho de abelha.',
+    description: 'Roupões com gola xaile ou quimono, bolsos aplicados e cinto integrado, confecionados com atenção ao cair da peça e ao conforto.',
+    image: '../assets/spa_bathrobe.jpg',
+    use: 'Lar, Spas e Hotelaria',
+    finish: 'Gola xaile ou quimono · Costuras limpas',
+    custom: 'Tamanhos S a XXL · Bordado opcional'
   },
-  "DSC-M950-HT": {
-    ref: "DSC-M950-HT",
-    gsm: "950 g/m²",
-    title: "Tapete de Banho Pé de Hotel Greca",
-    comp: "100% Algodão Puro 2-Ply",
-    yarn: "Ne 20/2 Urdidura e Trama",
-    loop: "Laçada compactada anti-deslizamento",
-    absorb: "< 3.0 segundos (DIN 53923)",
-    wash: "Lavável a 95°C / Apto para calandra industrial",
-    cert: "OEKO-TEX Standard 100 / ISO 9001",
-    btnSample: "Solicitar Amostra Deste Artigo →",
-    btnClose: "Fechar"
+  {
+    id: 'praia-verao',
+    category: 'praia',
+    categoryLabel: 'Toalhas de Praia',
+    name: 'Toalhas de Praia',
+    subtitle: 'Texturas leves e resistentes para exterior e lazer.',
+    description: 'Toalhas de praia pensadas para coleções sazonais e resorts, com dimensões generosas, secagem rápida e boa resistência ao uso exterior.',
+    image: '../assets/ribbed_towel.jpg',
+    use: 'Praia, Piscina e Resorts',
+    finish: 'Bainhas lisas ou franjas · Texturas caneladas',
+    custom: 'Dimensões personalizadas · Marca própria'
   },
-  "DSC-R850-SPA": {
-    ref: "DSC-R850-SPA",
-    gsm: "450 g/m²",
-    title: "Roupão Velour Gola Xale Spa Luxury",
-    comp: "100% Algodão Penteado de Fibra Nobre",
-    yarn: "Dual-Face: Veludo tosquiado exterior / Turco interior",
-    loop: "Gola xale com reforço de entretela macia",
-    absorb: "Absorção imediata e retenção térmica",
-    wash: "Lavagem industrial a 60°C",
-    cert: "OEKO-TEX Standard 100 Classe I",
-    btnSample: "Solicitar Amostra Deste Artigo →",
-    btnClose: "Fechar"
+  {
+    id: 'mesa-derivados',
+    category: 'mesa',
+    categoryLabel: 'Mesa & Derivados',
+    name: 'Toalhas de Mesa & Derivados',
+    subtitle: 'Têxteis de mesa e artigos derivados confecionados à medida.',
+    description: 'Toalhas de mesa, guardanapos e artigos têxteis derivados com acabamento cuidado nos cantos e bainhas, adaptados a uso doméstico ou restauração.',
+    image: '../assets/waffle_towel.jpg',
+    use: 'Lar, Decoração e Restauração',
+    finish: 'Canto mitrado ou bainha fina',
+    custom: 'Medidas especiais por encomenda'
   },
-  "DSC-J500-RIB": {
-    ref: "DSC-J500-RIB",
-    gsm: "500 g/m²",
-    title: "Toalha Canelada Puro Algodão & Linho",
-    comp: "90% Algodão Nobre / 10% Fio de Linho Europeu",
-    yarn: "Ne 16/1 Penteado + Linho Nm 26",
-    loop: "Canelado estruturado anti-achatamento",
-    absorb: "< 3.0 segundos (DIN 53923)",
-    wash: "Lavagem a 60°C / Secagem standard",
-    cert: "OEKO-TEX Standard 100 / European Flax",
-    btnSample: "Solicitar Amostra Deste Artigo →",
-    btnClose: "Fechar"
-  },
-  "DSC-P480-JAC": {
-    ref: "DSC-P480-JAC",
-    gsm: "480 g/m²",
-    title: "Piquet Favo Triplo Relevo Alto",
-    comp: "100% Algodão Orgânico Certificado GOTS",
-    yarn: "Ne 24/2 Algodão Orgânico Penteado",
-    loop: "Padrão alveolar triplo de alta profundidade",
-    absorb: "< 2.2 segundos (DIN 53923)",
-    wash: "Lavagem a 60°C / Não necessita engomagem",
-    cert: "GOTS & OEKO-TEX Standard 100",
-    btnSample: "Solicitar Amostra Deste Artigo →",
-    btnClose: "Fechar"
+  {
+    id: 'tapete-banho',
+    category: 'banho',
+    categoryLabel: 'Toalhas de Banho',
+    name: 'Tapetes de Banho',
+    subtitle: 'Complemento denso e estável coordenável com toalhas.',
+    description: 'Tapetes de banho confecionados em coordenação com as linhas de banho, oferecendo boa absorção, pisada firme e fácil manutenção.',
+    image: '../assets/hotel_bath_mat.jpg',
+    use: 'Lar e Hotelaria',
+    finish: 'Moldura estruturada · Fácil manutenção',
+    custom: 'Coordenável com linhas de banho DSC'
   }
-};
-
-let activeSpecRef = null;
+];
 
 document.addEventListener('DOMContentLoaded', () => {
-  const buttons = document.querySelectorAll('#filter-controls button');
-  const items = document.querySelectorAll('#catalog-grid > div');
-  const countEl = document.getElementById('item-count');
+  const grid = document.getElementById('catalog-grid');
+  const countEl = document.getElementById('catalog-count');
+  const filterBtns = document.querySelectorAll('[data-filter]');
+  const modal = document.getElementById('product-modal');
+  const modalClose = document.getElementById('modal-close');
 
-  if (buttons.length && items.length) {
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => {
-          b.classList.remove('bg-dsc-navy', 'text-white', 'border-dsc-navy');
-          b.classList.add('bg-dsc-white', 'text-dsc-body', 'border-dsc-line');
-        });
-        btn.classList.remove('bg-dsc-white', 'text-dsc-body', 'border-dsc-line');
-        btn.classList.add('bg-dsc-navy', 'text-white', 'border-dsc-navy');
+  if (!grid) return;
 
-        const filter = btn.getAttribute('data-filter');
-        let visibleCount = 0;
+  function renderProducts(category = 'all') {
+    const items = category === 'all'
+      ? DSC_PRODUCTS
+      : DSC_PRODUCTS.filter(p => p.category === category);
 
-        items.forEach(item => {
-          const itemCategory = item.getAttribute('data-category');
-          if (filter === 'all' || itemCategory === filter) {
-            item.style.display = 'flex';
-            setTimeout(() => { 
-              item.style.opacity = '1';
-              item.style.transform = 'translateY(0)';
-            }, 30);
-            visibleCount++;
-          } else {
-            item.style.opacity = '0';
-            item.style.transform = 'translateY(6px)';
-            setTimeout(() => { 
-              item.style.display = 'none'; 
-            }, 250);
-          }
-        });
+    if (countEl) {
+      countEl.textContent = `${items.length} ${items.length === 1 ? 'artigo' : 'artigos'}`;
+    }
 
-        if (countEl) {
-          countEl.innerText = visibleCount;
+    grid.innerHTML = items.map(item => `
+      <article class="group cursor-pointer" data-product-id="${item.id}" tabindex="0" role="button" aria-label="Ver detalhes de ${item.name}">
+        <div class="aspect-[4/5] media-frame mb-4">
+          <img src="${item.image}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover">
+        </div>
+        <p class="text-[11px] uppercase tracking-[0.14em] text-dsc-muted mb-1">${item.categoryLabel}</p>
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 class="font-serif text-[26px] text-dsc-ink leading-snug group-hover:text-dsc-earth transition-colors">${item.name}</h2>
+          <svg class="w-3.5 h-3.5 text-dsc-muted group-hover:text-dsc-ink group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 16 16"><path stroke-linecap="square" stroke-width="1.25" d="M2 8h11m-4-4l4 4-4 4"/></svg>
+        </div>
+        <p class="text-[13px] text-dsc-muted font-light mt-1 leading-relaxed">${item.subtitle}</p>
+      </article>
+    `).join('');
+
+    grid.querySelectorAll('[data-product-id]').forEach(card => {
+      const open = () => {
+        const prod = DSC_PRODUCTS.find(p => p.id === card.dataset.productId);
+        if (prod) openModal(prod);
+      };
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
         }
       });
     });
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const catParam = urlParams.get('cat');
-    if (catParam) {
-      const targetBtn = Array.from(buttons).find(b => b.getAttribute('data-filter') === catParam);
-      if (targetBtn) {
-        targetBtn.click();
-      }
-    }
   }
+
+  function openModal(product) {
+    if (!modal) return;
+    document.getElementById('modal-img').src = product.image;
+    document.getElementById('modal-img').alt = product.name;
+    document.getElementById('modal-cat').textContent = product.categoryLabel;
+    document.getElementById('modal-title').textContent = product.name;
+    document.getElementById('modal-desc').textContent = product.description;
+    document.getElementById('modal-use').textContent = product.use;
+    document.getElementById('modal-finish').textContent = product.finish;
+    document.getElementById('modal-custom').textContent = product.custom;
+    document.getElementById('modal-cta').href = `contactos.html?produto=${encodeURIComponent(product.name)}`;
+
+    modal.classList.remove('is-hidden');
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    if (modalClose) modalClose.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.add('is-hidden');
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && modal.classList.contains('is-open')) closeModal();
+  });
+
+  function setActiveFilter(cat) {
+    filterBtns.forEach(btn => {
+      const active = btn.dataset.filter === cat;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    renderProducts(cat);
+  }
+
+  filterBtns.forEach(btn => btn.addEventListener('click', () => setActiveFilter(btn.dataset.filter)));
+
+  const urlCat = new URLSearchParams(window.location.search).get('cat');
+  const validCats = ['all', 'banho', 'roupoes', 'praia', 'mesa'];
+  setActiveFilter(validCats.includes(urlCat) ? urlCat : 'all');
 });
-
-// Modal de Ficha Técnica
-window.openSpecModal = function(ref) {
-  const modal = document.getElementById('spec-modal');
-  if (!modal) return;
-
-  const item = DSC_SPECS[ref];
-  if (!item) return;
-
-  activeSpecRef = ref;
-
-  const titleEl = document.getElementById('modal-title');
-  const refEl = document.getElementById('modal-ref');
-  const gsmEl = document.getElementById('modal-gsm');
-  const compEl = document.getElementById('modal-comp');
-  const yarnEl = document.getElementById('modal-yarn');
-  const loopEl = document.getElementById('modal-loop');
-  const absorbEl = document.getElementById('modal-absorb');
-  const washEl = document.getElementById('modal-wash');
-  const certEl = document.getElementById('modal-cert');
-  const sampleLink = document.getElementById('modal-sample-link');
-  const closeBtn = document.getElementById('modal-close-btn');
-
-  if (titleEl) titleEl.innerText = item.title;
-  if (refEl) refEl.innerText = item.ref;
-  if (gsmEl) gsmEl.innerText = item.gsm;
-  if (compEl) compEl.innerText = item.comp;
-  if (yarnEl) yarnEl.innerText = item.yarn;
-  if (loopEl) loopEl.innerText = item.loop;
-  if (absorbEl) absorbEl.innerText = item.absorb;
-  if (washEl) washEl.innerText = item.wash;
-  if (certEl) certEl.innerText = item.cert;
-
-  if (sampleLink) {
-    sampleLink.innerText = item.btnSample;
-    sampleLink.href = `contactos.html?ref=${encodeURIComponent(item.ref)}&name=${encodeURIComponent(item.title)}`;
-  }
-  if (closeBtn) {
-    closeBtn.innerText = item.btnClose;
-  }
-
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-  document.body.style.overflow = 'hidden';
-};
-
-window.closeSpecModal = function() {
-  const modal = document.getElementById('spec-modal');
-  if (!modal) return;
-  activeSpecRef = null;
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-  document.body.style.overflow = '';
-};

@@ -1,292 +1,174 @@
 /**
- * DSC (Domingos Silva & Cunha, Lda.)
- * Script Principal da Aplicação Global (100% Português)
+ * DSC — Domingos Silva & Cunha, Lda.
+ * Core Navigation, Scroll & Interactions
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Menu Mobile (Drawer)
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  // 1. Mobile Fullscreen Menu
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const closeBtn = document.getElementById('mobile-menu-close');
   const mobileMenu = document.getElementById('mobile-menu');
-  const mobileMenuCloseBtn = document.getElementById('mobile-menu-close-btn');
 
-  function openMobileMenu() {
+  function openMenu() {
     if (!mobileMenu) return;
     mobileMenu.classList.remove('menu-closed');
     mobileMenu.classList.add('menu-open');
     document.body.style.overflow = 'hidden';
   }
 
-  function closeMobileMenu() {
+  function closeMenu() {
     if (!mobileMenu) return;
     mobileMenu.classList.remove('menu-open');
     mobileMenu.classList.add('menu-closed');
     document.body.style.overflow = '';
   }
 
-  if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (mobileMenu.classList.contains('menu-open')) {
-        closeMobileMenu();
-      } else {
-        openMobileMenu();
-      }
-    });
+  if (menuBtn) menuBtn.addEventListener('click', openMenu);
+  if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+  if (mobileMenu) {
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   }
 
-  if (mobileMenuCloseBtn) {
-    mobileMenuCloseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeMobileMenu();
-    });
-  }
-
-  // Fechar menu mobile ao pressionar ESC
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('menu-open')) {
-      closeMobileMenu();
+      closeMenu();
     }
   });
 
-  // 2. Destacar Link de Navegação Ativo
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('nav a, #mobile-menu a').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
-      link.classList.add('active');
-    } else {
-      link.classList.remove('active');
-    }
-  });
+  // 2. Active Navigation Link + Scroll-Spy on Homepage
+  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  const navLinks = Array.from(document.querySelectorAll('header nav a'));
+  const sectionAnchors = navLinks
+    .map(link => {
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('#')) return null;
+      const target = document.querySelector(href);
+      return target ? { link, target } : null;
+    })
+    .filter(Boolean);
 
-  // 3. Sombra do Cabeçalho & Barra de Progresso de Leitura
-  const header = document.querySelector('header');
-  
-  let progressBar = document.getElementById('scroll-progress-bar');
-  if (!progressBar) {
-    progressBar = document.createElement('div');
-    progressBar.id = 'scroll-progress-bar';
-    progressBar.className = 'fixed top-0 left-0 h-[2.5px] bg-gradient-to-r from-dsc-navy via-dsc-navy-light to-dsc-gold z-[100] transition-all duration-75 pointer-events-none';
-    progressBar.style.width = '0%';
-    document.body.appendChild(progressBar);
-  }
-
-  let backToTop = document.getElementById('back-to-top');
-  if (!backToTop) {
-    backToTop = document.createElement('button');
-    backToTop.id = 'back-to-top';
-    backToTop.setAttribute('aria-label', 'Voltar ao topo');
-    backToTop.className = 'fixed bottom-6 right-6 z-40 p-3 bg-dsc-navy text-white border border-dsc-navy hover:border-dsc-gold hover:bg-dsc-navy-deep shadow-2xl opacity-0 pointer-events-none transition-all duration-300 active:scale-95 group rounded-none';
-    backToTop.innerHTML = `
-      <svg class="w-4 h-4 text-dsc-gold transition-transform duration-200 group-hover:-translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
-      </svg>
-    `;
-    document.body.appendChild(backToTop);
-
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (sectionAnchors.length === 0) {
+    document.querySelectorAll('header nav a, #mobile-menu nav a').forEach(link => {
+      if (link.getAttribute('href') === currentFile) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'page');
+      }
     });
-  }
-
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    
-    if (header) {
-      if (scrollY > 20) {
-        header.classList.add('shadow-md');
-      } else {
-        header.classList.remove('shadow-md');
-      }
-    }
-
-    if (progressBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
-      progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
-    }
-
-    if (backToTop) {
-      if (scrollY > 350) {
-        backToTop.classList.remove('opacity-0', 'pointer-events-none');
-        backToTop.classList.add('opacity-100', 'pointer-events-auto');
-      } else {
-        backToTop.classList.remove('opacity-100', 'pointer-events-auto');
-        backToTop.classList.add('opacity-0', 'pointer-events-none');
-      }
-    }
-  }, { passive: true });
-
-  // 4. Observador de Animações de Scroll
-  const revealElements = document.querySelectorAll('.reveal-on-scroll');
-  if ('IntersectionObserver' in window && revealElements.length > 0) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
+  } else {
+    const spyObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
+          const id = '#' + entry.target.id;
+          navLinks.forEach(a => {
+            const match = a.getAttribute('href') === id;
+            a.classList.toggle('active', match);
+            if (match) a.setAttribute('aria-current', 'page');
+            else a.removeAttribute('aria-current');
+          });
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+    sectionAnchors.forEach(({ target }) => spyObserver.observe(target));
+  }
+
+  // 3. Header Scroll State, Classic Subtle Hero Parallax & Back to Top
+  const header = document.querySelector('.site-header');
+  const heroSection = document.getElementById('hero-section');
+  const heroMedia = document.getElementById('hero-media');
+  const heroContent = document.getElementById('hero-content');
+  const backTop = document.getElementById('back-to-top');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+
+  function updateOnScroll() {
+    ticking = false;
+    const y = window.scrollY;
+
+    if (header) {
+      const threshold = heroSection && header.classList.contains('header-transparent')
+        ? Math.max(heroSection.offsetHeight - header.offsetHeight, 36)
+        : 36;
+      header.classList.toggle('scrolled', y >= threshold);
+    }
+
+    if (heroSection && !prefersReducedMotion) {
+      const h = heroSection.offsetHeight || 1;
+      if (y <= h) {
+        if (heroMedia) {
+          heroMedia.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+        }
+        if (heroContent) {
+          const p = Math.min(y / h, 1);
+          heroContent.style.transform = `translate3d(0, ${(y * 0.08).toFixed(1)}px, 0)`;
+          heroContent.style.opacity = String(Math.max(0, 1 - p * 1.15));
+        }
+      }
+    }
+
+    if (backTop) {
+      backTop.classList.toggle('opacity-0', y <= 520);
+      backTop.classList.toggle('pointer-events-none', y <= 520);
+      backTop.classList.toggle('opacity-100', y > 520);
+      backTop.classList.toggle('pointer-events-auto', y > 520);
+    }
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateOnScroll);
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateOnScroll, { passive: true });
+  updateOnScroll();
+
+  if (backTop) {
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+  // 4. Subtle Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length) {
+    const io = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
           observer.unobserve(entry.target);
         }
       });
-    }, {
-      rootMargin: '0px 0px -40px 0px',
-      threshold: 0.1
-    });
+    }, { rootMargin: '0px 0px -32px 0px', threshold: 0.06 });
 
-    revealElements.forEach(el => revealObserver.observe(el));
+    reveals.forEach(el => io.observe(el));
   } else {
-    revealElements.forEach(el => el.classList.add('revealed'));
+    reveals.forEach(el => el.classList.add('is-visible'));
   }
 
-  // 5. Inicializar Simulador de Gramagem GSM
-  initGsmCalculator();
-
-  // 6. Relógio & Estado da Unidade Fabril em Tempo Real
-  initFactoryLiveStatus();
-
-  // 7. Botão de Copiar Dados de Contacto
-  document.querySelectorAll('.copy-trigger').forEach(trigger => {
-    trigger.addEventListener('click', () => {
-      const copyVal = trigger.getAttribute('data-copy') || trigger.innerText.trim();
-      if (!copyVal) return;
-
-      navigator.clipboard.writeText(copyVal).then(() => {
-        window.showDscToast(`Copiado "${copyVal}" para a área de transferência!`, 3500);
+  // 5. Copy to Clipboard
+  document.querySelectorAll('[data-copy]').forEach(el => {
+    el.addEventListener('click', () => {
+      const val = el.getAttribute('data-copy');
+      if (!val) return;
+      navigator.clipboard.writeText(val).then(() => {
+        window.showDscToast(`Copiado: ${val}`);
       }).catch(() => {});
     });
   });
 });
 
-/**
- * Motor de Estado Fabril & Fuso Horário em Tempo Real (Europe/Lisbon)
- */
-function initFactoryLiveStatus() {
-  const statusElements = document.querySelectorAll('.mill-live-indicator, #factory-live-status');
-  if (statusElements.length === 0) return;
-
-  function updateStatus() {
-    // Obter hora legal de Portugal
-    const now = new Date();
-    const ptTimeString = now.toLocaleTimeString('pt-PT', {
-      timeZone: 'Europe/Lisbon',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    });
-
-    const ptDate = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Lisbon' }));
-    const day = ptDate.getDay(); // 0 = Domingo, 6 = Sábado
-    const hour = ptDate.getHours();
-    const minute = ptDate.getMinutes();
-    const timeVal = hour * 60 + minute;
-
-    // Horário de Produção & Escritórios: Segunda a Sexta, 08:30 às 17:30 (510 min a 1050 min)
-    const isWorkday = day >= 1 && day <= 5;
-    const isWorkHours = timeVal >= 510 && timeVal <= 1050;
-    const isOpen = isWorkday && isWorkHours;
-
-    statusElements.forEach(el => {
-      if (isOpen) {
-        el.innerHTML = `
-          <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-600 font-medium">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Unidade Fabril Operacional • ${ptTimeString} (GMT)</span>
-          </span>
-        `;
-      } else {
-        el.innerHTML = `
-          <span class="inline-flex items-center gap-1.5 font-mono text-[10px] text-slate-500 font-medium">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span>Turno Noturno / Pausa Fabril • ${ptTimeString} (GMT)</span>
-          </span>
-        `;
-      }
-    });
-  }
-
-  updateStatus();
-  setInterval(updateStatus, 30000);
-}
-
-/**
- * Motor do Simulador Técnico de Gramagem (GSM)
- */
-function initGsmCalculator() {
-  const slider = document.getElementById('gsm-slider-input');
-  if (!slider) return;
-
-  const valEl = document.getElementById('gsm-val-display');
-  const catEl = document.getElementById('gsm-cat-display');
-  const touchEl = document.getElementById('gsm-touch-display');
-  const dryingEl = document.getElementById('gsm-drying-display');
-  const useEl = document.getElementById('gsm-use-display');
-  const ctaEl = document.getElementById('gsm-cta-link');
-
-  const gsmTiers = [
-    {
-      max: 450,
-      cat: "Estruturas Waffle & Felpo Leve",
-      touch: "Fresco, texturado, alveolar tridimensional",
-      drying: "Ultra-rápida (20-30 min ao ar livre)",
-      use: "Spas térmicos, resorts de praia e linhas de viagem compactas."
-    },
-    {
-      max: 600,
-      cat: "Toalhas Turco Penteado Premium (Equilíbrio Clássico)",
-      touch: "Aveludado, denso, laçada homogénea equilibrada",
-      drying: "Rápida (< 3 segundos absorção imediata)",
-      use: "Retalho de luxo, boutiques exclusivas e uso residencial nobre."
-    },
-    {
-      max: 750,
-      cat: "Linha Hotelaria Pesada (Heavy Contract)",
-      touch: "Encorpado, robusto, fio duplo retorcido 24/2",
-      drying: "Absorção profunda, alta tolerância a lavagens contínuas a 90ºC",
-      use: "Hotelaria 5 estrelas, cadeias internacionais e lavandarias industriais."
-    },
-    {
-      max: 1000,
-      cat: "Tapetes de Piso & Felpos Spa Ultra-Densos",
-      touch: "Máxima densidade, pisada firme anti-derrapante",
-      drying: "Retenção hídrica superior sem passagem de humidade ao piso",
-      use: "Pisos de duche de grande tráfego, saídas de hidromassagem e suítes presidenciais."
-    }
-  ];
-
-  function updateCalculator() {
-    const gsm = parseInt(slider.value, 10);
-    const tier = gsmTiers.find(t => gsm <= t.max) || gsmTiers[gsmTiers.length - 1];
-
-    if (valEl) valEl.innerText = `${gsm} g/m²`;
-    if (catEl) catEl.innerText = tier.cat;
-    if (touchEl) touchEl.innerText = tier.touch;
-    if (dryingEl) dryingEl.innerText = tier.drying;
-    if (useEl) useEl.innerText = tier.use;
-
-    if (ctaEl) {
-      ctaEl.href = `contactos.html?scope=integral&gsm=${gsm}`;
-    }
-  }
-
-  slider.addEventListener('input', updateCalculator);
-  updateCalculator();
-}
-
-/**
- * Notificações Flutuantes (Toast)
- */
-window.showDscToast = function(message, duration = 4000) {
-  let toast = document.getElementById('dsc-toast-container');
+window.showDscToast = function(message, duration = 3200) {
+  let toast = document.getElementById('dsc-toast');
   if (!toast) {
     toast = document.createElement('div');
-    toast.id = 'dsc-toast-container';
+    toast.id = 'dsc-toast';
     toast.className = 'dsc-toast';
+    toast.setAttribute('role', 'status');
     document.body.appendChild(toast);
   }
-  
-  toast.innerText = message;
+  toast.textContent = message;
   toast.classList.add('show');
-
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, duration);
+  clearTimeout(window._dscToastTimer);
+  window._dscToastTimer = setTimeout(() => toast.classList.remove('show'), duration);
 };

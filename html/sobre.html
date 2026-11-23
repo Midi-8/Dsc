@@ -1,967 +1,297 @@
 <!DOCTYPE html>
 <html lang="pt" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0F172A">
-  <title>Sobre Nós & Infraestrutura Fabril | DSC Portugal</title>
-  <meta name="description" content="25 anos de engenharia têxtil em Santo Tirso. Conheça o nosso parque de teares Jacquard, capacidade de 2.500 ton/ano e compromisso com o selo Made in Portugal.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://dsc.pt/html/sobre.html">
-  <link rel="alternate" hreflang="pt" href="https://dsc.pt/html/sobre.html">
-  <link rel="alternate" hreflang="x-default" href="https://dsc.pt/html/sobre.html">
-
-  <!-- Favicon & Mobile Branding -->
+  <meta name="theme-color" content="#F3EDE2">
+  <title>Quem Somos &amp; Política da Qualidade | DSC Têxteis</title>
+  <meta name="description"
+    content="Domingos Silva &amp; Cunha, Lda. (DSC): empresa familiar constituída em 2001 com experiência desde 1993 em Roriz, Santo Tirso. Certificação ISO 9001.">
+  <link rel="canonical" href="https://www.dsc-texteis.com/quem-somos">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="manifest" href="../manifest.json">
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dsc.pt/html/sobre.html">
-  <meta property="og:title" content="Sobre Nós & Infraestrutura Fabril | DSC Portugal">
-  <meta property="og:description" content="História, infraestrutura fabril de 4.800 m² e parque de teares eletrónicos Jacquard em Santo Tirso, Norte de Portugal.">
-  <meta property="og:image" content="https://dsc.pt/assets/og-cover.svg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name" content="DSC — Domingos Silva & Cunha">
-  <meta property="og:locale" content="pt_PT">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sobre Nós & Infraestrutura Fabril | DSC Portugal">
-  <meta name="twitter:description" content="História, infraestrutura fabril de 4.800 m² e parque de teares eletrónicos Jacquard em Santo Tirso, Norte de Portugal.">
-  <meta name="twitter:image" content="https://dsc.pt/assets/og-cover.svg">
-
-  <!-- Schema.org JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "mainEntity": {
-      "@type": "Organization",
-      "name": "DSC — Domingos Silva & Cunha, Lda.",
-      "url": "https://dsc.pt",
-      "foundingDate": "1999",
-      "location": {
-        "@type": "Place",
-        "name": "Unidade Fabril DSC",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Rua Quinta do Pinheiro, 74",
-          "addressLocality": "Roriz",
-          "addressRegion": "Santo Tirso, Porto",
-          "postalCode": "4795-376",
-          "addressCountry": "PT"
-        }
-      }
-    }
-  }
-  </script>
-  
-  <!-- Importação Tipográfica: Editorial + Suave + Técnica -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Manrope:wght@300;400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS & Centralized Configuration -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="../js/tailwind-config.js"></script>
-
-  <!-- Design System & Architecture Stylesheet -->
   <link rel="stylesheet" href="../css/style.css">
-
-  <!-- Core Scripts -->
   <script src="../js/main.js" defer></script>
 </head>
-<body class="bg-dsc-canvas text-dsc-navy font-sans antialiased selection:bg-dsc-navy selection:text-white">
+
+<body class="bg-dsc-paper text-dsc-ink font-sans antialiased">
 
   <!-- ================= HEADER ================= -->
-  <header class="site-header">
-    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="index.html" class="flex flex-col group">
-        <span class="text-xl font-bold tracking-tighter text-dsc-navy flex items-center gap-1">
-          DSC
-          <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold micro-dot-pulse"></span>
-        </span>
-        <span class="text-[9px] uppercase font-mono tracking-widest text-dsc-muted group-hover:text-dsc-navy transition-colors">Domingos Silva & Cunha</span>
+  <header class="site-header header-solid">
+    <div class="header-inner max-w-[1360px] mx-auto px-6 lg:px-12 flex items-center justify-between">
+      <a href="index.html" class="header-logo flex items-center shrink-0" aria-label="DSC Confecções — Início">
+        <img src="../assets/dsc-logo.webp" alt="DSC Confecções" class="h-full w-auto object-contain">
       </a>
-      
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center space-x-8 font-sans text-sm font-medium tracking-normal text-dsc-body">
-        <a href="sobre.html" class="nav-link active">Sobre Nós</a>
-        <a href="servicos.html" class="nav-link">Serviços</a>
-        <a href="catalogo.html" class="nav-link">Catálogo</a>
-        <a href="sustentabilidade.html" class="nav-link">Sustentabilidade</a>
-        <a href="blog.html" class="nav-link">Blog</a>
-        <a href="contactos.html" class="nav-link">Contactos</a>
+
+      <nav class="hidden md:flex items-center gap-8" aria-label="Navegação principal">
+        <a href="index.html#quem-somos" class="nav-link active" aria-current="page">Quem Somos</a>
+        <a href="index.html#produtos" class="nav-link">Produtos</a>
+        <a href="index.html#servicos" class="nav-link">Serviços</a>
+        <a href="index.html#sustentabilidade" class="nav-link">Sustentabilidade</a>
+        <a href="index.html#contactos" class="nav-link">Contactos</a>
       </nav>
 
-      <!-- Desktop Language & CTA -->
-      <div class="hidden sm:flex items-center space-x-6">
-        <a href="contactos.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 border border-dsc-navy/30 bg-dsc-navy text-white font-sans text-xs uppercase font-medium tracking-wider hover:bg-dsc-navy-deep hover:border-dsc-gold active:scale-[0.98] transition-all duration-200 rounded-none shadow-sm group">
-          <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold micro-dot-pulse"></span>
-          <span>Sourcing B2B</span>
-          <span class="text-dsc-gold text-xs transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+      <div class="hidden md:flex items-center">
+        <a href="index.html#contactos"
+          class="text-[12px] tracking-[0.04em] px-4 py-2 border border-dsc-ink/25 hover:bg-dsc-ink hover:text-white hover:border-dsc-ink transition-colors duration-200">
+          Fale Connosco
         </a>
       </div>
 
-      <!-- Mobile Menu Button -->
-      <div class="flex items-center space-x-3 md:hidden">
-        <button id="mobile-menu-btn" aria-label="Abrir Menu" class="p-2 border border-dsc-line text-dsc-navy hover:border-dsc-navy active:scale-95">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Drawer Menu -->
-    <div id="mobile-menu" class="menu-closed md:hidden fixed inset-x-0 top-20 bg-dsc-white border-b border-dsc-line shadow-xl z-40 px-6 py-8">
-      <nav class="flex flex-col space-y-5">
-        <a href="sobre.html" class="text-xs font-mono uppercase tracking-widest text-dsc-body hover:text-dsc-navy py-1">Sobre Nós</a>
-        <a href="servicos.html" class="text-xs font-mono uppercase tracking-widest text-dsc-body hover:text-dsc-navy py-1">Serviços</a>
-        <a href="catalogo.html" class="text-xs font-mono uppercase tracking-widest text-dsc-body hover:text-dsc-navy py-1">Catálogo</a>
-        <a href="sustentabilidade.html" class="text-xs font-mono uppercase tracking-widest text-dsc-body hover:text-dsc-navy py-1">Sustentabilidade</a>
-        <a href="blog.html" class="text-xs font-mono uppercase tracking-widest text-dsc-body hover:text-dsc-navy py-1">Blog</a>
-        <a href="contactos.html" class="text-xs font-mono uppercase tracking-widest text-dsc-body hover:text-dsc-navy py-1">Contactos</a>
-        <div class="pt-4 border-t border-dsc-line">
-          <a href="contactos.html" class="block text-center py-3 bg-dsc-navy text-white font-sans text-xs uppercase font-medium tracking-wider">Sourcing B2B</a>
-        </div>
-      </nav>
+      <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2 -mr-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="square" stroke-width="1.4" d="M3 8h18M3 16h18" />
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main>
-    <!-- ================= HERO SOBRE NÓS — PREMIUM FULL-BLEED ================= -->
-    <section class="relative overflow-hidden bg-dsc-navy flex flex-col justify-between" style="min-height: calc(100vh - 5rem);">
+  <!-- ================= MOBILE MENU ================= -->
+  <div id="mobile-menu"
+    class="menu-closed fixed inset-0 z-50 bg-dsc-paper text-dsc-ink flex flex-col justify-between px-6 py-7">
+    <div class="flex items-center justify-between">
+      <a href="index.html" aria-label="DSC Confecções — Início">
+        <img src="../assets/dsc-logo.webp" alt="DSC Confecções" class="h-11 w-auto object-contain">
+      </a>
+      <button id="mobile-menu-close" aria-label="Fechar menu" class="p-2 -mr-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="square" stroke-width="1.4" d="M5 5l14 14M19 5L5 19" />
+        </svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-4 my-auto">
+      <a href="index.html" class="font-serif text-4xl leading-tight">Início</a>
+      <a href="sobre.html" class="font-serif text-4xl leading-tight">Quem Somos</a>
+      <a href="catalogo.html" class="font-serif text-4xl leading-tight">Produtos</a>
+      <a href="servicos.html" class="font-serif text-4xl leading-tight">Serviços</a>
+      <a href="sustentabilidade.html" class="font-serif text-4xl leading-tight">Sustentabilidade</a>
+      <a href="contactos.html" class="font-serif text-4xl leading-tight">Contactos</a>
+    </nav>
+    <div class="border-t border-dsc-line pt-5 text-xs text-dsc-muted space-y-1">
+      <p>Rua Quinta do Pinheiro, nº 74 · 4795-512 Roriz, Santo Tirso</p>
+      <p>+351 252 881 145 · geral@dsc-texteis.com</p>
+    </div>
+  </div>
 
-      <!-- Full-bleed hero image with overlay -->
-      <div class="absolute inset-0" style="z-index:0;">
-        <img
-          src="../assets/sobre_hero_bg.jpg"
-          alt="Parque de teares Jacquard DSC — Roriz, Santo Tirso"
-          class="w-full h-full object-cover object-center"
-          style="filter: brightness(0.35) saturate(0.85);"
-        >
-        <!-- Navy gradient overlay from bottom -->
-        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(7,13,30,0.3) 0%, rgba(7,13,30,0.65) 55%, rgba(7,13,30,0.95) 100%);"></div>
-        <!-- Left edge fade for text legibility -->
-        <div class="absolute inset-y-0 left-0 w-2/3 hidden lg:block" style="background: linear-gradient(90deg, rgba(7,13,30,0.55) 0%, transparent 100%);"></div>
-      </div>
+  <main class="pt-[68px]">
 
-      <!-- Content -->
-      <div class="relative max-w-7xl mx-auto px-6 w-full flex-1 flex flex-col justify-between pt-10 pb-0" style="z-index:1;">
-
-        <!-- Top nav breadcrumb -->
-        <div class="flex items-center justify-between flex-wrap gap-4 pt-2">
-          <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.25em] text-white/60 flex items-center gap-2">
-            <span class="micro-dot micro-dot-pulse" style="background: #B39860;"></span>
-            <span>01 / Herança &amp; Capacidade Fabril</span>
-          </span>
-          <span class="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-white/60 border border-white/20 px-3.5 py-1.5 flex items-center gap-2 backdrop-blur-sm">
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-dsc-gold"></span>
-            Roriz &middot; Santo Tirso &middot; Portugal
-          </span>
-        </div>
-
-        <!-- Main editorial headline — centered bottom aligned -->
-        <div class="py-10 sm:py-12 max-w-4xl">
-          <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.3em] text-dsc-gold mb-4">
-            Domingos Silva &amp; Cunha &mdash; est. 2001
-          </p>
-          <h1 class="font-serif font-normal text-white mb-6 text-3xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight">
-            Tradi&ccedil;&atilde;o t&ecirc;xtil,<br>
-            <span style="color: #B39860; font-style: italic;">engenharia</span>
-            e vis&atilde;o global<br>
-            <span class="text-white/70">a partir de Portugal.</span>
-          </h1>
-          <div class="w-16 h-px bg-dsc-gold mb-6 mt-1"></div>
-          <p class="font-sans text-white/75 font-light leading-relaxed max-w-2xl text-sm sm:text-base">
-            46 colaboradores &middot; Roriz, Santo Tirso &middot; Cluster t&ecirc;xtil do Ave &mdash;
-            o epicentro da fabrica&ccedil;&atilde;o de t&ecirc;xteis-lar de exporta&ccedil;&atilde;o europeia.
-            Saber-fazer aut&ecirc;ntico aliado a tecnologia contempor&acirc;nea de tecelagem Jacquard.
-          </p>
-        </div>
-
-        <!-- Bottom info strip — pinned to viewport bottom -->
-        <div class="border-t border-white/15 -mx-6 px-6 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/15 backdrop-blur-md" style="background: rgba(7,13,30,0.75);">
-          <div class="py-4 sm:py-5 pr-6 sm:pr-8">
-            <span class="font-mono text-[9px] uppercase tracking-widest text-white/50 block mb-1">Localiza&ccedil;&atilde;o</span>
-            <span class="font-mono text-xs sm:text-sm text-white font-medium">Roriz, Santo Tirso</span>
-            <span class="font-mono text-[10px] text-white/40 block mt-0.5">4795-376 &middot; PT</span>
+    <!-- ================= PAGE HEADER ================= -->
+    <section class="py-16 lg:py-24 bg-dsc-paper">
+      <div class="max-w-[1360px] mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end reveal">
+          <div class="lg:col-span-8">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-dsc-muted mb-4">Quem somos</p>
+            <h1 class="font-serif text-[44px] sm:text-[60px] leading-[1.03] text-dsc-ink">
+              Domingos Silva &amp; Cunha, Lda.
+            </h1>
           </div>
-          <div class="py-4 sm:py-5 px-6 sm:px-8">
-            <span class="font-mono text-[9px] uppercase tracking-widest text-white/50 block mb-1">NIF</span>
-            <span class="font-mono text-xs sm:text-sm text-white font-medium">505 528 606</span>
-            <span class="font-mono text-[10px] text-white/40 block mt-0.5">CAE 13920</span>
-          </div>
-          <div class="py-4 sm:py-5 px-6 sm:px-8">
-            <span class="font-mono text-[9px] uppercase tracking-widest text-white/50 block mb-1">Contacto Direto</span>
-            <span class="font-mono text-xs sm:text-sm text-white font-medium">+351 252 881 145</span>
-            <span class="font-mono text-[10px] text-white/40 block mt-0.5">Linha Comercial</span>
-          </div>
-          <div class="py-4 sm:py-5 pl-6 sm:pl-8">
-            <span class="font-mono text-[9px] uppercase tracking-widest text-white/50 block mb-1">
-              <span class="inline-block w-1.5 h-1.5 rounded-full bg-dsc-gold mr-1 align-middle micro-dot-pulse"></span>Atividade
-            </span>
-            <span class="font-mono text-xs sm:text-sm text-white font-medium">T&ecirc;xteis Lar</span>
-            <span class="font-mono text-[10px] text-white/40 block mt-0.5">Banho &middot; Cama &middot; Mesa</span>
+          <div class="lg:col-span-4 lg:pb-1">
+            <p class="text-[15px] text-dsc-body font-light leading-relaxed">
+              Empresa familiar fundada em 2001 em Roriz, Santo Tirso, com experiência na confeção de atoalhados desde
+              1993.
+            </p>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- ================= IDENTIDADE + STATS — EDITORIAL TWO-COLUMN ================= -->
-    <section id="identity" class="py-16 lg:py-20 border-b border-dsc-line bg-dsc-white relative overflow-hidden">
-      
-      <!-- Subtle architectural background accent -->
-      <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full opacity-[0.03] pointer-events-none" style="background: radial-gradient(circle, #B39860 0%, transparent 70%);"></div>
+    <!-- ================= EDITORIAL PHOTOGRAPH ================= -->
+    <section class="max-w-[1360px] mx-auto px-6 lg:px-12 pb-20 lg:pb-28 reveal">
+      <div class="aspect-[16/8] media-frame">
+        <img src="../assets/sobre_hero_bg.jpg" alt="Instalações DSC em Roriz, Santo Tirso"
+          class="w-full h-full object-cover">
+      </div>
+    </section>
 
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-          <!-- LEFT: Story text & Manifesto (Span 5) -->
-          <div class="lg:col-span-5 flex flex-col justify-center">
-            <span class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.3em] text-dsc-muted flex items-center gap-2 mb-4">
-              <span class="micro-dot micro-dot-pulse"></span>
-              <span>01 / Identidade &amp; Engenharia</span>
-            </span>
-            
-            <h2 class="font-serif font-normal text-3xl sm:text-4xl lg:text-5xl text-dsc-navy tracking-tight leading-[1.1] mb-6">
-              Engenharia têxtil<br>
-              <span style="color: #B39860; font-style: italic;">com alma portuguesa.</span>
+    <!-- ================= HISTÓRIA ================= -->
+    <section class="py-20 lg:py-28 bg-dsc-paper">
+      <div class="max-w-[1360px] mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div class="lg:col-span-5 reveal">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-dsc-muted mb-3">História</p>
+            <h2 class="font-serif text-[34px] sm:text-[44px] leading-[1.08] text-dsc-ink">
+              Continuidade familiar e especialização têxtil.
             </h2>
-
-            <!-- Editorial Pull Quote -->
-            <div class="border-l-2 border-dsc-gold pl-5 py-2 my-4 bg-dsc-canvas/50">
-              <p class="font-serif italic text-dsc-navy text-base leading-relaxed">
-                &ldquo;Do Vale do Ave para o mercado global: unimos a nobreza sensorial do felpo portugu&ecirc;s ao rigor dimensional europeu.&rdquo;
-              </p>
-            </div>
-
-            <div class="space-y-4 text-sm text-dsc-body font-light leading-relaxed my-4">
-              <p>
-                Nascemos no ecossistema t&ecirc;xtil de excel&ecirc;ncia de Portugal com um prop&oacute;sito claro: entregar artigos de t&ecirc;xteis-lar que combinam rigor estrutural, durabilidade comprovada e um toque distinto. N&atilde;o encaramos o produto t&ecirc;xtil como uma comodidade, mas como o resultado de uma criteriosa engenharia de fios, tor&ccedil;&otilde;es e acabamentos.
-              </p>
-              <p>
-                Com um modelo operacional &aacute;gil, combinamos o desenvolvimento cont&iacute;nuo da nossa marca pr&oacute;pria com uma rela&ccedil;&atilde;o estreita com parceiros e retalhistas internacionais. Oferecemos a solidez de uma manufatura de raiz europeia com capacidade para responder aos padr&otilde;es mais exigentes de private label e canal contract.
-              </p>
-            </div>
-
-            <!-- Value check pills -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 pb-6 font-mono text-[11px] text-dsc-navy">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold"></span>
-                <span>Manufatura em Santo Tirso</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold"></span>
-                <span>Fios Penteados Long-Staple</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold"></span>
-                <span>Toler&acirc;ncia Rigorosa &plusmn;3%</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold"></span>
-                <span>100% Energia Solar</span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-4 pt-2">
-              <a href="contactos.html" class="inline-flex items-center gap-3 px-6 py-3.5 bg-dsc-navy text-white font-sans text-xs uppercase font-medium tracking-wider hover:bg-dsc-navy-deep active:scale-[0.98] transition-all duration-200 group shadow-sm">
-                <span>Iniciar Di&aacute;logo</span>
-                <span class="text-dsc-gold group-hover:translate-x-1 transition-transform">&rarr;</span>
-              </a>
-              <a href="catalogo.html" class="inline-flex items-center gap-3 px-6 py-3.5 border border-dsc-line bg-white text-dsc-navy font-sans text-xs uppercase font-medium tracking-wider hover:border-dsc-navy active:scale-[0.98] transition-all duration-200 group">
-                <span>Ver Cat&aacute;logo</span>
-                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-              </a>
-            </div>
           </div>
 
-          <!-- RIGHT: 4 Rich Data & Capability Cards (Span 7) -->
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="lg:col-span-7 space-y-5 text-[15px] text-dsc-body font-light leading-relaxed reveal"
+            data-delay="1">
+            <p>
+              A empresa <strong class="font-medium text-dsc-ink">Domingos Silva &amp; Cunha, Lda.</strong>, com a sigla
+              DSC, é uma empresa familiar constituída no ano de 2001, por iniciativa de Domingos Magalhães da Silva, com
+              experiência na área desde 1993.
+            </p>
+            <p>
+              A necessidade de constituição da empresa surgiu na sequência do desenvolvimento de um negócio familiar,
+              exercido inicialmente a título particular, que registava já nessa altura um elevado potencial de
+              crescimento na área de confeção de atoalhados.
+            </p>
+            <p>
+              O core business da DSC consiste em fabricar e comercializar atoalhados — toalhas de banho, roupões,
+              toalhas de praia, toalhas de mesa e outros produtos semelhantes ou derivados. Neste sentido, a DSC presta
+              também serviços de confeção dos artigos dos seus clientes, inserindo-se na cadeia de valor dos mesmos.
+            </p>
+            <p>
+              Apostamos na inovação, na formação e na qualificação contínua dos nossos colaboradores.
+            </p>
+          </div>
+        </div>
 
-            <!-- Card 1: Origem Fabril -->
-            <div class="bg-dsc-canvas border border-dsc-line p-7 flex flex-col justify-between interactive-card group relative overflow-hidden">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="badge-gold text-[9px]">Cluster do Ave</span>
-                <span class="font-mono text-[10px] text-dsc-muted">41.35&deg; N &middot; 8.44&deg; W</span>
-              </div>
-              <div>
-                <div class="flex items-baseline gap-2 mb-1">
-                  <span class="font-serif text-4xl sm:text-5xl font-light text-dsc-navy">Ave</span>
-                  <span class="font-mono text-xs text-dsc-gold font-semibold uppercase">Norte PT</span>
-                </div>
-                <h4 class="font-serif font-medium text-lg text-dsc-navy mb-2">Polo T&ecirc;xtil Europeu</h4>
-                <p class="text-xs text-dsc-body font-light leading-relaxed">
-                  Localiza&ccedil;&atilde;o no cora&ccedil;&atilde;o da ind&uacute;stria t&ecirc;xtil de Santo Tirso, integrando cadeia vertical de fia&ccedil;&atilde;o, tinturaria e acabamentos.
-                </p>
-              </div>
-              <div class="mt-5 pt-3.5 border-t border-dsc-line/80 flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-                <span>Sede: Roriz, Santo Tirso</span>
-                <span class="text-dsc-navy font-medium">CAE 13920</span>
-              </div>
-            </div>
-
-            <!-- Card 2: Área Fabril -->
-            <div class="bg-dsc-white border border-dsc-line p-7 flex flex-col justify-between interactive-card group relative overflow-hidden">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="badge-navy text-[9px]">Unidade Fabril</span>
-                <span class="font-mono text-[10px] text-dsc-muted">Instala&ccedil;&otilde;es</span>
-              </div>
-              <div>
-                <div class="flex items-baseline gap-1.5 mb-1">
-                  <span class="font-serif text-4xl sm:text-5xl font-light text-dsc-navy">4.800</span>
-                  <span class="font-serif text-2xl text-dsc-gold">m&sup2;</span>
-                </div>
-                <h4 class="font-serif font-medium text-lg text-dsc-navy mb-2">&Aacute;rea Coberta Industrial</h4>
-                <p class="text-xs text-dsc-body font-light leading-relaxed">
-                  Parque com teares Jacquard eletr&oacute;nicos, urdissagem pr&oacute;pria, sec&ccedil;&atilde;o de corte automatizado e acabamento de alta precis&atilde;o.
-                </p>
-              </div>
-              <div class="mt-5 pt-3.5 border-t border-dsc-line/80 flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-                <span>Pain&eacute;is Fotovoltaicos</span>
-                <span class="text-emerald-700 font-medium">&bull; 100% Solar</span>
-              </div>
-            </div>
-
-            <!-- Card 3: Capacidade Operacional -->
-            <div class="bg-dsc-white border border-dsc-line p-7 flex flex-col justify-between interactive-card group relative overflow-hidden">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="badge-gold text-[9px]">Produ&ccedil;&atilde;o Anual</span>
-                <span class="font-mono text-[10px] text-dsc-muted">350 a 950 g/m&sup2;</span>
-              </div>
-              <div>
-                <div class="flex items-baseline gap-1.5 mb-1">
-                  <span class="font-serif text-4xl sm:text-5xl font-light text-dsc-navy">2.500<span class="text-2xl text-dsc-gold">+</span></span>
-                  <span class="font-mono text-xs text-dsc-muted uppercase">Ton./Ano</span>
-                </div>
-                <h4 class="font-serif font-medium text-lg text-dsc-navy mb-2">Capacidade de Transforma&ccedil;&atilde;o</h4>
-                <p class="text-xs text-dsc-body font-light leading-relaxed">
-                  Flexibilidade t&eacute;cnica para assegurar grandes volumes cont&iacute;nuos ou s&eacute;ries exclusivas para private label com rastreabilidade total.
-                </p>
-              </div>
-              <!-- Mini capacity gauge -->
-              <div class="mt-5 pt-3.5 border-t border-dsc-line/80 space-y-1.5">
-                <div class="flex justify-between text-[10px] font-mono text-dsc-muted">
-                  <span>Toler&acirc;ncia de Peso:</span>
-                  <span class="text-dsc-navy font-semibold">&plusmn; 3% DIN</span>
-                </div>
-                <div class="w-full bg-dsc-line h-1.5 overflow-hidden">
-                  <div class="bg-gradient-to-r from-dsc-navy to-dsc-gold h-full w-[88%]"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card 4: Vocação Internacional -->
-            <div class="bg-dsc-canvas border border-dsc-line p-7 flex flex-col justify-between interactive-card group relative overflow-hidden">
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="badge-navy text-[9px]">Exporta&ccedil;&atilde;o</span>
-                <span class="font-mono text-[10px] text-dsc-muted">24+ Mercados</span>
-              </div>
-              <div>
-                <div class="flex items-baseline gap-1.5 mb-1">
-                  <span class="font-serif text-4xl sm:text-5xl font-light text-dsc-navy">85<span class="text-2xl text-dsc-gold">%</span></span>
-                  <span class="font-mono text-xs text-dsc-muted uppercase">Global</span>
-                </div>
-                <h4 class="font-serif font-medium text-lg text-dsc-navy mb-2">Presen&ccedil;a Internacional</h4>
-                <p class="text-xs text-dsc-body font-light leading-relaxed">
-                  Fornecimento consolidado para resorts hoteleiros 5&starf;, spas e prestigiadas cadeias de retalho na Europa e Am&eacute;rica do Norte.
-                </p>
-              </div>
-              <div class="mt-5 pt-3.5 border-t border-dsc-line/80 flex items-center gap-1.5 flex-wrap font-mono text-[9px]">
-                <span class="px-1.5 py-0.5 bg-white border border-dsc-line text-dsc-navy">Alemanha</span>
-                <span class="px-1.5 py-0.5 bg-white border border-dsc-line text-dsc-navy">Fran&ccedil;a</span>
-                <span class="px-1.5 py-0.5 bg-white border border-dsc-line text-dsc-navy">Su&iacute;&ccedil;a</span>
-                <span class="px-1.5 py-0.5 bg-white border border-dsc-line text-dsc-navy">EUA</span>
-              </div>
-            </div>
-
+        <!-- Clean 3-column timeline -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-20 pt-12 border-t border-dsc-line">
+          <div class="reveal" data-delay="1">
+            <p class="font-serif text-[36px] text-dsc-ink leading-none mb-3">1993</p>
+            <p class="text-[13px] font-medium text-dsc-ink mb-1.5">Início da atividade</p>
+            <p class="text-[13px] text-dsc-muted font-light leading-relaxed">
+              Início do percurso de Domingos Magalhães da Silva na confeção de atoalhados em Santo Tirso.
+            </p>
+          </div>
+          <div class="reveal" data-delay="2">
+            <p class="font-serif text-[36px] text-dsc-ink leading-none mb-3">2001</p>
+            <p class="text-[13px] font-medium text-dsc-ink mb-1.5">Constituição da DSC</p>
+            <p class="text-[13px] text-dsc-muted font-light leading-relaxed">
+              Criação formal da Domingos Silva &amp; Cunha, Lda., consolidando a produção própria e os serviços de
+              confeção.
+            </p>
+          </div>
+          <div class="reveal" data-delay="3">
+            <p class="font-serif text-[36px] text-dsc-ink leading-none mb-3">ISO 9001</p>
+            <p class="text-[13px] font-medium text-dsc-ink mb-1.5">Qualificação e descarbonização</p>
+            <p class="text-[13px] text-dsc-muted font-light leading-relaxed">
+              Implementação do Sistema de Gestão da Qualidade certificado, internacionalização e autoconsumo solar
+              (UPAC).
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= CARROSSEL CONTÍNUO DE MARCAS & SEGMENTOS B2B ================= -->
-    <section class="py-16 bg-dsc-white border-b border-dsc-line overflow-hidden">
-      <div class="max-w-7xl mx-auto px-6 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-dsc-muted block mb-1 flex items-center gap-2">
-            <span class="micro-dot micro-dot-pulse"></span>
-            <span>Ecossistema de Confian&ccedil;a Internacional &middot; Rota&ccedil;&atilde;o B2B</span>
-          </span>
-          <h2 class="font-serif font-normal text-3xl sm:text-4xl text-dsc-navy tracking-tight">Segmentos e Mercados de Atua&ccedil;&atilde;o</h2>
-        </div>
-        
-        <!-- Controls: Status indicator + Pause/Play toggle -->
-        <div class="flex items-center gap-3">
-          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 border border-dsc-line text-[11px] font-mono text-dsc-muted bg-dsc-canvas">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-            <span>Deslocamento cont&iacute;nuo</span>
+    <!-- ================= POLÍTICA DA QUALIDADE (EDITORIAL LEDGER) ================= -->
+    <section id="qualidade" class="py-24 lg:py-32 bg-dsc-paper">
+      <div class="max-w-[1360px] mx-auto px-6 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div class="lg:col-span-5 reveal">
+            <p class="text-[11px] uppercase tracking-[0.16em] text-dsc-muted mb-3">Política da Qualidade</p>
+            <h2 class="font-serif text-[34px] sm:text-[44px] leading-[1.08] text-dsc-ink mb-5">
+              A qualidade dos nossos serviços é uma garantia da nossa competitividade.
+            </h2>
+            <p class="text-[14px] text-dsc-body font-light leading-relaxed">
+              A implementação e a melhoria contínua do nosso Sistema de Gestão da Qualidade permitem uma identificação e
+              avaliação permanente dos fatores de dinamização e sucesso da Domingos Silva &amp; Cunha.
+            </p>
           </div>
-          <button id="carousel-toggle" aria-label="Pausar / Retomar Carrossel" class="px-3 py-1.5 border border-dsc-line hover:border-dsc-navy hover:text-dsc-navy active:scale-95 transition-all text-xs font-mono bg-white flex items-center gap-1.5">
-            <span id="carousel-toggle-icon">&parallel;</span>
-            <span id="carousel-toggle-text">Pausar</span>
-          </button>
-        </div>
-      </div>
 
-      <!-- Continuous Seamless Marquee Track -->
-      <div class="carousel-slow-wrapper py-2">
-        <div id="brands-marquee-track" class="carousel-slow-track">
-          
-          <!-- Card 1: Hotelaria 5 Estrelas -->
-          <div class="w-[320px] sm:w-[360px] bg-dsc-canvas border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-gold text-[9px]">HOTELARIA 5 ESTRELAS</span>
-                <span class="font-mono text-[10px] text-dsc-muted">700 g/m&sup2;</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Luxury Hospitality &amp; Resorts</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Fornecimento cont&iacute;nuo de toalhas de banho densas e tapetes de piso refor&ccedil;ados para hot&eacute;is de luxo em Fran&ccedil;a, Su&iacute;&ccedil;a e It&aacute;lia.
+          <ol class="lg:col-span-7 border-t border-dsc-line divide-y divide-dsc-line reveal" data-delay="1">
+            <li class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 text-[12px] text-dsc-muted">01</span>
+              <p class="col-span-10 sm:col-span-11 text-[14px] text-dsc-body font-light leading-relaxed">
+                A busca constante da satisfação e fidelização do cliente, fundamentais para o crescimento sustentado da
+                empresa e consolidação das nossas relações comerciais.
               </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Lotes com rastreabilidade</span>
-              <span class="text-dsc-navy font-medium">Lavagem a 90&deg;C</span>
-            </div>
-          </div>
-
-          <!-- Card 2: Retalho de Prestígio -->
-          <div class="w-[320px] sm:w-[360px] bg-white border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-navy text-[9px]">RETALHO DE PREST&Iacute;GIO</span>
-                <span class="font-mono text-[10px] text-dsc-muted">550 g/m&sup2;</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">European Department Stores</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Desenvolvimento de cole&ccedil;&otilde;es sazonais de marca pr&oacute;pria em turco penteado e veludo jacquard para redes na Alemanha, &Aacute;ustria e Benelux.
+            </li>
+            <li class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 text-[12px] text-dsc-muted">02</span>
+              <p class="col-span-10 sm:col-span-11 text-[14px] text-dsc-body font-light leading-relaxed">
+                A identificação das necessidades e requisitos dos nossos clientes, incluindo os legais e regulamentares
+                que nos sejam aplicáveis, assegurando o seu integral cumprimento.
               </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Embalamento com c&oacute;digo EAN</span>
-              <span class="text-dsc-navy font-medium">Selo FSC</span>
-            </div>
-          </div>
-
-          <!-- Card 3: Eco-Design & Nordic Living -->
-          <div class="w-[320px] sm:w-[360px] bg-dsc-canvas border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-gold text-[9px]">ECO-DESIGN N&Oacute;RDICO</span>
-                <span class="font-mono text-[10px] text-dsc-muted">GOTS Organic</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Nordic Living Brands</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Produ&ccedil;&atilde;o exclusiva em 100% algod&atilde;o biol&oacute;gico certificado e linho europeu com estruturas waffle 3D para marcas da Escandin&aacute;via.
+            </li>
+            <li class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 text-[12px] text-dsc-muted">03</span>
+              <p class="col-span-10 sm:col-span-11 text-[14px] text-dsc-body font-light leading-relaxed">
+                A resposta, pronta e eficaz, às solicitações que nos são dirigidas.
               </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Certificado GOTS Anexo 6</span>
-              <span class="text-dsc-navy font-medium">Tinto em Fio</span>
-            </div>
-          </div>
-
-          <!-- Card 4: Thermal & Thalasso Spas -->
-          <div class="w-[320px] sm:w-[360px] bg-white border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-navy text-[9px]">BEM-ESTAR &amp; SPAS</span>
-                <span class="font-mono text-[10px] text-dsc-muted">Zero-Twist 600g</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Thermal &amp; Thalasso Spas</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Toalhas e roup&otilde;es de m&aacute;xima absor&ccedil;&atilde;o com fibras sem tor&ccedil;&atilde;o, resistentes ao vapor, cloro e ciclos de desinfe&ccedil;&atilde;o industrial.
+            </li>
+            <li class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 text-[12px] text-dsc-muted">04</span>
+              <p class="col-span-10 sm:col-span-11 text-[14px] text-dsc-body font-light leading-relaxed">
+                O envolvimento, formação e informação, como práticas inerentes à melhoria dos nossos processos.
               </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Secagem ultrarr&aacute;pida</span>
-              <span class="text-dsc-navy font-medium">Toque volumoso</span>
-            </div>
-          </div>
-
-          <!-- Card 5: Heritage Wine & Country Estates -->
-          <div class="w-[320px] sm:w-[360px] bg-dsc-canvas border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-gold text-[9px]">BOUTIQUE ESTATES</span>
-                <span class="font-mono text-[10px] text-dsc-muted">Jacquard Custom</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Heritage Country Estates</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Cole&ccedil;&otilde;es personalizadas com bordaduras jacquard exclusivas e monogramas bordados de alta defini&ccedil;&atilde;o para o Douro, Toscana e Proven&ccedil;a.
+            </li>
+            <li class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 text-[12px] text-dsc-muted">05</span>
+              <p class="col-span-10 sm:col-span-11 text-[14px] text-dsc-body font-light leading-relaxed">
+                O seguimento das tendências do mercado em que nos posicionamos, incluindo os seus riscos e
+                oportunidades, procurando igualmente estar tecnologicamente atualizados.
               </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Bordados indel&eacute;veis</span>
-              <span class="text-dsc-navy font-medium">Bordadura Relevo</span>
-            </div>
-          </div>
-
-          <!-- Card 6: Yachting & Private Aviation -->
-          <div class="w-[320px] sm:w-[360px] bg-white border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-navy text-[9px]">MARINE &amp; AVIATION</span>
-                <span class="font-mono text-[10px] text-dsc-muted">800 g/m&sup2; Premium</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Bespoke Yachting Interiors</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Felpos de alta densidade em algod&atilde;o nobre com acabamento antibacteriano e resist&ecirc;ncia &agrave; salinidade mar&iacute;tima para frotas navais e jatos privados.
+            </li>
+            <li class="py-6 grid grid-cols-12 gap-4 items-baseline">
+              <span class="col-span-2 sm:col-span-1 text-[12px] text-dsc-muted">06</span>
+              <p class="col-span-10 sm:col-span-11 text-[14px] text-dsc-body font-light leading-relaxed">
+                A definição de objetivos ambiciosos, como motor da melhoria contínua do desempenho do nosso Sistema de
+                Gestão da Qualidade.
               </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Tratamento antimicrobiano</span>
-              <span class="text-dsc-navy font-medium">M&oacute;naco &middot; Genebra</span>
-            </div>
-          </div>
-
-          <!-- Duplicate items for seamless continuous infinite marquee loop -->
-          <!-- Card 1 Duplicate -->
-          <div class="w-[320px] sm:w-[360px] bg-dsc-canvas border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0" aria-hidden="true">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-gold text-[9px]">HOTELARIA 5 ESTRELAS</span>
-                <span class="font-mono text-[10px] text-dsc-muted">700 g/m&sup2;</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Luxury Hospitality &amp; Resorts</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Fornecimento cont&iacute;nuo de toalhas de banho densas e tapetes de piso refor&ccedil;ados para hot&eacute;is de luxo em Fran&ccedil;a, Su&iacute;&ccedil;a e It&aacute;lia.
-              </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Lotes com rastreabilidade</span>
-              <span class="text-dsc-navy font-medium">Lavagem a 90&deg;C</span>
-            </div>
-          </div>
-
-          <!-- Card 2 Duplicate -->
-          <div class="w-[320px] sm:w-[360px] bg-white border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0" aria-hidden="true">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-navy text-[9px]">RETALHO DE PREST&Iacute;GIO</span>
-                <span class="font-mono text-[10px] text-dsc-muted">550 g/m&sup2;</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">European Department Stores</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Desenvolvimento de cole&ccedil;&otilde;es sazonais de marca pr&oacute;pria em turco penteado e veludo jacquard para redes na Alemanha, &Aacute;ustria e Benelux.
-              </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Embalamento com c&oacute;digo EAN</span>
-              <span class="text-dsc-navy font-medium">Selo FSC</span>
-            </div>
-          </div>
-
-          <!-- Card 3 Duplicate -->
-          <div class="w-[320px] sm:w-[360px] bg-dsc-canvas border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0" aria-hidden="true">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-gold text-[9px]">ECO-DESIGN N&Oacute;RDICO</span>
-                <span class="font-mono text-[10px] text-dsc-muted">GOTS Organic</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Nordic Living Brands</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Produ&ccedil;&atilde;o exclusiva em 100% algod&atilde;o biol&oacute;gico certificado e linho europeu com estruturas waffle 3D para marcas da Escandin&aacute;via.
-              </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Certificado GOTS Anexo 6</span>
-              <span class="text-dsc-navy font-medium">Tinto em Fio</span>
-            </div>
-          </div>
-
-          <!-- Card 4 Duplicate -->
-          <div class="w-[320px] sm:w-[360px] bg-white border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0" aria-hidden="true">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-navy text-[9px]">BEM-ESTAR &amp; SPAS</span>
-                <span class="font-mono text-[10px] text-dsc-muted">Zero-Twist 600g</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Thermal &amp; Thalasso Spas</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Toalhas e roup&otilde;es de m&aacute;xima absor&ccedil;&atilde;o com fibras sem tor&ccedil;&atilde;o, resistentes ao vapor, cloro e ciclos de desinfe&ccedil;&atilde;o industrial.
-              </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Secagem ultrarr&aacute;pida</span>
-              <span class="text-dsc-navy font-medium">Toque volumoso</span>
-            </div>
-          </div>
-
-          <!-- Card 5 Duplicate -->
-          <div class="w-[320px] sm:w-[360px] bg-dsc-canvas border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0" aria-hidden="true">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-gold text-[9px]">BOUTIQUE ESTATES</span>
-                <span class="font-mono text-[10px] text-dsc-muted">Jacquard Custom</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Heritage Country Estates</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Cole&ccedil;&otilde;es personalizadas com bordaduras jacquard exclusivas e monogramas bordados de alta defini&ccedil;&atilde;o para o Douro, Toscana e Proven&ccedil;a.
-              </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Bordados indel&eacute;veis</span>
-              <span class="text-dsc-navy font-medium">Bordadura Relevo</span>
-            </div>
-          </div>
-
-          <!-- Card 6 Duplicate -->
-          <div class="w-[320px] sm:w-[360px] bg-white border border-dsc-line p-7 flex flex-col justify-between interactive-card shrink-0" aria-hidden="true">
-            <div>
-              <div class="flex justify-between items-center mb-4">
-                <span class="badge-navy text-[9px]">MARINE &amp; AVIATION</span>
-                <span class="font-mono text-[10px] text-dsc-muted">800 g/m&sup2; Premium</span>
-              </div>
-              <h4 class="font-serif text-xl font-medium text-dsc-navy mb-2">Bespoke Yachting Interiors</h4>
-              <p class="text-xs text-dsc-body font-light leading-relaxed">
-                Felpos de alta densidade em algod&atilde;o nobre com acabamento antibacteriano e resist&ecirc;ncia &agrave; salinidade mar&iacute;tima para frotas navais e jatos privados.
-              </p>
-            </div>
-            <div class="mt-6 pt-3.5 border-t border-dsc-line flex items-center justify-between text-[10px] font-mono text-dsc-muted">
-              <span>Tratamento antimicrobiano</span>
-              <span class="text-dsc-navy font-medium">M&oacute;naco &middot; Genebra</span>
-            </div>
-          </div>
-
+            </li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- ================= PARQUE INDUSTRIAL & ESTRUTURA ================= -->
-    <section class="py-24 bg-dsc-canvas border-b border-dsc-line">
-      <div class="max-w-7xl mx-auto px-6">
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          
-          <div class="lg:col-span-6 relative">
-            <div class="aspect-[4/3] bg-dsc-surface overflow-hidden border border-dsc-line shadow-lg img-zoom-container">
-              <img src="../assets/factory_interior.png" alt="Parque Industrial DSC no Vale do Ave" class="w-full h-full object-cover zoom-target">
-            </div>
-            <div class="absolute -bottom-6 -right-6 bg-dsc-navy text-white p-6 shadow-xl hidden sm:block border-l-2 border-dsc-gold max-w-xs">
-              <span class="text-[10px] font-mono uppercase tracking-widest text-dsc-gold block mb-1">Capacidade Operacional</span>
-              <p class="text-xs font-light leading-relaxed text-slate-300">Parque de teares eletrónicos de última geração com controlo de tensão ponto a ponto.</p>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 space-y-6">
-            <span class="font-mono text-xs uppercase tracking-widest text-dsc-muted block mb-2 flex items-center gap-2">
-              <span class="micro-dot"></span>
-              Infraestrutura & Teares
-            </span>
-            <h2 class="font-serif font-normal text-3xl sm:text-4xl text-dsc-navy tracking-tight">Capacidade fabril moderna instalada no berço têxtil português.</h2>
-            <p class="font-sans text-base text-dsc-body font-light leading-relaxed">A nossa unidade fabril integra todas as fases críticas do desenvolvimento têxtil: desde a receção e ensaio de fios de fiações selecionadas, passando por urdissagem e tecelagem em teares de pinças e ar, até ao acabamento dimensional e confeção de alta tolerância.</p>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-xs font-mono">
-              <div class="border border-dsc-line bg-white p-4">
-                <span class="text-dsc-gold font-bold text-sm block mb-1">100%</span>
-                <span class="text-dsc-navy">Inspeção peça a peça antes de embalamento</span>
-              </div>
-              <div class="border border-dsc-line bg-white p-4">
-                <span class="text-dsc-gold font-bold text-sm block mb-1">0.1 mm</span>
-                <span class="text-dsc-navy">Precisão no corte e costura de cantos</span>
-              </div>
-              <div class="border border-dsc-line bg-white p-4">
-                <span class="text-dsc-gold font-bold text-sm block mb-1">90 ºC</span>
-                <span class="text-dsc-navy">Resistência comprovada em lavagem industrial</span>
-              </div>
-              <div class="border border-dsc-line bg-white p-4">
-                <span class="text-dsc-gold font-bold text-sm block mb-1">100% Solar</span>
-                <span class="text-dsc-navy">Energia fotovoltaica na cobertura fabril</span>
-              </div>
-            </div>
-
-            <!-- Botão de Ação para Download de Ficha Corporativa / Lookbook (Módulo D) -->
-            <div class="pt-4">
-              <a href="contactos.html?topic=profile_pdf" class="inline-flex items-center gap-3 border border-dsc-navy bg-dsc-navy text-white hover:bg-dsc-navy-deep hover:border-dsc-gold px-5 py-3 text-xs font-mono uppercase tracking-wider transition-all shadow-sm group">
-                <svg class="w-4 h-4 text-dsc-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                <span>Ficha de Perfil Fabril &amp; Lookbook 2026</span>
-                <span class="text-dsc-gold group-hover:translate-x-1 transition-transform">&rarr;</span>
-              </a>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- ================= TABELA TÉCNICA DE TOLERÂNCIAS & NORMAS ISO (MÓDULO B) ================= -->
-        <div class="mt-20 border border-dsc-line bg-dsc-white shadow-sm overflow-hidden">
-          <div class="p-6 bg-dsc-canvas border-b border-dsc-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div>
-              <span class="font-mono text-[10px] uppercase tracking-widest text-dsc-gold font-bold block mb-1">Laboratório Interno de Controlo de Qualidade</span>
-              <h3 class="font-serif text-2xl font-medium text-dsc-navy">Tolerâncias &amp; Normas Laboratoriais ISO</h3>
-            </div>
-            <span class="badge-navy text-[9px] uppercase">CERTIFICAÇÃO CONTINUA AQL 2.5</span>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs font-sans">
-              <thead>
-                <tr class="bg-dsc-navy text-white font-mono uppercase tracking-widest text-[11px]">
-                  <th class="p-4 sm:p-5 border-r border-slate-700/60 w-1/3">Parâmetro de Ensaio</th>
-                  <th class="p-4 sm:p-5 border-r border-slate-700/60 w-1/3">Norma Internacional</th>
-                  <th class="p-4 sm:p-5 w-1/3 text-dsc-gold font-semibold">Tolerância DSC Garantida</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-dsc-line font-light text-dsc-body font-mono text-[11px]">
-                <tr class="hover:bg-dsc-canvas/50 transition-colors">
-                  <td class="p-4 sm:p-5 font-sans font-medium text-dsc-navy border-r border-dsc-line">Encolhimento Dimensional</td>
-                  <td class="p-4 sm:p-5 border-r border-dsc-line text-dsc-muted">ISO 6330 (Lavagem a 60°C)</td>
-                  <td class="p-4 sm:p-5 font-semibold text-emerald-700">&le; 4.0% (Urdidura e Trama)</td>
-                </tr>
-                <tr class="hover:bg-dsc-canvas/50 transition-colors">
-                  <td class="p-4 sm:p-5 font-sans font-medium text-dsc-navy border-r border-dsc-line">Solidez Tintorial à Lavagem</td>
-                  <td class="p-4 sm:p-5 border-r border-dsc-line text-dsc-muted">ISO 105-C06</td>
-                  <td class="p-4 sm:p-5 font-semibold text-dsc-navy">Grau 4&ndash;5 (Escala de Cinzentos)</td>
-                </tr>
-                <tr class="hover:bg-dsc-canvas/50 transition-colors">
-                  <td class="p-4 sm:p-5 font-sans font-medium text-dsc-navy border-r border-dsc-line">Capacidade de Absorção Hidrófila</td>
-                  <td class="p-4 sm:p-5 border-r border-dsc-line text-dsc-muted">DIN 53924 (Imersão)</td>
-                  <td class="p-4 sm:p-5 font-semibold text-emerald-700">&lt; 3.0 Segundos (Instantânea)</td>
-                </tr>
-                <tr class="hover:bg-dsc-canvas/50 transition-colors">
-                  <td class="p-4 sm:p-5 font-sans font-medium text-dsc-navy border-r border-dsc-line">Resistência Mecânica à Tração de Ourela</td>
-                  <td class="p-4 sm:p-5 border-r border-dsc-line text-dsc-muted">ISO 13934-1</td>
-                  <td class="p-4 sm:p-5 font-semibold text-dsc-navy">&gt; 250 N (Rutura Reforçada)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= TIMELINE HISTÓRICA ================= -->
-    <section class="py-24 bg-white border-b border-dsc-line">
-      <div class="max-w-7xl mx-auto px-6">
-        
-        <div class="text-center max-w-2xl mx-auto mb-16">
-          <span class="font-mono text-xs uppercase tracking-widest text-dsc-muted block mb-2">Quatro Décadas de Saber-Fazer</span>
-          <h2 class="font-serif font-normal text-3xl sm:text-4xl text-dsc-navy tracking-tight mb-4">A Evolução Industrial da DSC</h2>
-          <p class="font-sans text-base text-dsc-body font-light">Da fundação no Vale do Ave à consolidação como parceiro de engenharia têxtil internacional.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-          
-          <div class="border-t-2 border-dsc-navy pt-6 relative interactive-card p-6 bg-dsc-canvas">
-            <span class="font-mono text-xs uppercase tracking-widest text-dsc-gold font-bold block mb-2">1984 — FUNDAÇÃO</span>
-            <h3 class="font-serif font-medium text-xl text-dsc-navy mb-2">Raízes no Vale do Ave</h3>
-            <p class="text-xs text-dsc-body font-light leading-relaxed">Arranque com teares mecânicos dedicados à tecelagem de turco tradicional português de elevada densidade e resistência.</p>
-          </div>
-
-          <div class="border-t-2 border-dsc-navy pt-6 relative interactive-card p-6 bg-dsc-canvas">
-            <span class="font-mono text-xs uppercase tracking-widest text-dsc-gold font-bold block mb-2">1998 — EXPORTAÇÃO</span>
-            <h3 class="font-serif font-medium text-xl text-dsc-navy mb-2">Entrada no Mercado Europeu</h3>
-            <p class="text-xs text-dsc-body font-light leading-relaxed">Primeiros fornecimentos de grande escala para hotelaria e retalho em França, Alemanha e Reino Unido.</p>
-          </div>
-
-          <div class="border-t-2 border-dsc-navy pt-6 relative interactive-card p-6 bg-dsc-canvas">
-            <span class="font-mono text-xs uppercase tracking-widest text-dsc-gold font-bold block mb-2">2012 — MODERNIZAÇÃO</span>
-            <h3 class="font-serif font-medium text-xl text-dsc-navy mb-2">Teares Jacquard Digitais</h3>
-            <p class="text-xs text-dsc-body font-light leading-relaxed">Implementação de teares eletrónicos de alta velocidade e criação do laboratório interno de controlo de qualidade e cor.</p>
-          </div>
-
-          <div class="border-t-2 border-dsc-navy pt-6 relative interactive-card p-6 bg-dsc-canvas">
-            <span class="font-mono text-xs uppercase tracking-widest text-dsc-gold font-bold block mb-2">2026 — SUSTENTABILIDADE</span>
-            <h3 class="font-serif font-medium text-xl text-dsc-navy mb-2">Transição Circular & Energia Limpa</h3>
-            <p class="text-xs text-dsc-body font-light leading-relaxed">100% energia solar fotovoltaica, certificações globais GOTS/OEKO-TEX e integração de fios reciclados de economia circular.</p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= PILARES ================= -->
-    <section class="py-24 bg-dsc-canvas border-b border-dsc-line">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-          
-          <div class="border-t-2 border-dsc-navy pt-6 relative">
-            <span class="font-mono text-xs uppercase tracking-widest text-dsc-gold font-semibold block mb-4 flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold"></span> 01
-            </span>
-            <h3 class="font-serif font-medium text-xl text-dsc-navy mb-3">Saber-Fazer Fabril</h3>
-            <p class="text-sm text-dsc-body font-light leading-relaxed">Domínio profundo das técnicas de tecelagem felpuda, controlo de tensão de urdidura e confeção de alta tolerância.</p>
-          </div>
-
-          <div class="border-t-2 border-dsc-navy pt-6 relative">
-            <span class="font-mono text-xs uppercase tracking-widest text-dsc-gold font-semibold block mb-4 flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold"></span> 02
-            </span>
-            <h3 class="font-serif font-medium text-xl text-dsc-navy mb-3">Rigor Técnico Europeu</h3>
-            <p class="text-sm text-dsc-body font-light leading-relaxed">Garantia de conformidade dimensional, estabilidade de cor e resistência a ciclos exigentes de lavagem industrial.</p>
-          </div>
-
-          <div class="border-t-2 border-dsc-navy pt-6 relative">
-            <span class="font-mono text-xs uppercase tracking-widest text-dsc-gold font-semibold block mb-4 flex items-center gap-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold"></span> 03
-            </span>
-            <h3 class="font-serif font-medium text-xl text-dsc-navy mb-3">Flexibilidade Operacional</h3>
-            <p class="text-sm text-dsc-body font-light leading-relaxed">Capacidade para desenvolver desde pequenas séries exclusivas até lotes industriais de grande escala com consistência.</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- ================= FOOTER INDUSTRIAL NO PADRÃO SIDI ================= -->
-  <footer class="bg-[#070D1E] text-slate-300 border-t border-slate-800">
-    
-    <!-- 1. Pré-Footer / CTA B2B -->
-    <div class="border-b border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div>
-          <span class="text-[10px] font-mono uppercase tracking-widest text-slate-400 block mb-1 flex items-center gap-2">
-            <span class="micro-dot micro-dot-pulse"></span>
-            <span>Capacidade Fabril Europeia</span>
-          </span>
-          <h2 class="font-serif font-normal text-3xl sm:text-4xl text-white tracking-tight">Pronto para elevar os padrões da sua coleção têxtil?</h2>
-        </div>
-        <a href="contactos.html" class="inline-flex items-center gap-3 px-6 py-3.5 bg-white text-dsc-navy hover:bg-dsc-gold hover:text-dsc-navy-deep font-sans text-xs uppercase font-medium tracking-wider transition-all duration-200 shadow-md group">
-          <span>Iniciar Diálogo Técnico</span>
-          <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- 2. Grelha Modular de Conteúdos -->
-    <div class="max-w-7xl mx-auto px-6 py-16">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-        
-        <!-- Coluna 1: Marca & Síntese (Span 4) -->
-        <div class="lg:col-span-4 space-y-4">
-          <div class="flex flex-col">
-            <span class="text-2xl font-bold tracking-tighter text-white flex items-center gap-1">
-              DSC
-              <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold micro-dot-pulse"></span>
-            </span>
-            <span class="text-[10px] uppercase font-mono tracking-widest text-slate-400">Domingos Silva & Cunha</span>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed font-light pr-6">
-            Desenvolvimento e engenharia de têxteis-lar e felpos de alto rendimento. Combinamos coleções de marca própria com produção modular flexível para mercados internacionais.
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-dsc-ink text-white/70 border-t-2 border-dsc-gold/70">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 py-16 lg:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/10">
+        <div class="lg:col-span-4 space-y-3">
+          <div class="font-serif text-[30px] text-white leading-none">DSC</div>
+          <p class="text-[12px] text-white/50">Domingos Silva &amp; Cunha, Lda.</p>
+          <p class="text-[13px] text-white/60 font-light leading-relaxed max-w-xs pt-2">
+            Fabricação, comercialização e serviços de confeção de atoalhados em Portugal. Experiência desde 1993.
           </p>
-          <div class="inline-flex items-center gap-2 pt-2 text-[11px] font-mono text-slate-400">
-            <span class="w-1.5 h-1.5 rounded-full bg-dsc-gold"></span>
-            <span>Norte de Portugal • Vale do Ave</span>
-          </div>
         </div>
-
-        <!-- Coluna 2: Navegação (Span 2) -->
-        <div class="lg:col-span-2 space-y-3">
-          <span class="text-[11px] font-mono uppercase tracking-widest text-white block mb-2">Estrutura</span>
-          <ul class="space-y-2 text-xs font-mono text-slate-400">
-            <li><a href="sobre.html" class="hover:text-white transition-colors">Sobre nós</a></li>
+        <div class="lg:col-span-2">
+          <h3 class="text-[11px] uppercase tracking-[0.16em] text-white mb-4">Navegação</h3>
+          <ul class="space-y-2.5 text-[13px] font-light">
+            <li><a href="index.html" class="hover:text-white transition-colors">Início</a></li>
+            <li><a href="sobre.html" class="hover:text-white transition-colors">Quem Somos</a></li>
+            <li><a href="catalogo.html" class="hover:text-white transition-colors">Produtos</a></li>
             <li><a href="servicos.html" class="hover:text-white transition-colors">Serviços</a></li>
-            <li><a href="catalogo.html" class="hover:text-white transition-colors">Catálogo</a></li>
             <li><a href="sustentabilidade.html" class="hover:text-white transition-colors">Sustentabilidade</a></li>
-            <li><a href="blog.html" class="hover:text-white transition-colors">Blog</a></li>
             <li><a href="contactos.html" class="hover:text-white transition-colors">Contactos</a></li>
           </ul>
         </div>
-
-        <!-- Coluna 3: Especializações (Span 2) -->
-        <div class="lg:col-span-2 space-y-3">
-          <span class="text-[11px] font-mono uppercase tracking-widest text-white block mb-2">Especialidade</span>
-          <ul class="space-y-2 text-xs font-mono text-slate-400">
-            <li><a href="catalogo.html?cat=terry" class="hover:text-white transition-colors">Toalhas Felpo 550g</a></li>
-            <li><a href="catalogo.html?cat=contract" class="hover:text-white transition-colors">Linha Contract 700g</a></li>
-            <li><a href="catalogo.html?cat=waffle" class="hover:text-white transition-colors">Waffle & Linho</a></li>
-            <li><a href="catalogo.html?cat=terry" class="hover:text-white transition-colors">Zero-Twist Macio</a></li>
-            <li><a href="servicos.html" class="hover:text-white transition-colors">Private Label B2B</a></li>
+        <div class="lg:col-span-3">
+          <h3 class="text-[11px] uppercase tracking-[0.16em] text-white mb-4">Institucional</h3>
+          <ul class="space-y-2.5 text-[13px] font-light">
+            <li><a href="sobre.html#qualidade" class="hover:text-white transition-colors">Política da Qualidade (ISO
+                9001)</a></li>
+            <li><a href="sustentabilidade.html#descarbonizacao" class="hover:text-white transition-colors">Projeto de
+                Descarbonização</a></li>
+            <li><a href="sustentabilidade.html#qualificacao" class="hover:text-white transition-colors">Projeto de
+                Qualificação</a></li>
+            <li><a href="sustentabilidade.html#internacionalizacao" class="hover:text-white transition-colors">Projeto
+                de Internacionalização</a></li>
           </ul>
         </div>
-
-        <!-- Coluna 4: Unidade Fabril & Logística (Span 4) -->
-        <div class="lg:col-span-4 space-y-4">
-          <span class="text-[11px] font-mono uppercase tracking-widest text-white block mb-2">Instalações & Logística</span>
-          <div class="space-y-2 text-xs font-mono text-slate-400">
-            <div>
-              <span class="text-slate-200">Sede Fabril:</span>
-              <div class="text-slate-300 font-sans mt-0.5"><span class="ph">Rua Quinta do Pinheiro, N.º 74, 4795-376 Roriz, Santo Tirso</span>, Portugal</div>
-            </div>
-            <div>
-              <span class="text-slate-200">Exportação Direta:</span>
-              <div class="text-slate-300 mt-0.5"><span class="ph">[EMAIL_COMERCIAL@DSC.PT]</span></div>
-            </div>
-            <div class="pt-2 text-[11px] text-slate-400 leading-normal border-t border-slate-800">A 45 min. do Aeroporto Sá Carneiro (OPO) e Porto de Leixões. Expedição de contentores para os principais hubs da Europa.</div>
-          </div>
+        <div class="lg:col-span-3 text-[13px] font-light space-y-3">
+          <h3 class="text-[11px] uppercase tracking-[0.16em] text-white mb-4">Contactos</h3>
+          <p class="leading-relaxed">Rua Quinta do Pinheiro, nº 74<br>4795-512 Roriz, Santo Tirso<br>Portugal</p>
+          <p><a href="tel:+351252881145" class="text-white hover:underline">+351 252 881 145</a><br><span
+              class="text-[11px] text-white/45">(chamada para a rede fixa nacional)</span></p>
+          <p><a href="mailto:geral@dsc-texteis.com" class="text-white hover:underline">geral@dsc-texteis.com</a></p>
         </div>
-
       </div>
-
-      <!-- 3. Barra de Conformidade & Certificações -->
-      <div class="mt-14 pt-8 border-t border-slate-800 grid grid-cols-2 md:grid-cols-4 gap-4 text-center font-mono text-xs">
-        <div class="border border-slate-800 p-3 bg-slate-900/40 hover:border-dsc-gold/40 transition-colors">
-          <div class="text-[10px] text-slate-400 uppercase flex items-center justify-center gap-1.5"><span class="w-1 h-1 rounded-full bg-dsc-gold"></span> Segurança Química</div>
-          <div class="text-white mt-1"><span class="ph">[OEKO-TEX STANDARD 100]</span></div>
-        </div>
-        <div class="border border-slate-800 p-3 bg-slate-900/40 hover:border-dsc-gold/40 transition-colors">
-          <div class="text-[10px] text-slate-400 uppercase flex items-center justify-center gap-1.5"><span class="w-1 h-1 rounded-full bg-dsc-gold"></span> Fibras Orgânicas</div>
-          <div class="text-white mt-1"><span class="ph">[GOTS CERTIFIED]</span></div>
-        </div>
-        <div class="border border-slate-800 p-3 bg-slate-900/40 hover:border-dsc-gold/40 transition-colors">
-          <div class="text-[10px] text-slate-400 uppercase flex items-center justify-center gap-1.5"><span class="w-1 h-1 rounded-full bg-dsc-gold"></span> Origem & Fabricação</div>
-          <div class="text-white mt-1 font-medium">MADE IN PORTUGAL (UE)</div>
-        </div>
-        <div class="border border-slate-800 p-3 bg-slate-900/40 hover:border-dsc-gold/40 transition-colors">
-          <div class="text-[10px] text-slate-400 uppercase flex items-center justify-center gap-1.5"><span class="w-1 h-1 rounded-full bg-dsc-gold"></span> Auditoria Social</div>
-          <div class="text-white mt-1"><span class="ph">[SMETA / SEDEX]</span></div>
-        </div>
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-white/45">
+        <p>&copy; 2026 Domingos Silva &amp; Cunha, Lda. Todos os direitos reservados.</p>
+        <p>Roriz, Santo Tirso · Portugal</p>
       </div>
     </div>
-
-    <!-- 4. Sub-Footer Jurídico -->
-    <div class="border-t border-slate-800/80 bg-[#050914]">
-      <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center text-[11px] font-mono text-slate-400 gap-4">
-        <div>
-          <span>&copy; 2026 DSC (Domingos Silva & Cunha, Lda.). Todos os direitos reservados.</span>
-          <span class="mx-2 hidden md:inline">•</span>
-          <span class="block md:inline mt-1 md:mt-0">NIF: <span class="ph">505 528 606</span></span>
-        </div>
-        <div class="flex items-center space-x-6">
-          <a href="contactos.html" class="hover:text-white transition-colors">Termos B2B</a>
-          <a href="contactos.html" class="hover:text-white transition-colors">Privacidade</a>
-          <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener" class="hover:text-white transition-colors">Livro de Reclamações</a>
-        </div>
-      </div>
-    </div>
-
   </footer>
 
-  <!-- Script de Controlo do Carrossel Contínuo de Marcas -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const track = document.getElementById('brands-marquee-track');
-      const toggleBtn = document.getElementById('carousel-toggle');
-      const toggleIcon = document.getElementById('carousel-toggle-icon');
-      const toggleText = document.getElementById('carousel-toggle-text');
-
-      let isPaused = false;
-
-      if (track && toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-          isPaused = !isPaused;
-          if (isPaused) {
-            track.style.animationPlayState = 'paused';
-            toggleIcon.innerHTML = '&#9658;';
-            toggleText.textContent = 'Retomar';
-          } else {
-            track.style.animationPlayState = 'running';
-            toggleIcon.innerHTML = '&parallel;';
-            toggleText.textContent = 'Pausar';
-          }
-        });
-      }
-    });
-  </script>
-
+  <button id="back-to-top" aria-label="Voltar ao topo"
+    class="fixed bottom-6 right-6 z-40 w-10 h-10 bg-dsc-ink text-white flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:bg-dsc-earth">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 16 16">
+      <path stroke-linecap="square" stroke-width="1.3" d="M8 13V3M4 7l4-4 4 4" />
+    </svg>
+  </button>
 </body>
+
 </html>

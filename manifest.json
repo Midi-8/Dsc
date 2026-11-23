@@ -1,11 +1,11 @@
 {
-  "name": "DSC — Domingos Silva & Cunha, Lda.",
+  "name": "DSC Têxteis — Domingos Silva & Cunha, Lda.",
   "short_name": "DSC Têxteis",
-  "description": "Fabricante industrial de têxteis-lar e felpos de banho de alto rendimento no Norte de Portugal.",
+  "description": "Fabricação, comercialização e serviços de confeção de atoalhados em Roriz, Santo Tirso, Portugal.",
   "start_url": "/html/index.html",
   "display": "standalone",
-  "background_color": "#0F172A",
-  "theme_color": "#0F172A",
+  "background_color": "#F3EDE2",
+  "theme_color": "#1A354D",
   "icons": [
     {
       "src": "/favicon.svg",
