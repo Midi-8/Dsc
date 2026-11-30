@@ -11,7 +11,7 @@ const DSC_PRODUCTS = [
     name: 'Toalhas de Banho Clássicas',
     subtitle: 'Felpo de algodão macio e absorvente para uso diário.',
     description: 'Toalhas de banho confecionadas com bainhas duplas cuidadas e toque equilibrado, preparadas para retalho, lar e coleções de marca própria.',
-    image: '../assets/folded_towels.png',
+    image: '../assets/real_toalhas_empilhadas.jpg',
     use: 'Lar, Retalho e Marca Própria',
     finish: 'Bainha dupla · Etiquetagem à medida',
     custom: 'Cores, medidas, bordado e embalagem'
@@ -23,7 +23,7 @@ const DSC_PRODUCTS = [
     name: 'Linha Hotelaria',
     subtitle: 'Atoalhado encorpado desenvolvido para lavagens frequentes.',
     description: 'Concebida para responder às exigências de hotelaria e alojamento, unindo conforto no toque com costuras reforçadas e estabilidade dimensional.',
-    image: '../assets/terry_macro.png',
+    image: '../assets/real_palete_toalhas.jpg',
     use: 'Hotelaria, Spas e Alojamento',
     finish: 'Costuras reforçadas · Alta durabilidade',
     custom: 'Personalização com logótipo ou etiqueta'
@@ -35,7 +35,7 @@ const DSC_PRODUCTS = [
     name: 'Felpo Volumoso',
     subtitle: 'Toque leve e esponjoso com secagem prática.',
     description: 'Atoalhado de elevada suavidade para coleções residenciais e boutiques que privilegiam leveza, volume e apresentação discreta.',
-    image: '../assets/zero_twist.jpg',
+    image: '../assets/real_corte_dsc.jpg',
     use: 'Boutiques e Uso Residencial',
     finish: 'Acabamento macio · Paleta neutra',
     custom: 'Conjuntos de rosto, mão, banho e lençol'
@@ -47,7 +47,7 @@ const DSC_PRODUCTS = [
     name: 'Roupões de Banho',
     subtitle: 'Confeção cuidada em felpo ou ninho de abelha.',
     description: 'Roupões com gola xaile ou quimono, bolsos aplicados e cinto integrado, confecionados com atenção ao cair da peça e ao conforto.',
-    image: '../assets/spa_bathrobe.jpg',
+    image: '../assets/real_inspecao_fabrica.jpg',
     use: 'Lar, Spas e Hotelaria',
     finish: 'Gola xaile ou quimono · Costuras limpas',
     custom: 'Tamanhos S a XXL · Bordado opcional'
@@ -59,7 +59,7 @@ const DSC_PRODUCTS = [
     name: 'Toalhas de Praia',
     subtitle: 'Texturas leves e resistentes para exterior e lazer.',
     description: 'Toalhas de praia pensadas para coleções sazonais e resorts, com dimensões generosas, secagem rápida e boa resistência ao uso exterior.',
-    image: '../assets/ribbed_towel.jpg',
+    image: '../assets/real_carrinhos_toalhas.jpg',
     use: 'Praia, Piscina e Resorts',
     finish: 'Bainhas lisas ou franjas · Texturas caneladas',
     custom: 'Dimensões personalizadas · Marca própria'
@@ -71,7 +71,7 @@ const DSC_PRODUCTS = [
     name: 'Toalhas de Mesa & Derivados',
     subtitle: 'Têxteis de mesa e artigos derivados confecionados à medida.',
     description: 'Toalhas de mesa, guardanapos e artigos têxteis derivados com acabamento cuidado nos cantos e bainhas, adaptados a uso doméstico ou restauração.',
-    image: '../assets/waffle_towel.jpg',
+    image: '../assets/real_bobines_linhas.jpg',
     use: 'Lar, Decoração e Restauração',
     finish: 'Canto mitrado ou bainha fina',
     custom: 'Medidas especiais por encomenda'
@@ -83,7 +83,7 @@ const DSC_PRODUCTS = [
     name: 'Tapetes de Banho',
     subtitle: 'Complemento denso e estável coordenável com toalhas.',
     description: 'Tapetes de banho confecionados em coordenação com as linhas de banho, oferecendo boa absorção, pisada firme e fácil manutenção.',
-    image: '../assets/hotel_bath_mat.jpg',
+    image: '../assets/real_linha_confecao.jpg',
     use: 'Lar e Hotelaria',
     finish: 'Moldura estruturada · Fácil manutenção',
     custom: 'Coordenável com linhas de banho DSC'

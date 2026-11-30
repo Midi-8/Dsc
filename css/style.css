@@ -6,17 +6,21 @@
  */
 
 :root {
-  --dsc-white:     #FFFFFF;
-  --dsc-paper:     #F3EDE2;
-  --dsc-stone:     #EAE1D3;
-  --dsc-line:      #DDD3C3;
-  --dsc-ink:       #1A354D;
-  --dsc-blue-soft: #2B5273;
-  --dsc-body:      #3C4954;
-  --dsc-muted:     #6E7882;
-  --dsc-gold:      #B5945B;
+  --dsc-white:         #FFFFFF;
+  --dsc-paper:         #FAF7F2;
+  --dsc-stone:         #F2ECE1;
+  --dsc-line:          #E2D9C8;
+  --dsc-ink:           #1C1917;
+  --dsc-blue-soft:     #1C1917;
+  --dsc-body:          #1C1917;
+  --dsc-muted:         #1C1917;
+  --dsc-gold:          #B5945B;
+  --dsc-text-title:    #1C1917;
+  --dsc-text-subtitle: #1C1917;
+  --dsc-text-body:     #1C1917;
 
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
 }
 
 *, *::before, *::after {
@@ -76,7 +80,7 @@ a {
 
 .site-header.header-solid,
 .site-header.scrolled {
-  background: rgba(243, 237, 226, 0.94);
+  background: rgba(250, 247, 242, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--dsc-line);
@@ -132,16 +136,12 @@ a {
   font-size: 0.8125rem;
   font-weight: 400;
   letter-spacing: 0.01em;
-  opacity: 0.82;
-  transition: opacity 200ms ease, color 200ms ease;
-}
-
-.nav-link:hover,
-.nav-link.active {
+  color: inherit;
   opacity: 1;
+  transition: opacity 220ms var(--ease-out);
 }
 
-.nav-link.active::after {
+.nav-link::after {
   content: '';
   position: absolute;
   left: 0;
@@ -149,6 +149,19 @@ a {
   bottom: -4px;
   height: 1.5px;
   background: var(--dsc-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-out);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  opacity: 1;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
 }
 
 /* Fullscreen Mobile Overlay */
@@ -193,21 +206,50 @@ a {
 }
 
 /* ============================================================
-   IMAGE CONTAINERS & HOVER
+   HERO ENTRANCE & IMAGE CONTAINERS
    ============================================================ */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#hero-content {
+  animation: hero-enter 550ms var(--ease-out) both;
+}
+
 .media-frame {
   overflow: hidden;
   position: relative;
   background: var(--dsc-stone);
+  transition: box-shadow 360ms var(--ease-out), transform 360ms var(--ease-out);
 }
 
 .media-frame img {
-  transition: transform 850ms var(--ease-out);
+  transition: transform 600ms var(--ease-out), filter 450ms var(--ease-out);
   will-change: transform;
 }
 
+.group:hover .media-frame {
+  box-shadow: 0 14px 32px rgba(28, 25, 23, 0.12);
+}
+
 .group:hover .media-frame img {
-  transform: scale(1.04);
+  transform: scale(1.045);
+  filter: contrast(1.03);
+}
+
+.group h3 {
+  transition: transform 280ms var(--ease-out);
+}
+
+.group:hover h3 {
+  transform: translateX(3px);
 }
 
 /* ============================================================
@@ -245,14 +287,14 @@ a {
    ============================================================ */
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 650ms var(--ease-out), transform 650ms var(--ease-out);
+  transform: translate3d(0, 18px, 0) scale(0.992);
+  transition: opacity 460ms var(--ease-out), transform 460ms var(--ease-out);
   will-change: opacity, transform;
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .reveal[data-delay="1"] { transition-delay: 70ms; }
@@ -269,7 +311,7 @@ a {
   font-size: 0.875rem;
   color: var(--dsc-muted);
   border-bottom: 1.5px solid transparent;
-  transition: color 200ms ease, border-color 200ms ease;
+  transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
 
 .filter-tab:hover {
@@ -283,7 +325,7 @@ a {
 }
 
 .dsc-modal {
-  transition: opacity 260ms var(--ease-out), visibility 260ms var(--ease-out);
+  transition: opacity 240ms var(--ease-out), visibility 240ms var(--ease-out);
 }
 
 .dsc-modal.is-hidden {
@@ -299,8 +341,8 @@ a {
 }
 
 .dsc-modal-panel {
-  transition: transform 320ms var(--ease-out);
-  transform: translateY(12px) scale(0.985);
+  transition: transform 280ms var(--ease-out);
+  transform: translateY(10px) scale(0.985);
 }
 
 .dsc-modal.is-open .dsc-modal-panel {
@@ -320,10 +362,10 @@ a {
   border-left: 2px solid var(--dsc-gold);
   padding: 0.85rem 1.25rem;
   font-size: 0.8125rem;
-  box-shadow: 0 16px 36px rgba(19, 38, 69, 0.22);
+  box-shadow: 0 16px 36px rgba(28, 25, 23, 0.22);
   transform: translateY(140%);
   opacity: 0;
-  transition: transform 350ms var(--ease-out), opacity 350ms var(--ease-out);
+  transition: transform 320ms var(--ease-out), opacity 320ms var(--ease-out);
 }
 
 .dsc-toast.show {
@@ -342,11 +384,12 @@ a {
   padding: 0.75rem 0;
   font-size: 0.9375rem;
   color: var(--dsc-ink);
-  transition: border-color 220ms ease;
+  transition: border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
 }
 
 .field-input::placeholder {
-  color: #9C968B;
+  color: #1C1917;
+  opacity: 0.75;
 }
 
 .field-input:focus {
@@ -355,11 +398,147 @@ a {
 }
 
 /* ============================================================
+   LIGHT CREAM SURFACES & UNIFORM READABLE TYPOGRAPHY
+   ============================================================ */
+.bg-dsc-paper,
+.bg-dsc-cream {
+  background-color: var(--dsc-paper) !important;
+  color: var(--dsc-ink);
+}
+
+.bg-dsc-stone,
+.bg-dsc-beige {
+  background-color: var(--dsc-stone) !important;
+  color: var(--dsc-ink);
+}
+
+.bg-white {
+  background-color: var(--dsc-white) !important;
+  color: var(--dsc-ink);
+}
+
+.bg-dsc-ink {
+  background-color: var(--dsc-ink) !important;
+  color: var(--dsc-white);
+}
+
+.border-dsc-line {
+  border-color: var(--dsc-line) !important;
+}
+
+.divide-dsc-line > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--dsc-line) !important;
+}
+
+/* Headings on light cream: neutral dark charcoal (not blue) */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--dsc-text-title);
+}
+
+/* Keep white text on dark surfaces (Hero, Footer, Dark Buttons) */
+#hero-section,
+#hero-section h1,
+footer,
+footer h1, footer h2, footer h3, footer h4,
+.bg-dsc-ink,
+.bg-dsc-ink h1, .bg-dsc-ink h2, .bg-dsc-ink h3 {
+  color: var(--dsc-white) !important;
+}
+
+/* Unify text color without blue tint; hierarchy via size, weight & opacity */
+.text-dsc-ink,
+.text-dsc-blue,
+.text-dsc-blueSoft,
+.text-dsc-olive {
+  color: var(--dsc-text-title) !important;
+}
+
+.text-dsc-body {
+  color: var(--dsc-text-body) !important;
+}
+
+.text-dsc-muted {
+  color: var(--dsc-muted) !important;
+}
+
+p, li, dt, dd, label, input, textarea, select, button {
+  color: inherit;
+}
+
+/* ============================================================
+   MICRO-INTERACTIONS (GPU-friendly, silky & tactile)
+   ============================================================ */
+button,
+.btn,
+.btn-contact {
+  transition: transform 260ms var(--ease-spring),
+              background-color 240ms var(--ease-out),
+              border-color 240ms var(--ease-out),
+              color 240ms var(--ease-out),
+              box-shadow 260ms var(--ease-out);
+  cursor: pointer;
+}
+
+button:hover,
+.btn:hover,
+.btn-contact:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(28, 25, 23, 0.16);
+}
+
+button:active,
+.btn:active,
+.btn-contact:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 120ms;
+}
+
+.btn-contact svg,
+.link-line svg {
+  transition: transform 280ms var(--ease-spring);
+}
+
+.btn-contact:hover svg {
+  transform: translateX(2px) scale(1.08);
+}
+
+.link-line:hover svg {
+  transform: translateX(5px);
+}
+
+.media-frame img {
+  transition: transform 600ms var(--ease-out);
+}
+
+.group:hover .media-frame img {
+  transform: scale(1.045);
+}
+
+.card {
+  transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out), border-color 280ms var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(28, 25, 23, 0.12);
+}
+
+/* Subtle interactive polish on architectural list & ledger rows */
+.divide-dsc-line > div {
+  transition: background-color 240ms var(--ease-out), padding-left 260ms var(--ease-out);
+}
+
+.divide-dsc-line > div:hover {
+  background-color: rgba(181, 148, 91, 0.06);
+  padding-left: 0.5rem;
+}
+
+/* ============================================================
    SCROLLBAR & ACCESSIBILITY
    ============================================================ */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: var(--dsc-paper); }
-::-webkit-scrollbar-thumb { background: #CFC4B2; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); }
 ::-webkit-scrollbar-thumb:hover { background: var(--dsc-gold); }
 
 :focus-visible {
@@ -368,6 +547,16 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none !important; }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
