@@ -1,0 +1,6 @@
+Contact: mailto:geral@dsc-texteis.com
+Contact: https://www.dsc-texteis.com/pt/contactos
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: pt, en
+Canonical: https://www.dsc-texteis.com/.well-known/security.txt
+Policy: https://www.dsc-texteis.com/pt/privacidade
