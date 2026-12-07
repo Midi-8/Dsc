@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import type { Locale } from "@/i18n/locales";
 
@@ -17,7 +17,6 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
       : `Information request regarding ${produtoParam}.`
     : "";
 
-  const [copiedField, setCopiedField] = useState<string | null>(null);
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
   const [email, setEmail] = useState("");
@@ -31,13 +30,6 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
   } | null>(null);
 
   const mensagem = customMessage ?? defaultMessage;
-
-  function copyValue(key: string, val: string) {
-    navigator.clipboard?.writeText(val).then(() => {
-      setCopiedField(key);
-      setTimeout(() => setCopiedField(null), 2200);
-    });
-  }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -86,18 +78,14 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
     setRgpd(false);
   }
 
-  // Exact LASA Group Salient minimal underline input style
   const inputClass =
-    "w-full bg-transparent border-0 border-b border-ink/25 py-3.5 text-[15px] text-ink placeholder:text-muted/80 focus:outline-none focus:border-ink transition-colors";
+    "w-full bg-transparent border-0 border-b border-ink/25 py-3.5 text-[15px] text-ink placeholder:text-muted/80 focus:outline-none transition-colors";
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
       {/* Left Column: Exact LASA "WHERE TO FIND US" block */}
       <div className="lg:col-span-5 space-y-10">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.22em] text-muted font-medium mb-5">
-            {pt ? "ONDE NOS ENCONTRAR" : "WHERE TO FIND US"}
-          </p>
           <h2 className="font-serif text-[32px] sm:text-[40px] leading-[1.16] text-ink">
             {COMPANY.addressLine1}, {COMPANY.addressLine2}
           </h2>
@@ -106,85 +94,36 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
           </p>
         </div>
 
-        <div className="pt-8 border-t border-line space-y-6 text-[16px] text-ink font-light">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <span className="text-muted">
-                {pt ? "Telefone: " : "Phone: "}
-              </span>
-              <a
-                href={COMPANY.phoneHref}
-                className="font-normal text-ink hover:underline underline-offset-4 tabular-nums"
-              >
-                {COMPANY.phoneDisplay}
-              </a>
-              <p className="text-[12px] text-muted mt-1">
-                (
-                {pt
-                  ? "chamada para a rede fixa nacional"
-                  : "national fixed-line call"}
-                )
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => copyValue("phone", COMPANY.phoneDisplay)}
-              className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors cursor-pointer pt-1"
+        <div className="pt-8 border-t border-line space-y-5 text-[16px] text-ink font-light">
+          <p>
+            <span className="text-muted">
+              {pt ? "Telefone: " : "Phone: "}
+            </span>
+            <a
+              href={COMPANY.phoneHref}
+              className="link-sweep font-normal text-ink hover:text-gold transition-colors duration-250 tabular-nums"
             >
-              {copiedField === "phone" ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-gold" />
-                  <span>{pt ? "Copiado" : "Copied"}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{pt ? "Copiar" : "Copy"}</span>
-                </>
-              )}
-            </button>
-          </div>
+              {COMPANY.phoneDisplay}
+            </a>
+          </p>
 
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <span className="text-muted">Email: </span>
-              <a
-                href={`mailto:${COMPANY.email}`}
-                className="font-normal text-ink hover:underline underline-offset-4"
-              >
-                {COMPANY.email}
-              </a>
-            </div>
-            <button
-              type="button"
-              onClick={() => copyValue("email", COMPANY.email)}
-              className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em] text-muted hover:text-ink transition-colors cursor-pointer"
+          <p>
+            <span className="text-muted">Email: </span>
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="link-sweep font-normal text-ink hover:text-gold transition-colors duration-250"
             >
-              {copiedField === "email" ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-gold" />
-                  <span>{pt ? "Copiado" : "Copied"}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>{pt ? "Copiar" : "Copy"}</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          <p className="text-[13px] text-muted tabular-nums pt-2">
-            GPS: {COMPANY.coordinates.lat}, {COMPANY.coordinates.lng}
+              {COMPANY.email}
+            </a>
           </p>
         </div>
       </div>
 
       {/* Right Column: Exact LASA "LET'S TALK" minimal underline form */}
       <div className="lg:col-span-7 lg:pl-8">
-        <p className="text-[11px] uppercase tracking-[0.22em] text-muted font-medium mb-8">
-          {pt ? "VAMOS FALAR" : "LET'S TALK"}
-        </p>
+        <h2 className="font-serif text-[32px] sm:text-[38px] leading-[1.16] text-ink mb-8">
+          {pt ? "Enviar mensagem" : "Send a message"}
+        </h2>
 
         <form onSubmit={handleSubmit} className="space-y-8" noValidate>
           <input
@@ -199,7 +138,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-            <div>
+            <div className="field-sweep">
               <label htmlFor="nome" className="sr-only">
                 {pt ? "Nome *" : "Name *"}
               </label>
@@ -216,7 +155,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
               />
             </div>
 
-            <div>
+            <div className="field-sweep">
               <label htmlFor="telefone" className="sr-only">
                 {pt ? "Telefone" : "Phone Number"}
               </label>
@@ -233,7 +172,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div>
+          <div className="field-sweep">
             <label htmlFor="email" className="sr-only">
               {pt ? "Endereço de Email *" : "Email Address *"}
             </label>
@@ -250,7 +189,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
             />
           </div>
 
-          <div>
+          <div className="field-sweep">
             <label htmlFor="mensagem" className="sr-only">
               {pt ? "Mensagem *" : "Message *"}
             </label>
@@ -262,7 +201,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
               value={mensagem}
               onChange={(e) => setCustomMessage(e.target.value)}
               placeholder={pt ? "Mensagem *" : "Message *"}
-              className={`${inputClass} resize-y`}
+              className={`${inputClass} block resize-y`}
             />
           </div>
 
@@ -297,10 +236,13 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
           <div className="pt-2">
             <button
               type="submit"
-              className="inline-flex items-center gap-3 px-9 py-4 rounded-full bg-ink text-white text-[13px] tracking-[0.06em] hover:bg-gold transition-colors duration-200 cursor-pointer"
+              className="btn-dsc-orange group inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-ink text-white text-[13px] font-medium tracking-[0.015em] cursor-pointer"
             >
-              <span>{pt ? "Enviar Mensagem" : "Send Message"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{pt ? "Enviar" : "Send"}</span>
+              <ArrowRight
+                className="w-4 h-4 transition-[translate] duration-300 ease-out group-hover:translate-x-1"
+                strokeWidth={1.7}
+              />
             </button>
           </div>
         </form>

@@ -1,173 +1,208 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowUp } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
+
+function FooterLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link
+      href={href}
+      className="link-sweep text-[14px] text-body hover:text-gold transition-colors duration-300"
+    >
+      {label}
+    </Link>
+  );
+}
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const t = DICTIONARY[locale];
   const pt = locale === "pt";
 
   return (
-    <footer className="bg-white text-body border-t-2 border-ink">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-12 lg:pt-20 lg:pb-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10 pb-16">
-          {/* Col 1: Brand Mark */}
-          <div className="lg:col-span-4 space-y-4">
+    <footer className="bg-white text-body border-t border-line">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-10 lg:pt-20 lg:pb-12">
+        {/* 4-Column Architectural Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10 pb-14 lg:pb-16">
+          {/* Col 1: Brand Identity */}
+          <div className="lg:col-span-4 space-y-5">
             <Link href={`/${locale}`} className="inline-block">
               <Image
-                src="/images/brand/dsc-logo.webp"
+                src="/images/brand/dsc-confeccoes-logo-dark.webp"
                 alt="DSC Confecções"
-                width={132}
-                height={124}
+                width={150}
+                height={141}
                 className="h-14 w-auto object-contain"
               />
             </Link>
-            <p className="text-[13px] font-medium text-ink">{COMPANY.name}</p>
-            <p className="text-[13px] text-muted font-light leading-relaxed max-w-xs">
+            <p className="text-[14px] text-muted font-light leading-relaxed max-w-xs">
               {t.footer.tagline}
             </p>
-          </div>
-
-          {/* Col 2: Legal & Institutional (mirrors LASA Footer Col 2) */}
-          <div className="lg:col-span-3 space-y-2.5 text-[14px] font-light">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-muted mb-4 font-medium">
-              {t.footer.instTitle}
+            <p className="text-[11px] uppercase tracking-[0.2em] text-muted/80">
+              {pt ? "PORTUGAL · DESDE 1993" : "PORTUGAL · SINCE 1993"}
             </p>
-            <ul className="space-y-2.5">
-              <li>
-                <Link
-                  href={`/${locale}/privacidade`}
-                  className="text-ink/80 hover:text-ink hover:underline underline-offset-4 transition-colors"
-                >
-                  {pt ? "Política de Privacidade" : "Privacy Policy"}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/cookies`}
-                  className="text-ink/80 hover:text-ink hover:underline underline-offset-4 transition-colors"
-                >
-                  {pt ? "Política de Cookies" : "Cookies Policy"}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/quem-somos#qualidade`}
-                  className="text-ink/80 hover:text-ink hover:underline underline-offset-4 transition-colors"
-                >
-                  {t.footer.qualityLink}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={`/${locale}/qualidade-projetos`}
-                  className="text-ink/80 hover:text-ink hover:underline underline-offset-4 transition-colors"
-                >
-                  {pt ? "Projetos Cofinanciados" : "EU Co-Funded Projects"}
-                </Link>
-              </li>
-            </ul>
           </div>
 
-          {/* Col 3: Navigation & Language Switcher (mirrors LASA Footer Col 3) */}
-          <div className="lg:col-span-2 space-y-2.5 text-[14px] font-light">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-muted mb-4 font-medium">
+          {/* Col 2: Navegação */}
+          <div className="lg:col-span-2 space-y-4">
+            <h3 className="font-sans text-[11px] uppercase tracking-[0.2em] text-ink font-medium">
               {t.footer.navTitle}
-            </p>
-            <ul className="space-y-2.5">
+            </h3>
+            <ul className="space-y-2.5 font-light">
               <li>
-                <Link
+                <FooterLink href={`/${locale}`} label={t.nav.home} />
+              </li>
+              <li>
+                <FooterLink
                   href={`/${locale}/quem-somos`}
-                  className="text-ink/80 hover:text-ink hover:underline underline-offset-4 transition-colors"
-                >
-                  {t.nav.about}
-                </Link>
+                  label={t.nav.about}
+                />
               </li>
               <li>
-                <Link
+                <FooterLink
                   href={`/${locale}/servicos`}
-                  className="text-ink/80 hover:text-ink hover:underline underline-offset-4 transition-colors"
-                >
-                  {t.nav.services}
-                </Link>
+                  label={t.nav.services}
+                />
               </li>
               <li>
-                <Link
+                <FooterLink
+                  href={`/${locale}/qualidade-projetos`}
+                  label={t.nav.quality}
+                />
+              </li>
+              <li>
+                <FooterLink
                   href={`/${locale}/contactos`}
-                  className="text-ink/80 hover:text-ink hover:underline underline-offset-4 transition-colors"
-                >
-                  {t.nav.contact}
-                </Link>
+                  label={t.nav.contact}
+                />
               </li>
             </ul>
-
-            <div className="pt-4 flex items-center gap-3 text-[12px]">
-              <Link
-                href="/pt"
-                className={
-                  pt
-                    ? "text-ink font-medium underline underline-offset-4"
-                    : "text-muted hover:text-ink transition-colors"
-                }
-              >
-                Português
-              </Link>
-              <span className="text-line">/</span>
-              <Link
-                href="/en"
-                className={
-                  !pt
-                    ? "text-ink font-medium underline underline-offset-4"
-                    : "text-muted hover:text-ink transition-colors"
-                }
-              >
-                English
-              </Link>
-            </div>
           </div>
 
-          {/* Col 4: Direct Contact Details */}
-          <div className="lg:col-span-3 space-y-2.5 text-[14px] font-light">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-muted mb-4 font-medium">
+          {/* Col 3: Contactos */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-sans text-[11px] uppercase tracking-[0.2em] text-ink font-medium">
               {t.footer.contactTitle}
-            </p>
-            <p className="text-ink/85 leading-relaxed">
-              {COMPANY.addressLine1}
-              <br />
-              {COMPANY.addressLine2}
-              <br />
-              {COMPANY.country}
-            </p>
-            <p className="pt-1">
-              <a
-                href={COMPANY.phoneHref}
-                className="text-ink font-normal hover:underline underline-offset-4 tabular-nums"
-              >
-                {COMPANY.phoneDisplay}
-              </a>
-              <br />
-              <span className="text-[11px] text-muted">
-                ({t.contactBand.phoneNote})
-              </span>
-            </p>
-            <p>
-              <a
-                href={`mailto:${COMPANY.email}`}
-                className="text-ink font-normal hover:underline underline-offset-4"
-              >
-                {COMPANY.email}
-              </a>
-            </p>
+            </h3>
+            <ul className="space-y-2.5 text-[14px] font-light">
+              <li>
+                <a
+                  href={COMPANY.phoneHref}
+                  className="link-sweep text-ink hover:text-gold transition-colors duration-300 tabular-nums"
+                >
+                  {COMPANY.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${COMPANY.email}`}
+                  className="link-sweep text-ink hover:text-gold transition-colors duration-300"
+                >
+                  {COMPANY.email}
+                </a>
+              </li>
+              <li className="pt-1 text-muted leading-relaxed">
+                {COMPANY.addressLine1}
+                <br />
+                {COMPANY.addressLine2}
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Dados Legais */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-sans text-[11px] uppercase tracking-[0.2em] text-ink font-medium">
+              {pt ? "Dados Legais" : "Legal"}
+            </h3>
+            <div className="space-y-2 text-[14px] font-light">
+              <p className="text-ink font-medium">{COMPANY.name}</p>
+              <p className="text-muted leading-relaxed">
+                {pt ? "Sede: " : "HQ: "}
+                {COMPANY.addressLine1}, {COMPANY.addressLine2}
+              </p>
+              <p className="text-muted">
+                {pt ? "Certificação ISO 9001" : "ISO 9001 Certified"}
+              </p>
+            </div>
+            <ul className="pt-2 space-y-2 font-light">
+              <li>
+                <FooterLink
+                  href={`/${locale}/privacidade`}
+                  label={pt ? "Política de Privacidade" : "Privacy Policy"}
+                />
+              </li>
+              <li>
+                <FooterLink
+                  href={`/${locale}/cookies`}
+                  label={pt ? "Política de Cookies" : "Cookies Policy"}
+                />
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Copyright Row */}
-        <div className="pt-7 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-4 text-[12px] text-muted">
-          <p>
-            &copy; 2026 {COMPANY.name} — {t.footer.rights}
+        {/* Hairline Divider + 3-Slot Bottom Bar */}
+        <div className="pt-7 border-t border-line grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-[12px] text-muted">
+          {/* Left: Copyright */}
+          <p className="text-center md:text-left">
+            &copy; 2026 {COMPANY.name} {t.footer.rights}
           </p>
-          <p>Roriz, Santo Tirso · Made in Portugal</p>
+
+          {/* Center: Desenvolvido por midi8 */}
+          <p className="text-center text-body">
+            {pt ? "Desenvolvido por " : "Developed by "}
+            <a
+              href="https://midi8.pt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-sweep text-ink hover:text-gold font-medium transition-colors duration-300"
+            >
+              midi8
+            </a>
+          </p>
+
+          {/* Right: PT / EN + Topo */}
+          <div className="flex items-center justify-center md:justify-end gap-6">
+            <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase">
+              <Link
+                href="/pt"
+                aria-label="Português"
+                className={`transition-colors duration-200 ${
+                  pt
+                    ? "text-ink font-medium border-b border-gold"
+                    : "text-muted hover:text-gold"
+                }`}
+              >
+                PT
+              </Link>
+              <span className="text-ink/20" aria-hidden="true">
+                /
+              </span>
+              <Link
+                href="/en"
+                aria-label="English"
+                className={`transition-colors duration-200 ${
+                  !pt
+                    ? "text-ink font-medium border-b border-gold"
+                    : "text-muted hover:text-gold"
+                }`}
+              >
+                EN
+              </Link>
+            </span>
+
+            <a
+              href="#hero-section"
+              className="group inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-muted hover:text-ink transition-colors duration-300"
+            >
+              <span>{pt ? "Topo" : "Top"}</span>
+              <ArrowUp
+                className="w-3.5 h-3.5 transition-[translate] duration-300 ease-out group-hover:-translate-y-0.5"
+                strokeWidth={1.6}
+              />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

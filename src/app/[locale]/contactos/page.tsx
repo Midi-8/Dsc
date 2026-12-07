@@ -12,7 +12,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const pt = normalizeLocale((await params).locale) === "pt";
   return {
-    title: pt ? "Contactos — Fale Connosco" : "Contacts — Talk With Us",
+    title: pt ? "Contactos - Fale Connosco" : "Contacts - Talk With Us",
     description: pt
       ? "Contactos oficiais da Domingos Silva & Cunha, Lda. (DSC) em Roriz, Santo Tirso. Telefone: +351 252 881 145 · Email: geral@dsc-texteis.com."
       : "Official contacts for Domingos Silva & Cunha, Lda. (DSC) in Roriz, Santo Tirso, Portugal. Phone: +351 252 881 145 · Email: geral@dsc-texteis.com.",
@@ -65,9 +65,9 @@ async function ContactosContent({
         className="w-full h-[440px] sm:h-[500px] lg:h-[540px] bg-stone border-t border-line"
       >
         <iframe
-          title="Localização DSC Têxteis — Roriz, Santo Tirso"
-          src={COMPANY.mapEmbed}
-          className="w-full h-full grayscale-[45%] contrast-[1.03]"
+          title="Localização DSC Têxteis - Roriz, Santo Tirso"
+          src={`${COMPANY.mapEmbed}&hl=${locale}`}
+          className="w-full h-full"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
         />

@@ -1,78 +1,94 @@
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { COMPANY } from "@/data/company";
+import { m, useScroll, useTransform } from "framer-motion";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
-import { FadeIn } from "@/components/ui/Reveal";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { FadeIn, MaskedLine } from "@/components/ui/Reveal";
 
 export function SustainabilityAndContact({ locale }: { locale: Locale }) {
   const t = DICTIONARY[locale];
   const pt = locale === "pt";
+  const sectionRef = useRef<HTMLElement | null>(null);
 
-  const marqueeText = pt
-    ? "orgulhosamente feito em Portugal ."
-    : "proudly made in Portugal .";
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end end"],
+  });
+
+  // Starts framed smaller and smoothly expands to full-bleed width as the user scrolls down
+  const frameScale = useTransform(scrollYProgress, [0, 0.85], [0.82, 1]);
+  const frameRadius = useTransform(scrollYProgress, [0, 0.85], [18, 0]);
+  const imageScale = useTransform(scrollYProgress, [0, 0.9], [1.12, 1]);
 
   return (
     <div id="sustentabilidade" className="scroll-mt-16 bg-white">
-      {/* LASA signature giant continuous typographic marquee */}
-      <section
-        aria-label={marqueeText}
-        className="py-14 sm:py-20 overflow-hidden bg-white select-none"
-      >
-        <div className="animate-lasa-marquee whitespace-nowrap">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <span
-              key={i}
-              className="font-sans font-light text-[48px] sm:text-[78px] lg:text-[112px] leading-none tracking-[-0.03em] text-ink px-8"
-            >
-              {marqueeText}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* Wide architectural factory image banner (mirrors LASA building banner before footer) */}
-      <section className="relative h-[44svh] min-h-[320px] max-h-[520px] w-full overflow-hidden bg-stone">
-        <ImagePlaceholder
-          tone="dark"
-          label={pt ? "Banner — atoalhados acabados" : "Banner — finished terry"}
-          hint="1920×800"
-          className="items-start pt-10"
-        />
-
-        <div
-          id="contactos"
-          className="scroll-mt-20 relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pb-12 sm:pb-16 flex flex-col justify-end"
+      <section ref={sectionRef} className="w-full bg-white overflow-hidden">
+        <m.div
+          style={{ scale: frameScale, borderRadius: frameRadius }}
+          className="relative h-[48svh] min-h-[340px] max-h-[540px] w-full overflow-hidden bg-ink origin-center will-change-transform"
         >
-          <FadeIn className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-white/75 mb-3">
-                {pt ? "VAMOS FALAR" : "LET'S TALK"}
-              </p>
-              <h2 className="font-serif text-white text-[34px] sm:text-[48px] leading-[1.06] max-w-2xl">
-                {t.contactBand.title}
-              </h2>
-            </div>
+          <m.div
+            style={{ scale: imageScale }}
+            className="absolute inset-0 will-change-transform"
+          >
+            <Image
+              src="/images/factory/real_carrinhos_toalhas.jpg"
+              alt={
+                pt
+                  ? "Carrinhos de atoalhados em produção na DSC em Roriz, Santo Tirso"
+                  : "Terry towel trolleys in production at DSC in Roriz, Santo Tirso"
+              }
+              fill
+              quality={95}
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </m.div>
 
-            <div className="flex flex-wrap items-center gap-6">
-              <Link
-                href={`/${locale}/contactos`}
-                className="inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-white text-ink text-[13px] tracking-[0.04em] hover:bg-gold hover:text-white transition-colors duration-200"
-              >
-                <span>{t.nav.cta}</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a
-                href={COMPANY.phoneHref}
-                className="text-[14px] text-white/90 hover:text-white tabular-nums underline underline-offset-4"
-              >
-                {COMPANY.phoneDisplay}
-              </a>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[1]"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(14,34,53,0.22) 0%, rgba(14,34,53,0.45) 55%, rgba(14,34,53,0.84) 100%)",
+            }}
+          />
+
+          <div
+            id="contactos"
+            className="scroll-mt-20 relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pb-12 sm:pb-16 flex flex-col justify-end"
+          >
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-2xl space-y-3">
+                <h2 className="font-serif text-white text-[34px] sm:text-[48px] leading-[1.06]">
+                  <MaskedLine>{t.contactBand.title}</MaskedLine>
+                </h2>
+                <FadeIn delay={0.1}>
+                  <p className="text-[15px] sm:text-[16px] text-white/85 font-light leading-relaxed max-w-xl">
+                    {t.contactBand.lead}
+                  </p>
+                </FadeIn>
+              </div>
+
+              <FadeIn delay={0.14} className="self-start md:self-auto">
+                <Link
+                  href={`/${locale}/contactos`}
+                  className="btn-dsc-orange group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-ink text-[13px] font-medium tracking-[0.015em] shadow-sm"
+                >
+                  <span>{t.nav.cta}</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-[translate] duration-300 ease-out group-hover:translate-x-1"
+                    strokeWidth={1.7}
+                  />
+                </Link>
+              </FadeIn>
             </div>
-          </FadeIn>
-        </div>
+          </div>
+        </m.div>
       </section>
     </div>
   );

@@ -1,15 +1,17 @@
 "use client";
 
-import { m } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { m, useInView, useScroll, useTransform } from "framer-motion";
 
-export const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export const LUXURY_EASE: [number, number, number, number] = [
+  0.19, 1, 0.22, 1,
+];
 
 export function FadeIn({
   children,
   className = "",
   delay = 0,
-  y = 20,
+  y = 18,
 }: {
   children: ReactNode;
   className?: string;
@@ -20,8 +22,8 @@ export function FadeIn({
     <m.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.72, delay, ease: LUXURY_EASE }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.78, delay, ease: LUXURY_EASE }}
       className={className}
     >
       {children}
@@ -38,17 +40,143 @@ export function MaskedLine({
   className?: string;
   delay?: number;
 }) {
+  // Observe the stationary outer mask so elements near the bottom of the page always trigger
+  const maskRef = useRef<HTMLSpanElement | null>(null);
+  const inView = useInView(maskRef, { once: true, amount: "some" });
+
   return (
-    <span className={`block overflow-hidden ${className}`}>
+    <span ref={maskRef} className={`block overflow-hidden ${className}`}>
       <m.span
         className="block"
-        initial={{ y: "105%", opacity: 0.2 }}
-        whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.85, delay, ease: LUXURY_EASE }}
+        initial={{ y: "105%", opacity: 0.15 }}
+        animate={inView ? { y: "0%", opacity: 1 } : { y: "105%", opacity: 0.15 }}
+        transition={{ duration: 0.88, delay, ease: LUXURY_EASE }}
       >
         {children}
       </m.span>
+    </span>
+  );
+}
+
+/**
+ * Architectural horizontal hairline that draws smoothly left-to-right on scroll.
+ */
+export function DrawLine({
+  className = "",
+  delay = 0,
+}: {
+  className?: string;
+  delay?: number;
+}) {
+  return (
+    <m.div
+      aria-hidden="true"
+      initial={{ scaleX: 0 }}
+      whileInView={{ scaleX: 1 }}
+      viewport={{ once: true, amount: "some" }}
+      transition={{ duration: 0.9, delay, ease: LUXURY_EASE }}
+      className={`h-[1px] w-full bg-line origin-left ${className}`}
+    />
+  );
+}
+
+/**
+ * Curtain reveal (clip-path + soft scale settle) paired with discreet vertical scroll parallax.
+ */
+export function ImageReveal({
+  children,
+  className = "",
+  parallax = true,
+}: {
+  children: ReactNode;
+  className?: string;
+  parallax?: boolean;
+}) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+
+  const positionClass = className.includes("absolute") ? "" : "relative";
+
+  return (
+    <div
+      ref={containerRef}
+      className={`${positionClass} overflow-hidden ${className}`}
+    >
+      <m.div
+        initial={{
+          clipPath: "inset(7% 0% 0% 0%)",
+          scale: 1.07,
+          opacity: 0.85,
+        }}
+        whileInView={{
+          clipPath: "inset(0% 0% 0% 0%)",
+          scale: 1,
+          opacity: 1,
+        }}
+        viewport={{ once: true, amount: "some" }}
+        transition={{ duration: 0.95, ease: LUXURY_EASE }}
+        className="absolute inset-0 will-change-transform"
+      >
+        {parallax ? (
+          <m.div
+            style={{ y }}
+            className="absolute -inset-y-[6%] inset-x-0 will-change-transform"
+          >
+            {children}
+          </m.div>
+        ) : (
+          <div className="absolute inset-0">{children}</div>
+        )}
+      </m.div>
+    </div>
+  );
+}
+
+/**
+ * Calm decelerating number counter triggered once on viewport entry.
+ */
+export function CountUp({
+  to,
+  suffix = "",
+  durationMs = 1200,
+}: {
+  to: number;
+  suffix?: string;
+  durationMs?: number;
+}) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: "some" });
+  const [value, setValue] = useState(to);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let rafId = 0;
+    const start = performance.now();
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / durationMs, 1);
+      // Cubic ease-out deceleration
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(eased * to));
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [inView, to, durationMs]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {value}
+      {suffix}
     </span>
   );
 }

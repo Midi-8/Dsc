@@ -1,10 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
 import { normalizeLocale } from "@/i18n/locales";
-import { FadeIn } from "@/components/ui/Reveal";
+import { DrawLine, FadeIn, ImageReveal, MaskedLine } from "@/components/ui/Reveal";
+import { EditorialLink } from "@/components/ui/EditorialLink";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
@@ -35,7 +34,7 @@ async function QuemSomosContent({
   const t = DICTIONARY[locale];
 
   return (
-    <main className="bg-white">
+    <main className="bg-white space-y-6 sm:space-y-8">
       <PageIntro
         title="Domingos Silva & Cunha, Lda."
         subtitle={
@@ -47,23 +46,17 @@ async function QuemSomosContent({
       />
 
       {/* LASA 50/50 Editorial Split */}
-      <section
-        id="conteudo"
-        className="scroll-mt-20 border-b border-line bg-white"
-      >
+      <section id="conteudo" className="scroll-mt-20 bg-white">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="px-6 sm:px-12 lg:px-20 py-20 lg:py-28 flex flex-col justify-center">
             <div className="max-w-xl">
-              <FadeIn>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-muted mb-5 font-medium">
-                  {pt ? "HISTÓRIA" : "HISTORY"}
-                </p>
-                <h2 className="font-serif text-[36px] sm:text-[46px] leading-[1.08] text-ink mb-7">
+              <h2 className="font-serif text-[36px] sm:text-[46px] leading-[1.08] text-ink mb-7">
+                <MaskedLine>
                   {pt
                     ? "Continuidade familiar e especialização têxtil."
                     : "Family continuity and textile specialization."}
-                </h2>
-              </FadeIn>
+                </MaskedLine>
+              </h2>
 
               <FadeIn
                 delay={0.08}
@@ -89,7 +82,7 @@ async function QuemSomosContent({
                     </p>
                     <p>
                       O core business da DSC consiste em fabricar e comercializar
-                      atoalhados — toalhas de banho, roupões, toalhas de praia,
+                      atoalhados - toalhas de banho, roupões, toalhas de praia,
                       toalhas de mesa e outros produtos semelhantes ou
                       derivados. Paralelamente, a DSC presta serviços de
                       confeção dos artigos dos seus clientes, inserindo-se de
@@ -117,8 +110,8 @@ async function QuemSomosContent({
                     </p>
                     <p>
                       Our core business is manufacturing and commercializing
-                      terry textiles — bath towels, bathrobes, beach towels,
-                      table linen, and derivative articles — alongside dedicated
+                      terry textiles - bath towels, bathrobes, beach towels,
+                      table linen, and derivative articles - alongside dedicated
                       client confection services integrated into our
                       partners&apos; value chains.
                     </p>
@@ -132,17 +125,17 @@ async function QuemSomosContent({
             </div>
           </div>
 
-          <div className="relative min-h-[420px] lg:min-h-full bg-stone overflow-hidden">
+          <ImageReveal className="min-h-[420px] lg:min-h-full bg-stone">
             <ImagePlaceholder
               label={pt ? "Produção e logística" : "Production & logistics"}
               hint="1200×1400"
             />
-          </div>
+          </ImageReveal>
         </div>
       </section>
 
       {/* Big Milestones Band */}
-      <section className="py-16 lg:py-24 bg-stone border-b border-line">
+      <section className="py-16 lg:py-24 bg-stone">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-3 gap-12">
           <FadeIn delay={0.04}>
             <p className="font-serif text-[48px] text-ink leading-none tabular-nums mb-3">
@@ -192,38 +185,38 @@ async function QuemSomosContent({
       <section id="qualidade" className="scroll-mt-20 py-20 lg:py-28 bg-white">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            <FadeIn className="lg:col-span-5">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-muted mb-4 font-medium">
-                {t.qualityPolicy.eyebrow}
-              </p>
+            <div className="lg:col-span-5">
               <h2 className="font-serif text-[34px] sm:text-[44px] leading-[1.08] text-ink mb-5">
-                {t.qualityPolicy.title}
+                <MaskedLine>{t.qualityPolicy.title}</MaskedLine>
               </h2>
-              <p className="text-[15px] text-body font-light leading-relaxed mb-8">
-                {t.qualityPolicy.intro}
-              </p>
-              <Link
-                href={`/${locale}/qualidade-projetos`}
-                className="link-editorial text-[13px] uppercase tracking-[0.14em] text-ink font-medium group"
-              >
-                <span>{t.sustainabilitySection.cta}</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </FadeIn>
+              <FadeIn delay={0.08}>
+                <p className="text-[15px] text-body font-light leading-relaxed mb-8">
+                  {t.qualityPolicy.intro}
+                </p>
+                <EditorialLink
+                  href={`/${locale}/qualidade-projetos`}
+                  label={t.sustainabilitySection.cta}
+                />
+              </FadeIn>
+            </div>
 
-            <ol className="lg:col-span-7 border-t border-line divide-y divide-line">
+            <ol className="lg:col-span-7">
               {t.qualityPolicy.principles.map((item, idx) => (
-                <FadeIn key={idx} delay={idx * 0.04}>
-                  <li className="py-6 grid grid-cols-12 gap-4 items-baseline">
-                    <span className="col-span-2 sm:col-span-1 text-[12px] text-gold tabular-nums font-medium">
-                      0{idx + 1}
-                    </span>
-                    <p className="col-span-10 sm:col-span-11 text-[15px] text-body font-light leading-relaxed">
-                      {item}
-                    </p>
-                  </li>
-                </FadeIn>
+                <li key={idx}>
+                  <DrawLine delay={idx * 0.04} />
+                  <FadeIn delay={idx * 0.04}>
+                    <div className="py-6 px-3 -mx-3 grid grid-cols-12 gap-4 items-baseline transition-colors duration-500 hover:bg-stone/45">
+                      <span className="col-span-2 sm:col-span-1 text-[12px] text-gold tabular-nums font-medium">
+                        0{idx + 1}
+                      </span>
+                      <p className="col-span-10 sm:col-span-11 text-[15px] text-body font-light leading-relaxed">
+                        {item}
+                      </p>
+                    </div>
+                  </FadeIn>
+                </li>
               ))}
+              <DrawLine delay={0.26} />
             </ol>
           </div>
         </div>

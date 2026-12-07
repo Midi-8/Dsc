@@ -18,13 +18,13 @@ export const DICTIONARY = {
       eyebrow: "Quem Somos",
       title: "Mais de trinta anos dedicados à confeção de atoalhados.",
       lead: "A Domingos Silva & Cunha, Lda. (DSC) é uma empresa familiar constituída em 2001 por iniciativa de Domingos Magalhães da Silva, dando continuidade a uma experiência iniciada em 1993 em Roriz, Santo Tirso.",
-      cta: "História e Política da Qualidade",
+      cta: "Saber mais",
     },
     servicesSection: {
       eyebrow: "Serviços",
       title: "Confeção integrada na cadeia de valor dos nossos clientes.",
-      lead: "Além da gama própria, prestamos serviços especializados de confeção dos artigos dos nossos clientes — com rigor, resposta ágil e acompanhamento direto.",
-      cta: "Conhecer serviços",
+      lead: "Além da gama própria, prestamos serviços especializados de confeção dos artigos dos nossos clientes - com rigor, resposta ágil e acompanhamento direto.",
+      cta: "Serviços",
       items: [
         {
           num: "01",
@@ -56,15 +56,15 @@ export const DICTIONARY = {
           summary:
             "Resposta pronta para o mercado nacional e internacional a partir do Norte de Portugal.",
           detail:
-            "Localizados em Roriz, Santo Tirso — no eixo logístico do Porto — garantimos comunicação direta, flexibilidade e expedição eficiente para a Europa e além-fronteiras.",
+            "Localizados em Roriz, Santo Tirso - no eixo logístico do Porto - garantimos comunicação direta, flexibilidade e expedição eficiente para a Europa e além-fronteiras.",
         },
       ],
     },
     sustainabilitySection: {
       eyebrow: "Sustentabilidade & Projetos",
       title: "Energia solar, mobilidade elétrica e transparência europeia.",
-      lead: "A modernização da DSC assenta em projetos concretos cofinanciados — da transição energética à certificação ISO 9001 e internacionalização.",
-      cta: "Ver fichas dos projetos",
+      lead: "A modernização da DSC assenta em projetos concretos cofinanciados - da transição energética à certificação ISO 9001 e internacionalização.",
+      cta: "Projetos",
       metrics: [
         {
           figure: "168.253 €",
@@ -85,10 +85,9 @@ export const DICTIONARY = {
     },
     contactBand: {
       eyebrow: "Contacto Direto",
-      title: "Fale diretamente com a nossa equipa em Roriz.",
-      lead: "Pedidos de informação sobre atoalhados, amostras ou serviços de confeção têxtil.",
+      title: "Vamos falar.",
+      lead: "Estamos disponíveis para responder ao seu pedido.",
       primaryCta: "Enviar mensagem",
-      phoneNote: "chamada para a rede fixa nacional",
     },
     qualityPolicy: {
       eyebrow: "Política da Qualidade · ISO 9001",
@@ -138,13 +137,13 @@ export const DICTIONARY = {
       eyebrow: "About Us",
       title: "Over thirty years dedicated to terry textile manufacturing.",
       lead: "Domingos Silva & Cunha, Lda. (DSC) is a family-owned company founded in 2001 by Domingos Magalhães da Silva, building upon textile craftsmanship dating back to 1993 in Roriz, Santo Tirso.",
-      cta: "Story & Quality Policy",
+      cta: "Learn more",
     },
     servicesSection: {
       eyebrow: "Services",
       title: "Tailoring integrated directly into our clients' value chain.",
-      lead: "Alongside our own range, we provide specialized manufacturing and confection services for partner brands — combining precision, agility, and direct communication.",
-      cta: "Explore services",
+      lead: "Alongside our own range, we provide specialized manufacturing and confection services for partner brands - combining precision, agility, and direct communication.",
+      cta: "Services",
       items: [
         {
           num: "01",
@@ -183,8 +182,8 @@ export const DICTIONARY = {
     sustainabilitySection: {
       eyebrow: "Sustainability & Projects",
       title: "Solar power, electric logistics, and EU-backed transparency.",
-      lead: "DSC's modernization rests on measurable investments — spanning solar self-consumption, ISO 9001 process qualification, and international expansion.",
-      cta: "View co-funded projects",
+      lead: "DSC's modernization rests on measurable investments - spanning solar self-consumption, ISO 9001 process qualification, and international expansion.",
+      cta: "Projects",
       metrics: [
         {
           figure: "€168,253",
@@ -205,10 +204,9 @@ export const DICTIONARY = {
     },
     contactBand: {
       eyebrow: "Direct Contact",
-      title: "Speak directly with our team in Roriz.",
-      lead: "Inquiries about terry collections, samples, or bespoke textile manufacturing services.",
+      title: "Let's talk.",
+      lead: "We are available to assist with your inquiry.",
       primaryCta: "Send a message",
-      phoneNote: "national fixed-line call",
     },
     qualityPolicy: {
       eyebrow: "Quality Policy · ISO 9001",

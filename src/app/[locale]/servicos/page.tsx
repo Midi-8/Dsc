@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
 import { normalizeLocale } from "@/i18n/locales";
-import { FadeIn } from "@/components/ui/Reveal";
+import { DrawLine, FadeIn, ImageReveal, MaskedLine } from "@/components/ui/Reveal";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
@@ -33,7 +33,7 @@ async function ServicosContent({
   const t = DICTIONARY[locale].servicesSection;
 
   return (
-    <main className="bg-white">
+    <main className="bg-white space-y-6 sm:space-y-8">
       <PageIntro
         title={pt ? "Serviços de confeção." : "Confection services."}
         subtitle={
@@ -45,23 +45,17 @@ async function ServicosContent({
       />
 
       {/* LASA 50/50 Split */}
-      <section
-        id="conteudo"
-        className="scroll-mt-20 border-b border-line bg-white"
-      >
+      <section id="conteudo" className="scroll-mt-20 bg-white">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="px-6 sm:px-12 lg:px-20 py-20 lg:py-28 flex flex-col justify-center">
             <div className="max-w-xl space-y-5">
-              <FadeIn>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-muted font-medium mb-4">
-                  {pt ? "CADEIA DE VALOR" : "VALUE CHAIN"}
-                </p>
-                <h2 className="font-serif text-[36px] sm:text-[46px] leading-[1.08] text-ink mb-6">
+              <h2 className="font-serif text-[36px] sm:text-[46px] leading-[1.08] text-ink mb-6">
+                <MaskedLine>
                   {pt
                     ? "Capacidade produtiva dedicada em Roriz, Santo Tirso."
                     : "Dedicated manufacturing capacity in Roriz, Santo Tirso."}
-                </h2>
-              </FadeIn>
+                </MaskedLine>
+              </h2>
               <FadeIn delay={0.08} className="space-y-5">
                 <p className="text-[15px] text-body font-light leading-[1.75]">
                   {pt
@@ -77,24 +71,24 @@ async function ServicosContent({
             </div>
           </div>
 
-          <div className="relative min-h-[420px] lg:min-h-full bg-stone overflow-hidden">
+          <ImageReveal className="min-h-[420px] lg:min-h-full bg-stone">
             <ImagePlaceholder
               label={pt ? "Linhas e preparação" : "Threads & preparation"}
               hint="1200×1400"
             />
-          </div>
+          </ImageReveal>
         </div>
       </section>
 
-      {/* Numbered Services Matrix */}
+      {/* Numbered Services Matrix with drawing hairlines and calm stone hover */}
       <section className="py-20 lg:py-28 bg-white">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
-          <div className="border-t border-line divide-y divide-line">
-            {t.items.map((item, idx) => (
+          {t.items.map((item, idx) => (
+            <div key={item.num}>
+              <DrawLine delay={idx * 0.05} />
               <FadeIn
-                key={item.num}
                 delay={idx * 0.05}
-                className="py-9 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline"
+                className="py-9 px-4 -mx-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-baseline transition-colors duration-500 hover:bg-stone/45"
               >
                 <span className="lg:col-span-1 text-[12px] text-gold tabular-nums font-medium">
                   {item.num}
@@ -106,29 +100,32 @@ async function ServicosContent({
                   {item.detail}
                 </p>
               </FadeIn>
-            ))}
-          </div>
+            </div>
+          ))}
+          <DrawLine delay={0.22} />
         </div>
       </section>
 
-      <section className="py-20 bg-stone border-t border-line">
+      <section className="py-20 bg-stone">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-muted mb-3 font-medium">
-              {pt ? "PARCERIA" : "PARTNERSHIP"}
-            </p>
             <h2 className="font-serif text-[34px] sm:text-[44px] leading-tight text-ink">
-              {pt
-                ? "Pretende subcontratar confeção ou desenvolver uma linha?"
-                : "Looking for a reliable tailoring partner in Portugal?"}
+              <MaskedLine>
+                {pt
+                  ? "Pretende subcontratar confeção ou desenvolver uma linha?"
+                  : "Looking for a reliable tailoring partner in Portugal?"}
+              </MaskedLine>
             </h2>
           </div>
           <Link
             href={`/${locale}/contactos`}
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-ink text-white text-[13px] tracking-[0.06em] hover:bg-gold transition-colors duration-200 self-start lg:self-auto"
+            className="btn-dsc-orange group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-ink text-white text-[13px] font-medium tracking-[0.015em] self-start lg:self-auto"
           >
-            <span>{pt ? "Contactar a DSC" : "Contact DSC"}</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{pt ? "Fale Connosco" : "Talk With Us"}</span>
+            <ArrowRight
+              className="w-4 h-4 transition-[translate] duration-300 ease-out group-hover:translate-x-1"
+              strokeWidth={1.7}
+            />
           </Link>
         </div>
       </section>

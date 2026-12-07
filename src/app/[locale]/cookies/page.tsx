@@ -25,9 +25,6 @@ async function CookiesContent({
   return (
     <main className="pt-36 sm:pt-44 bg-cream">
       <section className="py-16 lg:py-24 max-w-3xl mx-auto px-6 lg:px-12 space-y-6">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-muted">
-          Legal
-        </p>
         <h1 className="font-serif text-[42px] sm:text-[54px] leading-tight text-ink">
           {pt ? "Política de Cookies" : "Cookie Policy"}
         </h1>

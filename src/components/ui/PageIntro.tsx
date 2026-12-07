@@ -5,7 +5,7 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 export function PageIntro({
   title,
   subtitle,
-  imageAlt = "DSC Têxteis — Roriz, Santo Tirso",
+  imageAlt = "DSC Têxteis - Roriz, Santo Tirso",
   scrollTarget = "#conteudo",
 }: {
   title: string;
@@ -37,13 +37,20 @@ export function PageIntro({
           </FadeIn>
         </div>
 
-        {/* LASA signature circular scroll-down button */}
+        {/* Circular scroll-down button with vertical dual-arrow drop-through */}
         <a
           href={scrollTarget}
           aria-label="Descer para conteúdo"
-          className="hidden sm:flex shrink-0 w-14 h-14 rounded-full border border-white/50 text-white items-center justify-center hover:bg-white hover:text-ink hover:border-white transition-all duration-300"
+          className="group relative hidden sm:flex shrink-0 w-14 h-14 rounded-full border border-white/45 text-white items-center justify-center overflow-hidden transition-[background-color,border-color,color,scale] duration-400 ease-[cubic-bezier(0.19,1,0.22,1)] hover:scale-105 hover:bg-gold hover:border-gold hover:text-white active:scale-95"
         >
-          <ArrowDown className="w-5 h-5" strokeWidth={1.3} />
+          <ArrowDown
+            className="w-5 h-5 transition-[translate,opacity] duration-400 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-7 group-hover:opacity-0"
+            strokeWidth={1.4}
+          />
+          <ArrowDown
+            className="w-5 h-5 absolute -translate-y-7 opacity-0 transition-[translate,opacity] duration-400 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0 group-hover:opacity-100"
+            strokeWidth={1.4}
+          />
         </a>
       </div>
     </section>

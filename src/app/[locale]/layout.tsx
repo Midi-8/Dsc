@@ -2,7 +2,6 @@ import { Suspense, type ReactNode } from "react";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/ui/MotionProvider";
-import { BackToTop } from "@/components/ui/BackToTop";
 import { COMPANY, SITE_URL } from "@/data/company";
 import { LOCALES, normalizeLocale } from "@/i18n/locales";
 
@@ -13,7 +12,7 @@ export function generateStaticParams() {
 const ORG_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: `${COMPANY.short} — ${COMPANY.name}`,
+  name: `${COMPANY.short} - ${COMPANY.name}`,
   alternateName: COMPANY.brand,
   url: SITE_URL,
   foundingDate: COMPANY.founded,
@@ -50,7 +49,6 @@ async function LocaleShell({
       <SiteShell locale={locale} footer={<SiteFooter locale={locale} />}>
         {children}
       </SiteShell>
-      <BackToTop />
     </MotionProvider>
   );
 }

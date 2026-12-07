@@ -19,7 +19,7 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: {
-    default: "DSC Têxteis — Domingos Silva & Cunha, Lda.",
+    default: "DSC Têxteis - Domingos Silva & Cunha, Lda.",
     template: "%s | DSC Têxteis",
   },
   description:

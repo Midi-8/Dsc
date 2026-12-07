@@ -1,10 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { FUNDED_PROJECTS } from "@/data/company";
 import { normalizeLocale } from "@/i18n/locales";
-import { FadeIn } from "@/components/ui/Reveal";
+import { DrawLine, FadeIn, ImageReveal, MaskedLine } from "@/components/ui/Reveal";
+import { EditorialLink } from "@/components/ui/EditorialLink";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
@@ -34,7 +33,7 @@ async function QualidadeProjetosContent({
   const pt = locale === "pt";
 
   return (
-    <main className="bg-white">
+    <main className="bg-white space-y-6 sm:space-y-8">
       {/* Mirrors LASA /sustainability/ hero */}
       <PageIntro
         title={
@@ -51,61 +50,47 @@ async function QualidadeProjetosContent({
       />
 
       {/* LASA /sustainability/ Section 2: 50/50 PROCESSES split */}
-      <section
-        id="conteudo"
-        className="scroll-mt-20 border-b border-line bg-white"
-      >
+      <section id="conteudo" className="scroll-mt-20 bg-white">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           <div className="px-6 sm:px-12 lg:px-20 py-20 lg:py-28 flex flex-col justify-center">
             <div className="max-w-xl">
-              <FadeIn>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-muted mb-5 font-medium">
-                  {pt ? "PROCESSOS" : "PROCESSES"}
-                </p>
-                <h2 className="font-serif text-[36px] sm:text-[46px] leading-[1.08] text-ink mb-6">
+              <h2 className="font-serif text-[36px] sm:text-[46px] leading-[1.08] text-ink mb-6">
+                <MaskedLine>
                   {pt
                     ? "Sustentabilidade e processos industriais."
                     : "Sustainability and industrial processes."}
-                </h2>
+                </MaskedLine>
+              </h2>
+              <FadeIn delay={0.08}>
                 <p className="text-[15px] text-body font-light leading-[1.75] mb-10">
                   {pt
-                    ? "Investimos de forma concreta na transição energética da nossa unidade fabril em Roriz — com produção e armazenamento de energia solar (UPAC), substituição de empilhadores fósseis por equipamentos elétricos e certificação ISO 9001."
-                    : "We make tangible investments in the energy transition of our Roriz facility — spanning solar self-consumption with storage (UPAC), electric internal logistics, and ISO 9001 certification."}
+                    ? "Investimos de forma concreta na transição energética da nossa unidade fabril em Roriz - com produção e armazenamento de energia solar (UPAC), substituição de empilhadores fósseis por equipamentos elétricos e certificação ISO 9001."
+                    : "We make tangible investments in the energy transition of our Roriz facility - spanning solar self-consumption with storage (UPAC), electric internal logistics, and ISO 9001 certification."}
                 </p>
               </FadeIn>
 
               <FadeIn delay={0.1}>
-                <Link
+                <EditorialLink
                   href={`/${locale}/quem-somos#qualidade`}
-                  className="link-editorial text-[13px] uppercase tracking-[0.14em] text-ink font-medium group"
-                >
-                  <span>
-                    {pt
-                      ? "Política da Qualidade ISO 9001"
-                      : "ISO 9001 Quality Policy"}
-                  </span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
+                  label={pt ? "Qualidade" : "Quality"}
+                />
               </FadeIn>
             </div>
           </div>
 
-          <div className="relative min-h-[420px] lg:min-h-full bg-stone overflow-hidden">
+          <ImageReveal className="min-h-[420px] lg:min-h-full bg-stone">
             <ImagePlaceholder
               label={pt ? "Inspeção e controlo ISO 9001" : "ISO 9001 inspection"}
               hint="1200×1400"
             />
-          </div>
+          </ImageReveal>
         </div>
       </section>
 
       {/* 3 Pillars on Warm Stone */}
-      <section className="py-16 lg:py-24 bg-stone border-b border-line">
+      <section className="py-16 lg:py-24 bg-stone">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-3 gap-12">
           <FadeIn delay={0.05}>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-gold font-medium mb-3">
-              {pt ? "Autoconsumo Solar" : "Solar Self-Consumption"}
-            </p>
             <h2 className="font-serif text-[28px] text-ink mb-2.5">
               {pt ? "UPAC & Armazenamento" : "Solar UPAC & Storage"}
             </h2>
@@ -117,9 +102,6 @@ async function QualidadeProjetosContent({
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-gold font-medium mb-3">
-              {pt ? "Descarbonização" : "Decarbonization"}
-            </p>
             <h2 className="font-serif text-[28px] text-ink mb-2.5">
               {pt ? "Frota Interna Elétrica" : "Electric Internal Fleet"}
             </h2>
@@ -131,9 +113,6 @@ async function QualidadeProjetosContent({
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-gold font-medium mb-3">
-              {pt ? "Gestão & Pessoas" : "Management & People"}
-            </p>
             <h2 className="font-serif text-[28px] text-ink mb-2.5">
               {pt ? "Certificação ISO 9001" : "ISO 9001 Certification"}
             </h2>
@@ -149,64 +128,67 @@ async function QualidadeProjetosContent({
       {/* EU Co-Funded Official Project Sheets */}
       <section id="projetos" className="py-20 lg:py-28 bg-white">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
-          <FadeIn className="max-w-2xl mb-14">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-muted mb-3 font-medium">
-              {pt ? "PROJETOS APROVADOS" : "APPROVED PROJECTS"}
-            </p>
+          <div className="max-w-2xl mb-14">
             <h2 className="font-serif text-[36px] sm:text-[46px] leading-[1.06] text-ink">
-              {pt ? "Projetos cofinanciados." : "EU co-funded projects."}
+              <MaskedLine>
+                {pt ? "Projetos cofinanciados." : "EU co-funded projects."}
+              </MaskedLine>
             </h2>
-          </FadeIn>
+          </div>
 
-          <div className="border-t border-line divide-y divide-line">
+          <div>
             {FUNDED_PROJECTS.map((project, idx) => (
-              <FadeIn key={project.id} delay={idx * 0.05}>
-                <article
-                  id={project.id}
-                  className="scroll-mt-24 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12"
-                >
-                  <div className="lg:col-span-7 space-y-3">
-                    <p
-                      className={`text-[11px] uppercase tracking-[0.18em] tabular-nums ${
-                        project.highlight
-                          ? "text-gold font-medium"
-                          : "text-muted"
-                      }`}
-                    >
-                      {project.tag[locale]}
-                    </p>
-                    <h3 className="font-serif text-[32px] leading-tight text-ink">
-                      {project.title[locale]}
-                    </h3>
-                    <p className="text-[15px] text-body font-light leading-relaxed max-w-2xl">
-                      {project.description[locale]}
-                    </p>
-                    <p className="text-[13px] text-muted font-light">
-                      {project.note[locale]}
-                    </p>
-                  </div>
-                  <dl className="lg:col-span-5 lg:border-l lg:border-line lg:pl-10 space-y-3 text-[13px] self-center">
-                    {project.details.map((row) => (
-                      <div
-                        key={row.label.pt}
-                        className="flex justify-between gap-4 items-baseline"
+              <div key={project.id}>
+                <DrawLine delay={idx * 0.05} />
+                <FadeIn delay={idx * 0.05}>
+                  <article
+                    id={project.id}
+                    className="scroll-mt-24 py-12 px-4 -mx-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 transition-colors duration-500 hover:bg-stone/45"
+                  >
+                    <div className="lg:col-span-7 space-y-3">
+                      <p
+                        className={`text-[11px] uppercase tracking-[0.18em] tabular-nums ${
+                          project.highlight
+                            ? "text-gold font-medium"
+                            : "text-muted"
+                        }`}
                       >
-                        <dt className="text-muted">{row.label[locale]}</dt>
-                        <dd
-                          className={
-                            row.prominent
-                              ? "font-serif text-[26px] text-ink leading-none tabular-nums"
-                              : "text-ink font-medium text-right tabular-nums"
-                          }
+                        {project.tag[locale]}
+                      </p>
+                      <h3 className="font-serif text-[32px] leading-tight text-ink">
+                        {project.title[locale]}
+                      </h3>
+                      <p className="text-[15px] text-body font-light leading-relaxed max-w-2xl">
+                        {project.description[locale]}
+                      </p>
+                      <p className="text-[13px] text-muted font-light">
+                        {project.note[locale]}
+                      </p>
+                    </div>
+                    <dl className="lg:col-span-5 lg:border-l lg:border-line lg:pl-10 space-y-3 text-[13px] self-center">
+                      {project.details.map((row) => (
+                        <div
+                          key={row.label.pt}
+                          className="flex justify-between gap-4 items-baseline"
                         >
-                          {row.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </article>
-              </FadeIn>
+                          <dt className="text-muted">{row.label[locale]}</dt>
+                          <dd
+                            className={
+                              row.prominent
+                                ? "font-serif text-[26px] text-ink leading-none tabular-nums"
+                                : "text-ink font-medium text-right tabular-nums"
+                            }
+                          >
+                            {row.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </article>
+                </FadeIn>
+              </div>
             ))}
+            <DrawLine delay={0.18} />
           </div>
         </div>
       </section>

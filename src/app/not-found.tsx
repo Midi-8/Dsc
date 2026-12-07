@@ -17,10 +17,13 @@ export default function NotFound() {
         <div className="pt-2">
           <Link
             href="/pt"
-            className="inline-flex items-center gap-3 px-7 py-3.5 bg-ink text-white text-[12px] uppercase tracking-[0.12em] hover:bg-gold transition-colors duration-200"
+            className="btn-dsc-orange group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-ink text-white text-[13px] font-medium tracking-[0.015em]"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Voltar ao início</span>
+            <ArrowLeft
+              className="w-4 h-4 transition-[translate] duration-300 ease-out group-hover:-translate-x-1"
+              strokeWidth={1.7}
+            />
+            <span>Início</span>
           </Link>
         </div>
       </div>

@@ -18,7 +18,7 @@ export const COMPANY = {
   email: "geral@dsc-texteis.com",
   coordinates: { lat: 41.342554, lng: -8.384385 },
   mapEmbed:
-    "https://www.google.com/maps?q=41.342554,-8.384385&hl=pt&z=15&output=embed",
+    "https://www.google.com/maps?q=41.342554,-8.384385&t=k&z=17&output=embed",
 } as const;
 
 export interface FundedProject {
