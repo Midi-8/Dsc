@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
 import { FadeIn } from "@/components/ui/Reveal";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 export function SustainabilityAndContact({ locale }: { locale: Locale }) {
   const t = DICTIONARY[locale];
@@ -35,23 +35,11 @@ export function SustainabilityAndContact({ locale }: { locale: Locale }) {
 
       {/* Wide architectural factory image banner (mirrors LASA building banner before footer) */}
       <section className="relative h-[44svh] min-h-[320px] max-h-[520px] w-full overflow-hidden bg-stone">
-        <Image
-          src="/images/factory/real_toalhas_empilhadas.jpg"
-          alt={
-            pt
-              ? "Atoalhados acabados na unidade fabril da DSC em Roriz, Santo Tirso"
-              : "Finished terry textiles at the DSC factory in Roriz, Santo Tirso"
-          }
-          fill
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(17,24,34,0.12) 0%, rgba(17,24,34,0.68) 100%)",
-          }}
+        <ImagePlaceholder
+          tone="dark"
+          label={pt ? "Banner — atoalhados acabados" : "Banner — finished terry"}
+          hint="1920×800"
+          className="items-start pt-10"
         />
 
         <div

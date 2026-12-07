@@ -1,39 +1,28 @@
-import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { FadeIn, MaskedLine } from "@/components/ui/Reveal";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 export function PageIntro({
   title,
   subtitle,
-  imageSrc = "/images/factory/real_inspecao_fabrica.jpg",
   imageAlt = "DSC Têxteis — Roriz, Santo Tirso",
   scrollTarget = "#conteudo",
 }: {
   title: string;
   subtitle: string;
-  imageSrc?: string;
   imageAlt?: string;
   scrollTarget?: string;
 }) {
   return (
     <section
       id="hero-section"
-      className="relative h-[66svh] min-h-[460px] max-h-[680px] flex items-end pb-14 sm:pb-20 pt-32 bg-[#171C24] overflow-hidden"
+      className="relative h-[66svh] min-h-[500px] max-h-[680px] flex items-end pb-14 sm:pb-20 pt-44 bg-ink overflow-hidden"
     >
-      <Image
-        src={imageSrc}
-        alt={imageAlt}
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center brightness-[0.68] contrast-[1.03]"
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(16,22,30,0.45) 0%, rgba(20,27,36,0.28) 45%, rgba(14,19,26,0.72) 100%)",
-        }}
+      <ImagePlaceholder
+        tone="dark"
+        label={imageAlt}
+        hint="Foto de cabeçalho · 1920×1080"
+        className="items-start pt-40"
       />
 
       <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 w-full flex items-end justify-between gap-8">

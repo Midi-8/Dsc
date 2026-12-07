@@ -4,18 +4,18 @@
   --font-serif: var(--font-castoro), Georgia, serif;
   --font-sans: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* LASA-inspired architectural light neutrals + DSC deep ink & warm bronze */
+  /* Opção 1 — Editorial Têxtil DSC (derivada do logótipo #037BBF + #E07703) */
   --color-cream: #FFFFFF;
-  --color-stone: #ECEBE9;
-  --color-beige: #F4F2EE;
-  --color-beige-deep: #E5E1DA;
-  --color-line: #E2DED7;
-  --color-ink: #111822;
-  --color-ink-soft: #1F3147;
-  --color-body: #4A4F55;
-  --color-muted: #767676;
-  --color-gold: #A6844E;
-  --color-gold-light: #D5BA8C;
+  --color-stone: #EFECE7;
+  --color-beige: #F6F4F0;
+  --color-beige-deep: #E5E0D8;
+  --color-line: #DFDBD3;
+  --color-ink: #0E2235;
+  --color-ink-soft: #075E94;
+  --color-body: #464E56;
+  --color-muted: #6E747A;
+  --color-gold: #C86D14;
+  --color-gold-light: #E59A4B;
   --color-surface: #FFFFFF;
 }
 

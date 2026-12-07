@@ -23,7 +23,7 @@ async function CookiesContent({
   const pt = normalizeLocale(raw) === "pt";
 
   return (
-    <main className="pt-[68px] bg-cream">
+    <main className="pt-36 sm:pt-44 bg-cream">
       <section className="py-16 lg:py-24 max-w-3xl mx-auto px-6 lg:px-12 space-y-6">
         <p className="text-[11px] uppercase tracking-[0.18em] text-muted">
           Legal

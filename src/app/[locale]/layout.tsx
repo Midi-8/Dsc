@@ -1,5 +1,5 @@
 import { Suspense, type ReactNode } from "react";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { BackToTop } from "@/components/ui/BackToTop";
@@ -47,12 +47,10 @@ async function LocaleShell({
           __html: JSON.stringify(ORG_JSON_LD).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="min-h-screen flex flex-col bg-cream text-ink">
-        <SiteHeader locale={locale} />
-        <div className="flex-1">{children}</div>
-        <SiteFooter locale={locale} />
-        <BackToTop />
-      </div>
+      <SiteShell locale={locale} footer={<SiteFooter locale={locale} />}>
+        {children}
+      </SiteShell>
+      <BackToTop />
     </MotionProvider>
   );
 }

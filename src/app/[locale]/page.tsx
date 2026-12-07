@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { normalizeLocale } from "@/i18n/locales";
 import { HeroSection } from "@/components/home/HeroSection";
 import { HeritageSticky } from "@/components/home/HeritageSticky";
-import { EditorialProducts } from "@/components/home/EditorialProducts";
 import { ServicesShowcase } from "@/components/home/ServicesShowcase";
 import { SustainabilityAndContact } from "@/components/home/SustainabilityAndContact";
 
@@ -35,7 +34,6 @@ async function HomeContent({
     <main>
       <HeroSection locale={locale} />
       <HeritageSticky locale={locale} />
-      <EditorialProducts locale={locale} />
       <ServicesShowcase locale={locale} />
       <SustainabilityAndContact locale={locale} />
     </main>

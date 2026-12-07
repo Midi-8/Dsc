@@ -86,14 +86,6 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/produtos`}
-                  className="text-ink/80 hover:text-ink hover:underline underline-offset-4 transition-colors"
-                >
-                  {t.nav.products}
-                </Link>
-              </li>
-              <li>
-                <Link
                   href={`/${locale}/servicos`}
                   className="text-ink/80 hover:text-ink hover:underline underline-offset-4 transition-colors"
                 >

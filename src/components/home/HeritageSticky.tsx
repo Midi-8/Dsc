@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
 import { FadeIn } from "@/components/ui/Reveal";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 export function HeritageSticky({ locale }: { locale: Locale }) {
   const t = DICTIONARY[locale].heritage;
@@ -69,16 +69,9 @@ export function HeritageSticky({ locale }: { locale: Locale }) {
 
         {/* Right 50%: Full-bleed edge-to-edge factory photograph */}
         <div className="relative min-h-[420px] sm:min-h-[520px] lg:min-h-[680px] bg-stone overflow-hidden">
-          <Image
-            src="/images/factory/real_linha_confecao.jpg"
-            alt={
-              pt
-                ? "Linha de confeção especializada DSC em Roriz, Santo Tirso"
-                : "DSC specialized textile manufacturing line in Roriz, Santo Tirso"
-            }
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
+          <ImagePlaceholder
+            label={pt ? "Linha de confeção" : "Manufacturing line"}
+            hint="1200×1400"
           />
         </div>
       </div>

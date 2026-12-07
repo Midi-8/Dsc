@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Fabricação, comercialização e serviços de confeção de atoalhados em Roriz, Santo Tirso, Portugal.",
     start_url: "/pt",
     display: "standalone",
-    background_color: "#FAF7F2",
-    theme_color: "#162436",
+    background_color: "#FFFFFF",
+    theme_color: "#0E2235",
     icons: [
       {
         src: "/icon.svg",

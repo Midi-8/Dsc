@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { FUNDED_PROJECTS } from "@/data/company";
 import { normalizeLocale } from "@/i18n/locales";
 import { FadeIn } from "@/components/ui/Reveal";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 export async function generateMetadata({
   params,
@@ -47,8 +47,7 @@ async function QualidadeProjetosContent({
             ? "Energia solar, mobilidade elétrica e certificação ISO 9001"
             : "Solar energy, electric logistics, and ISO 9001 certification"
         }
-        imageSrc="/images/factory/real_carrinhos_toalhas.jpg"
-        imageAlt="Sustentabilidade e processos DSC em Roriz"
+        imageAlt={pt ? "Sustentabilidade e processos" : "Sustainability & processes"}
       />
 
       {/* LASA /sustainability/ Section 2: 50/50 PROCESSES split */}
@@ -92,12 +91,9 @@ async function QualidadeProjetosContent({
           </div>
 
           <div className="relative min-h-[420px] lg:min-h-full bg-stone overflow-hidden">
-            <Image
-              src="/images/factory/real_inspecao_fabrica.jpg"
-              alt="Inspeção e controlo ISO 9001 na DSC"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+            <ImagePlaceholder
+              label={pt ? "Inspeção e controlo ISO 9001" : "ISO 9001 inspection"}
+              hint="1200×1400"
             />
           </div>
         </div>

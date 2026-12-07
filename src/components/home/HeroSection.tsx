@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { m, useScroll, useTransform } from "framer-motion";
 import type { Locale } from "@/i18n/locales";
 import { LUXURY_EASE } from "@/components/ui/Reveal";
@@ -24,27 +23,17 @@ export function HeroSection({ locale }: { locale: Locale }) {
     <section
       id="hero-section"
       ref={ref}
-      className="relative h-[100svh] min-h-[620px] flex items-end pb-14 sm:pb-20 pt-32 bg-[#161B22] overflow-hidden"
+      className="relative h-[100svh] min-h-[620px] flex items-end pb-16 sm:pb-24 pt-44 bg-ink overflow-hidden transition-[height,padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[menu-open=true]/shell:md:h-[86vh] group-data-[menu-open=true]/shell:md:min-h-0 group-data-[menu-open=true]/shell:md:pb-14"
     >
       <m.div
         style={{ y: imageY, scale: imageScale }}
         className="absolute inset-0 will-change-transform"
       >
-        <Image
-          src="/images/hero/hero.jpg"
-          alt="Atoalhados DSC — confeção têxtil em Roriz, Santo Tirso"
-          fill
-          priority
-          quality={82}
-          sizes="100vw"
-          className="object-cover object-center brightness-[0.68] contrast-[1.03]"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(16,22,30,0.42) 0%, rgba(20,27,36,0.20) 45%, rgba(14,19,26,0.74) 100%)",
-          }}
+        <ImagePlaceholder
+          tone="dark"
+          label={pt ? "Foto principal (hero)" : "Main photo (hero)"}
+          hint="1920×1080"
+          className="items-start pt-44"
         />
       </m.div>
 
@@ -52,57 +41,31 @@ export function HeroSection({ locale }: { locale: Locale }) {
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 w-full will-change-transform"
       >
-        <div className="flex items-end justify-between gap-8">
-          <div className="max-w-4xl">
-            <div className="overflow-hidden">
-              <m.h1
-                initial={{ y: "100%", opacity: 0.15 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.95, delay: 0.12, ease: LUXURY_EASE }}
-                className="font-serif text-white text-[42px] sm:text-[62px] lg:text-[78px] leading-[1.03]"
-              >
-                {pt
-                  ? "Cada fio revela a arte do atoalhado português."
-                  : "Every thread unveils the craft of Portuguese terry."}
-              </m.h1>
-            </div>
-
-            <m.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.28, ease: LUXURY_EASE }}
-              className="font-serif text-white/85 text-[20px] sm:text-[26px] mt-5"
+        <div className="max-w-3xl">
+          <div className="overflow-hidden">
+            <m.h1
+              initial={{ y: "100%", opacity: 0.15 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{ duration: 0.95, delay: 0.12, ease: LUXURY_EASE }}
+              className="font-serif text-white text-[44px] sm:text-[64px] lg:text-[80px] leading-[1.03]"
             >
               {pt
-                ? "Desde 2001, para o futuro · Experiência desde 1993"
-                : "Since 2001, to the future · Experience since 1993"}
-            </m.p>
+                ? "Atoalhados feitos em Portugal."
+                : "Terry textiles made in Portugal."}
+            </m.h1>
           </div>
 
-          {/* LASA signature circular scroll-down trigger */}
-          <m.a
-            href="#quem-somos"
-            aria-label={pt ? "Descer para explorar" : "Scroll down to explore"}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.45, ease: LUXURY_EASE }}
-            className="hidden sm:flex shrink-0 w-16 h-16 rounded-full border border-white/50 text-white items-center justify-center hover:bg-white hover:text-ink hover:border-white transition-all duration-300"
+          <m.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.28, ease: LUXURY_EASE }}
+            className="font-sans font-light text-white/80 text-[18px] sm:text-[22px] mt-5 tracking-[0.01em]"
           >
-            <ArrowDown className="w-5 h-5" strokeWidth={1.3} />
-          </m.a>
+            {pt
+              ? "Confeção têxtil desde 1993."
+              : "Textile manufacturing since 1993."}
+          </m.p>
         </div>
-
-        <m.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.55, ease: LUXURY_EASE }}
-          className="mt-10 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.18em] text-white/65"
-        >
-          <span>Roriz, Santo Tirso - Portugal</span>
-          <span className="tabular-nums">
-            Domingos Silva &amp; Cunha, Lda. · ISO 9001
-          </span>
-        </m.div>
       </m.div>
     </section>
   );

@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
 import { FadeIn } from "@/components/ui/Reveal";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 export function ServicesShowcase({ locale }: { locale: Locale }) {
   const t = DICTIONARY[locale];
@@ -12,11 +12,19 @@ export function ServicesShowcase({ locale }: { locale: Locale }) {
   return (
     <section
       id="servicos"
-      className="scroll-mt-16 bg-white border-b border-line"
+      className="scroll-mt-16 bg-stone border-b border-line"
     >
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* Left 50%: Confection Services + Sustainability Highlights */}
-        <div className="px-6 sm:px-12 lg:px-20 xl:px-24 py-20 lg:py-28 flex flex-col justify-center">
+        {/* Left 50%: Full-bleed edge-to-edge factory craft placeholder */}
+        <div className="relative min-h-[420px] sm:min-h-[520px] lg:min-h-[680px] bg-beige-deep overflow-hidden order-2 lg:order-1">
+          <ImagePlaceholder
+            label={pt ? "Corte e acabamento" : "Cutting & finishing"}
+            hint="1200×1400"
+          />
+        </div>
+
+        {/* Right 50%: Confection Services + Sustainability Highlights */}
+        <div className="px-6 sm:px-12 lg:px-20 xl:px-24 py-20 lg:py-28 flex flex-col justify-center order-1 lg:order-2">
           <div className="max-w-xl">
             <FadeIn>
               <p className="text-[11px] uppercase tracking-[0.22em] text-muted mb-5 font-medium">
@@ -34,7 +42,7 @@ export function ServicesShowcase({ locale }: { locale: Locale }) {
 
             <FadeIn
               delay={0.08}
-              className="border-t border-line divide-y divide-line mb-10"
+              className="border-t border-ink/15 divide-y divide-ink/15 mb-10"
             >
               {t.sustainabilitySection.metrics.map((item) => (
                 <div
@@ -73,21 +81,6 @@ export function ServicesShowcase({ locale }: { locale: Locale }) {
               </Link>
             </FadeIn>
           </div>
-        </div>
-
-        {/* Right 50%: Full-bleed edge-to-edge factory craft photo */}
-        <div className="relative min-h-[420px] sm:min-h-[520px] lg:min-h-[680px] bg-stone overflow-hidden">
-          <Image
-            src="/images/factory/real_corte_dsc.jpg"
-            alt={
-              pt
-                ? "Corte e acabamento têxtil na unidade industrial DSC"
-                : "Textile cutting and finishing at the DSC industrial facility"
-            }
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-          />
         </div>
       </div>
     </section>

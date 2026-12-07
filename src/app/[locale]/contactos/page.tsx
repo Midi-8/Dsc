@@ -40,8 +40,7 @@ async function ContactosContent({
         subtitle={
           pt ? "Alinhados com a missão da DSC" : "Aligned with DSC's mission"
         }
-        imageSrc="/images/factory/real_inspecao_fabrica.jpg"
-        imageAlt="DSC Confecções — Unidade fabril em Roriz, Santo Tirso"
+        imageAlt={pt ? "Unidade fabril DSC" : "DSC factory"}
         scrollTarget="#conteudo"
       />
 

@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
 import { normalizeLocale } from "@/i18n/locales";
 import { FadeIn } from "@/components/ui/Reveal";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 export async function generateMetadata({
   params,
@@ -41,8 +41,7 @@ async function ServicosContent({
             ? "Integrados na cadeia de valor dos nossos clientes"
             : "Integrated directly into our clients' value chain"
         }
-        imageSrc="/images/factory/real_corte_dsc.jpg"
-        imageAlt="Corte e confeção especializada DSC"
+        imageAlt={pt ? "Corte e confeção" : "Cutting & confection"}
       />
 
       {/* LASA 50/50 Split */}
@@ -79,12 +78,9 @@ async function ServicosContent({
           </div>
 
           <div className="relative min-h-[420px] lg:min-h-full bg-stone overflow-hidden">
-            <Image
-              src="/images/factory/real_bobines_linhas.jpg"
-              alt="Linhas e preparação de confeção têxtil DSC"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+            <ImagePlaceholder
+              label={pt ? "Linhas e preparação" : "Threads & preparation"}
+              hint="1200×1400"
             />
           </div>
         </div>

@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
 import { normalizeLocale } from "@/i18n/locales";
 import { FadeIn } from "@/components/ui/Reveal";
 import { PageIntro } from "@/components/ui/PageIntro";
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 export async function generateMetadata({
   params,
@@ -43,8 +43,7 @@ async function QuemSomosContent({
             ? "Empresa familiar fundada em 2001 · Experiência desde 1993"
             : "Family-owned since 2001 · Experience since 1993"
         }
-        imageSrc="/images/factory/real_linha_confecao.jpg"
-        imageAlt="Linha de confeção DSC em Roriz, Santo Tirso"
+        imageAlt={pt ? "Linha de confeção" : "Manufacturing line"}
       />
 
       {/* LASA 50/50 Editorial Split */}
@@ -134,12 +133,9 @@ async function QuemSomosContent({
           </div>
 
           <div className="relative min-h-[420px] lg:min-h-full bg-stone overflow-hidden">
-            <Image
-              src="/images/factory/real_palete_toalhas.jpg"
-              alt="Produção e logística DSC em Roriz"
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+            <ImagePlaceholder
+              label={pt ? "Produção e logística" : "Production & logistics"}
+              hint="1200×1400"
             />
           </div>
         </div>
