@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
-import { normalizeLocale } from "@/i18n/locales";
+import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
 import { DrawLine, FadeIn, ImageReveal, MaskedLine } from "@/components/ui/Reveal";
 import { PageIntro } from "@/components/ui/PageIntro";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
@@ -13,12 +13,14 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const pt = normalizeLocale((await params).locale) === "pt";
+  const locale = normalizeLocale((await params).locale);
+  const pt = locale === "pt";
   return {
     title: pt ? "Serviços de Confeção Têxtil" : "Textile Confection Services",
     description: pt
       ? "A DSC presta serviços especializados de confeção dos artigos dos seus clientes, integrada na cadeia de valor com certificação ISO 9001."
       : "DSC provides specialized terry and home textile confection integrated directly into our clients' value chains under ISO 9001.",
+    alternates: buildLocaleAlternates(locale, "/servicos"),
   };
 }
 

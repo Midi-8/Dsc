@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Castoro, Montserrat } from "next/font/google";
+import { connection } from "next/server";
 import "./globals.css";
 
 const castoro = Castoro({
@@ -27,11 +28,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.dsc-texteis.com"),
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Opt into dynamic SSR so Next.js injects the per-request CSP nonce from proxy.ts
+  await connection();
+
   return (
     <html lang="pt" className={`${castoro.variable} ${montserrat.variable}`}>
       <body className="bg-cream text-ink font-sans antialiased">

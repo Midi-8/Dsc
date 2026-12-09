@@ -115,7 +115,99 @@ export const DICTIONARY = {
       interLink: "Projeto de Internacionalização",
       privacy: "Privacidade",
       cookies: "Cookies",
+      manageCookies: "Gerir cookies",
       rights: "Todos os direitos reservados.",
+    },
+    cookieConsent: {
+      eyebrow: "Privacidade & RGPD",
+      title: "Preferências de cookies",
+      description:
+        "Utilizamos cookies e armazenamento estritamente necessários ao funcionamento do site. O mapa interativo e as métricas agregadas só são carregados com o seu consentimento.",
+      cookiesPolicyLink: "Política de Cookies",
+      privacyPolicyLink: "Política de Privacidade",
+      acceptAll: "Aceitar",
+      rejectAll: "Rejeitar",
+      customize: "Personalizar",
+      savePreferences: "Guardar preferências",
+      alwaysActive: "Sempre ativo",
+      close: "Fechar preferências de cookies",
+      categories: {
+        necessary: {
+          title: "Estritamente necessários",
+          description:
+            "Guardam a sua escolha de consentimento, o estado do menu e a proteção anti-spam do formulário de contacto.",
+        },
+        analytics: {
+          title: "Estatísticas",
+          description:
+            "Métricas agregadas e sem cookies de identificação pessoal para avaliar o desempenho do website.",
+        },
+        thirdParty: {
+          title: "Terceiros e mapas",
+          description:
+            "Permite carregar o mapa interativo do Google Maps na página de contactos.",
+        },
+      },
+    },
+    mapFacade: {
+      eyebrow: "Localização · Google Maps",
+      description:
+        "O mapa interativo é um serviço externo da Google que pode definir cookies de terceiros. Consulte a nossa",
+      policyLink: "Política de Cookies",
+      acceptButton: "Aceitar e carregar mapa",
+      externalLink: "Abrir no Google Maps",
+      iframeTitle: "Localização DSC Têxteis - Roriz, Santo Tirso",
+    },
+    contactForm: {
+      heading: "Enviar mensagem",
+      phoneLabel: "Telefone: ",
+      emailLabel: "Email: ",
+      fields: {
+        nome: "Nome *",
+        telefone: "Telefone (opcional)",
+        email: "Endereço de Email *",
+        assunto: "Assunto (opcional)",
+        mensagem: "Mensagem *",
+      },
+      consentPrefix:
+        "Ao submeter os dados do formulário, autoriza a Domingos Silva & Cunha, Lda. a utilizar a informação fornecida para responder ao seu pedido, nos termos da ",
+      consentLink: "Política de Privacidade",
+      consentSuffix: ".",
+      submit: "Enviar",
+      submitting: "A enviar...",
+      success:
+        "Mensagem enviada com sucesso. A equipa da DSC entrará em contacto brevemente.",
+      genericError:
+        "Não foi possível enviar a sua mensagem. Por favor, verifique os campos assinalados e tente novamente.",
+      rateLimitError:
+        "Demasiados pedidos num curto período. Por favor, aguarde alguns minutos antes de tentar novamente.",
+      tooFastError:
+        "Por favor, aguarde um momento antes de submeter o formulário.",
+      turnstileError:
+        "Não foi possível concluir a verificação anti-spam. Tente novamente.",
+      serverError:
+        "Ocorreu um erro ao processar o pedido. Se o problema persistir, contacte-nos diretamente por email ou telefone.",
+      networkError:
+        "Falha de ligação ao servidor. Verifique a sua ligação à internet e tente novamente.",
+      validation: {
+        nome_required: "Por favor, indique o seu nome.",
+        nome_too_short: "O nome deve ter pelo menos 2 caracteres.",
+        nome_too_long: "O nome não pode exceder 120 caracteres.",
+        email_required: "Por favor, indique o seu endereço de email.",
+        email_invalid: "Por favor, indique um endereço de email válido.",
+        email_too_long: "O endereço de email não pode exceder 160 caracteres.",
+        telefone_invalid: "Por favor, indique um número de telefone válido.",
+        telefone_too_long: "O telefone não pode exceder 40 caracteres.",
+        assunto_too_short: "O assunto deve ter pelo menos 2 caracteres.",
+        assunto_too_long: "O assunto não pode exceder 150 caracteres.",
+        mensagem_required: "Por favor, escreva a sua mensagem.",
+        mensagem_too_short: "A mensagem deve ter pelo menos 10 caracteres.",
+        mensagem_too_long: "A mensagem não pode exceder 2000 caracteres.",
+        rgpd_required:
+          "É necessário aceitar o consentimento de tratamento de dados para enviar o formulário.",
+        turnstile_required:
+          "Por favor, conclua a verificação de segurança antes de enviar.",
+      },
     },
   },
   en: {
@@ -234,7 +326,99 @@ export const DICTIONARY = {
       interLink: "Internationalization Project",
       privacy: "Privacy",
       cookies: "Cookies",
+      manageCookies: "Manage cookies",
       rights: "All rights reserved.",
+    },
+    cookieConsent: {
+      eyebrow: "Privacy & GDPR",
+      title: "Cookie preferences",
+      description:
+        "We use cookies and browser storage strictly necessary for site operation. The interactive map and aggregated metrics are only loaded with your consent.",
+      cookiesPolicyLink: "Cookie Policy",
+      privacyPolicyLink: "Privacy Policy",
+      acceptAll: "Accept",
+      rejectAll: "Reject",
+      customize: "Customize",
+      savePreferences: "Save preferences",
+      alwaysActive: "Always active",
+      close: "Close cookie preferences",
+      categories: {
+        necessary: {
+          title: "Strictly necessary",
+          description:
+            "Stores your consent preference, navigation state, and anti-spam security on the contact form.",
+        },
+        analytics: {
+          title: "Statistics",
+          description:
+            "Aggregated, cookie-free performance and traffic metrics to improve the website.",
+        },
+        thirdParty: {
+          title: "Third-party & maps",
+          description:
+            "Enables loading the interactive Google Maps embed on the contacts page.",
+        },
+      },
+    },
+    mapFacade: {
+      eyebrow: "Location · Google Maps",
+      description:
+        "The interactive map is an external Google service that may set third-party cookies. See our",
+      policyLink: "Cookie Policy",
+      acceptButton: "Accept and load map",
+      externalLink: "Open in Google Maps",
+      iframeTitle: "DSC Têxteis Location - Roriz, Santo Tirso",
+    },
+    contactForm: {
+      heading: "Send a message",
+      phoneLabel: "Phone: ",
+      emailLabel: "Email: ",
+      fields: {
+        nome: "Name *",
+        telefone: "Phone Number (optional)",
+        email: "Email Address *",
+        assunto: "Subject (optional)",
+        mensagem: "Message *",
+      },
+      consentPrefix:
+        "By submitting the form data, you consent to Domingos Silva & Cunha, Lda. using the information to respond to your inquiry, in accordance with our ",
+      consentLink: "Privacy Policy",
+      consentSuffix: ".",
+      submit: "Send",
+      submitting: "Sending...",
+      success:
+        "Message sent successfully. The DSC team will get back to you shortly.",
+      genericError:
+        "Unable to submit your message. Please review the highlighted fields and try again.",
+      rateLimitError:
+        "Too many requests in a short period. Please wait a few minutes before trying again.",
+      tooFastError:
+        "Please wait a moment before submitting the form.",
+      turnstileError:
+        "Unable to complete the anti-spam verification. Please try again.",
+      serverError:
+        "An error occurred while processing your request. If the issue persists, please contact us directly by email or phone.",
+      networkError:
+        "Connection error. Please check your internet connection and try again.",
+      validation: {
+        nome_required: "Please enter your name.",
+        nome_too_short: "Name must be at least 2 characters long.",
+        nome_too_long: "Name cannot exceed 120 characters.",
+        email_required: "Please enter your email address.",
+        email_invalid: "Please enter a valid email address.",
+        email_too_long: "Email address cannot exceed 160 characters.",
+        telefone_invalid: "Please enter a valid phone number.",
+        telefone_too_long: "Phone number cannot exceed 40 characters.",
+        assunto_too_short: "Subject must be at least 2 characters long.",
+        assunto_too_long: "Subject cannot exceed 150 characters.",
+        mensagem_required: "Please enter your message.",
+        mensagem_too_short: "Message must be at least 10 characters long.",
+        mensagem_too_long: "Message cannot exceed 2000 characters.",
+        rgpd_required:
+          "You must accept the data processing consent to submit the form.",
+        turnstile_required:
+          "Please complete the security verification before submitting.",
+      },
     },
   },
 } as const;

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { DICTIONARY } from "@/i18n/dictionary";
-import { normalizeLocale } from "@/i18n/locales";
+import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
 import { DrawLine, FadeIn, ImageReveal, MaskedLine } from "@/components/ui/Reveal";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { PageIntro } from "@/components/ui/PageIntro";
@@ -12,7 +12,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const pt = normalizeLocale((await params).locale) === "pt";
+  const locale = normalizeLocale((await params).locale);
+  const pt = locale === "pt";
   return {
     title: pt
       ? "Quem Somos & Política da Qualidade"
@@ -20,6 +21,7 @@ export async function generateMetadata({
     description: pt
       ? "História da Domingos Silva & Cunha, Lda. (DSC): empresa familiar constituída em 2001 com experiência desde 1993 em Roriz, Santo Tirso, certificada ISO 9001."
       : "The story of Domingos Silva & Cunha, Lda. (DSC): family-owned terry textile manufacturer founded in 2001 with roots dating back to 1993. ISO 9001 certified.",
+    alternates: buildLocaleAlternates(locale, "/quem-somos"),
   };
 }
 

@@ -16,6 +16,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/${locale}${route.path}`,
       changeFrequency: "monthly" as const,
       priority: route.priority,
+      alternates: {
+        languages: {
+          pt: `${SITE_URL}/pt${route.path}`,
+          en: `${SITE_URL}/en${route.path}`,
+          "x-default": `${SITE_URL}/pt${route.path}`,
+        },
+      },
     }))
   );
 }

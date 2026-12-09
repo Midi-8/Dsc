@@ -130,6 +130,24 @@
   transform: scaleX(1);
 }
 
+/* Minimalist floating labels with browser autofill support */
+.floating-input:-webkit-autofill,
+.floating-input:-webkit-autofill:hover,
+.floating-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-ink);
+  -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.floating-input:-webkit-autofill + .floating-label,
+.floating-input:autofill + .floating-label {
+  top: 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(14, 34, 53, 0.75);
+}
+
 /* Bidirectional sweep underline for inline contact links (enters from left, exits to right) */
 .link-sweep {
   position: relative;

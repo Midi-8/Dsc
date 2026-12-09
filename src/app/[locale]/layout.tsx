@@ -1,4 +1,8 @@
 import { Suspense, type ReactNode } from "react";
+import { headers } from "next/headers";
+import { AnalyticsGate } from "@/components/analytics/AnalyticsGate";
+import { ConsentProvider } from "@/components/legal/ConsentProvider";
+import { CookieConsent } from "@/components/legal/CookieConsent";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/ui/MotionProvider";
@@ -37,19 +41,25 @@ async function LocaleShell({
 }) {
   const { locale: rawLocale } = await params;
   const locale = normalizeLocale(rawLocale);
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
-    <MotionProvider>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(ORG_JSON_LD).replace(/</g, "\\u003c"),
-        }}
-      />
-      <SiteShell locale={locale} footer={<SiteFooter locale={locale} />}>
-        {children}
-      </SiteShell>
-    </MotionProvider>
+    <ConsentProvider>
+      <MotionProvider>
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORG_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
+        <SiteShell locale={locale} footer={<SiteFooter locale={locale} />}>
+          {children}
+        </SiteShell>
+        <CookieConsent locale={locale} />
+        <AnalyticsGate />
+      </MotionProvider>
+    </ConsentProvider>
   );
 }
 

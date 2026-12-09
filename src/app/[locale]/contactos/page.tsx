@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { COMPANY } from "@/data/company";
-import { normalizeLocale } from "@/i18n/locales";
+import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
 import { ContactInteractive } from "@/components/contact/ContactInteractive";
+import { GoogleMapFacade } from "@/components/contact/GoogleMapFacade";
 import { PageIntro } from "@/components/ui/PageIntro";
 
 export async function generateMetadata({
@@ -10,12 +10,14 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const pt = normalizeLocale((await params).locale) === "pt";
+  const locale = normalizeLocale((await params).locale);
+  const pt = locale === "pt";
   return {
     title: pt ? "Contactos - Fale Connosco" : "Contacts - Talk With Us",
     description: pt
       ? "Contactos oficiais da Domingos Silva & Cunha, Lda. (DSC) em Roriz, Santo Tirso. Telefone: +351 252 881 145 · Email: geral@dsc-texteis.com."
       : "Official contacts for Domingos Silva & Cunha, Lda. (DSC) in Roriz, Santo Tirso, Portugal. Phone: +351 252 881 145 · Email: geral@dsc-texteis.com.",
+    alternates: buildLocaleAlternates(locale, "/contactos"),
   };
 }
 
@@ -59,18 +61,12 @@ async function ContactosContent({
         </div>
       </section>
 
-      {/* LASA Contacts Section 3: Full-Width Edge-to-Edge Interactive Map */}
+      {/* LASA Contacts Section 3: Full-Width Edge-to-Edge Interactive Map (Consent-Gated Facade) */}
       <section
         aria-label={pt ? "Mapa de localização DSC" : "DSC location map"}
         className="w-full h-[440px] sm:h-[500px] lg:h-[540px] bg-stone border-t border-line"
       >
-        <iframe
-          title="Localização DSC Têxteis - Roriz, Santo Tirso"
-          src={`${COMPANY.mapEmbed}&hl=${locale}`}
-          className="w-full h-full"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        <GoogleMapFacade locale={locale} />
       </section>
     </main>
   );
