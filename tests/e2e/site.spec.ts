@@ -29,19 +29,30 @@ test.describe("Navigation, i18n PT/EN, and Curtain Drawer", () => {
       page.locator('link[rel="alternate"][hreflang="en"]')
     ).toHaveAttribute("href", "https://www.dsc-texteis.com/en");
 
-    // Open navigation drawer
+    // Open navigation drawer and verify keyboard focusable menu links
     const openMenuBtn = page.getByRole("button", { name: "Abrir menu" });
     await openMenuBtn.click();
     await expect(openMenuBtn).toHaveAttribute("aria-expanded", "true");
+    const firstDrawerLink = page
+      .locator('aside[aria-label="Menu de navegação"] nav a')
+      .first();
+    await expect(firstDrawerLink).toHaveAttribute("tabindex", "0");
+    await firstDrawerLink.focus();
+    await expect(firstDrawerLink).toBeFocused();
 
     // Close drawer with Escape key
     await page.keyboard.press("Escape");
     await expect(openMenuBtn).toHaveAttribute("aria-expanded", "false");
 
-    // Reopen drawer and close by clicking the close button or outside
+    // Reopen drawer and close by clicking outside (foreground page on desktop) or close button on mobile
     await openMenuBtn.click();
     await expect(openMenuBtn).toHaveAttribute("aria-expanded", "true");
-    await page.getByRole("button", { name: "Fechar menu" }).click();
+    const viewport = page.viewportSize();
+    if (viewport && viewport.width >= 768) {
+      await page.mouse.click(120, 300);
+    } else {
+      await page.getByRole("button", { name: "Fechar menu" }).click();
+    }
     await expect(openMenuBtn).toHaveAttribute("aria-expanded", "false");
 
     // Switch language via footer PT / EN link
@@ -248,9 +259,36 @@ test.describe("Legacy 301/308 Redirects & Legal Pages", () => {
     }
   });
 
-  test("renders complete privacy and cookies pages in PT and EN", async ({
+  test("renders complete privacy and cookies pages in PT and EN with zero CSP violations across all routes", async ({
     page,
   }) => {
+    const cspViolations: string[] = [];
+    page.on("console", (msg) => {
+      if (
+        msg.type() === "error" &&
+        msg.text().toLowerCase().includes("content security policy")
+      ) {
+        cspViolations.push(msg.text());
+      }
+    });
+
+    const routes = [
+      "/pt/privacidade",
+      "/en/privacidade",
+      "/pt/cookies",
+      "/en/cookies",
+      "/pt/contactos",
+      "/en/contactos",
+    ];
+
+    for (const route of routes) {
+      const response = await page.goto(route);
+      expect(response?.status()).toBe(200);
+      const csp = response?.headers()["content-security-policy"] ?? "";
+      expect(csp).toMatch(/'nonce-[^']+'/);
+      expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
+    }
+
     await page.goto("/pt/privacidade");
     await expect(page.locator("h1")).toContainText("Política de Privacidade");
     await expect(page.locator("main")).toContainText("CNPD");
@@ -262,5 +300,7 @@ test.describe("Legacy 301/308 Redirects & Legal Pages", () => {
     await page.goto("/en/cookies");
     await expect(page.locator("h1")).toContainText("Cookie Policy");
     await expect(page.locator("table")).toContainText("Vercel Web Analytics");
+
+    expect(cspViolations).toEqual([]);
   });
 });

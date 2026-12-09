@@ -158,7 +158,7 @@ function CookieConsentDialog({
         <button
           type="button"
           onClick={onRejectAll}
-          className="flex-1 min-w-[120px] px-4 py-2.5 rounded-full border border-ink bg-white text-ink text-[12px] font-medium tracking-[0.02em] hover:bg-stone transition-colors cursor-pointer"
+          className="flex-1 min-w-[120px] px-4 py-2.5 rounded-full border border-ink bg-ink text-white text-[12px] font-medium tracking-[0.02em] hover:bg-ink-soft hover:border-ink-soft transition-colors cursor-pointer"
         >
           {t.rejectAll}
         </button>
