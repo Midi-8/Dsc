@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { FUNDED_PROJECTS } from "@/data/company";
-import { normalizeLocale } from "@/i18n/locales";
+import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
 import { DrawLine, FadeIn, ImageReveal, MaskedLine } from "@/components/ui/Reveal";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 import { PageIntro } from "@/components/ui/PageIntro";
@@ -12,7 +12,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const pt = normalizeLocale((await params).locale) === "pt";
+  const locale = normalizeLocale((await params).locale);
+  const pt = locale === "pt";
   return {
     title: pt
       ? "Sustentabilidade & Projetos Cofinanciados"
@@ -20,6 +21,7 @@ export async function generateMetadata({
     description: pt
       ? "Descarbonização industrial (UPAC solar e frota elétrica), certificação ISO 9001 e projetos cofinanciados pela União Europeia na DSC."
       : "Industrial decarbonization (solar UPAC and electric fleet), ISO 9001 certification, and EU co-funded projects at DSC.",
+    alternates: buildLocaleAlternates(locale, "/qualidade-projetos"),
   };
 }
 

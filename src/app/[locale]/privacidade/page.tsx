@@ -2,19 +2,21 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { COMPANY, COMPANY_LEGAL } from "@/data/company";
-import { normalizeLocale } from "@/i18n/locales";
+import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const pt = normalizeLocale((await params).locale) === "pt";
+  const locale = normalizeLocale((await params).locale);
+  const pt = locale === "pt";
   return {
     title: pt ? "Política de Privacidade" : "Privacy Policy",
     description: pt
       ? "Política de Privacidade e tratamento de dados pessoais da Domingos Silva & Cunha, Lda. (DSC Têxteis) em conformidade com o RGPD."
       : "Privacy Policy and personal data processing practices of Domingos Silva & Cunha, Lda. (DSC Têxteis) under the GDPR.",
+    alternates: buildLocaleAlternates(locale, "/privacidade"),
   };
 }
 

@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { headers } from "next/headers";
 import { ConsentProvider } from "@/components/legal/ConsentProvider";
 import { CookieConsent } from "@/components/legal/CookieConsent";
 import { SiteShell } from "@/components/layout/SiteShell";
@@ -39,12 +40,14 @@ async function LocaleShell({
 }) {
   const { locale: rawLocale } = await params;
   const locale = normalizeLocale(rawLocale);
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
     <ConsentProvider>
       <MotionProvider>
         <script
           type="application/ld+json"
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(ORG_JSON_LD).replace(/</g, "\\u003c"),
           }}

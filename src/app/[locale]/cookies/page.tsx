@@ -3,19 +3,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ManageCookiesButton } from "@/components/legal/ManageCookiesButton";
 import { COMPANY, COMPANY_LEGAL } from "@/data/company";
-import { normalizeLocale } from "@/i18n/locales";
+import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
 
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const pt = normalizeLocale((await params).locale) === "pt";
+  const locale = normalizeLocale((await params).locale);
+  const pt = locale === "pt";
   return {
     title: pt ? "Política de Cookies" : "Cookie Policy",
     description: pt
       ? "Informação detalhada sobre cookies e armazenamento local utilizados no website da Domingos Silva & Cunha, Lda. (DSC Têxteis)."
       : "Detailed information about cookies and local storage used on the Domingos Silva & Cunha, Lda. (DSC Têxteis) website.",
+    alternates: buildLocaleAlternates(locale, "/cookies"),
   };
 }
 
