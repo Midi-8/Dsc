@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
@@ -26,11 +27,12 @@ interface ApiResponseBody {
 
 export function ContactInteractive({ locale }: { locale: Locale }) {
   const t = DICTIONARY[locale].contactForm;
+  const pt = locale === "pt";
   const searchParams = useSearchParams();
   const produtoParam = searchParams.get("produto");
 
   const defaultMessage = produtoParam
-    ? locale === "pt"
+    ? pt
       ? `Pedido de informação sobre ${produtoParam}.`
       : `Information request regarding ${produtoParam}.`
     : "";
@@ -195,62 +197,90 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
   }
 
   function inputClass(hasError: boolean) {
-    return `floating-input peer w-full bg-transparent border-0 border-b pt-2 pb-2.5 text-[15px] text-ink placeholder-transparent focus:outline-none transition-colors ${
-      hasError ? "border-red-600" : "border-ink/25"
+    return `contact-input w-full bg-transparent border-0 border-b py-2.5 text-[15px] text-ink caret-gold placeholder:text-muted/40 focus:outline-none focus-visible:outline-none focus:ring-0 transition-colors duration-200 ${
+      hasError ? "border-red-600" : "border-ink/18 hover:border-ink/40"
     }`;
   }
 
   function labelClass(hasError: boolean) {
-    return `floating-label pointer-events-none absolute left-0 top-6 text-[15px] transition-all duration-200 ease-out peer-focus:top-0 peer-focus:text-[11px] peer-focus:uppercase peer-focus:tracking-[0.14em] peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.14em] ${
-      hasError
-        ? "text-red-700 peer-focus:text-red-700 peer-[:not(:placeholder-shown)]:text-red-700"
-        : "text-muted peer-focus:text-gold peer-[:not(:placeholder-shown)]:text-ink/75"
+    return `block text-[13px] font-normal mb-1 transition-colors duration-300 ${
+      hasError ? "text-red-700" : "text-ink/70 group-focus-within:text-gold"
     }`;
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
-      {/* Left Column: Location & Direct Contacts */}
-      <div className="lg:col-span-5 space-y-10">
-        <div>
-          <h2 className="font-serif text-[32px] sm:text-[40px] leading-[1.16] text-ink">
-            {COMPANY.addressLine1}, {COMPANY.addressLine2}
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-start">
+      {/* Left Column: Pure Minimalist Contact Details (logo + name + address/phone/email) */}
+      <div className="lg:col-span-5 lg:pt-2 space-y-5 sm:space-y-6">
+        <div className="space-y-4 sm:space-y-5">
+          <Image
+            src="/images/brand/dsc-confeccoes-logo-dark.webp"
+            alt="DSC Confecções"
+            width={150}
+            height={141}
+            className="h-12 sm:h-16 lg:h-20 w-auto object-contain"
+          />
+          <h2 className="font-serif text-[24px] sm:text-[28px] lg:text-[32px] leading-[1.2] text-ink">
+            {COMPANY.name}
           </h2>
-          <p className="text-[14px] text-muted font-light mt-3">
-            {COMPANY.name} · {COMPANY.country}
-          </p>
         </div>
 
-        <div className="pt-8 border-t border-line space-y-5 text-[16px] text-ink font-light">
-          <p>
-            <span className="text-muted">{t.phoneLabel}</span>
-            <a
-              href={COMPANY.phoneHref}
-              className="link-sweep font-normal text-ink hover:text-gold transition-colors duration-250 tabular-nums"
-            >
-              {COMPANY.phoneDisplay}
-            </a>
-          </p>
+        <dl className="space-y-5 sm:space-y-6 text-[14px] sm:text-[15px] text-body font-light leading-relaxed">
+          <div className="space-y-1">
+            <dt className="text-[12px] font-medium text-gold tracking-[0.02em]">
+              {pt ? "Localização" : "Location"}
+            </dt>
+            <dd className="text-ink">
+              {COMPANY.addressLine1}
+              <br />
+              {COMPANY.addressLine2}, {COMPANY.country}
+            </dd>
+          </div>
 
-          <p>
-            <span className="text-muted">{t.emailLabel}</span>
-            <a
-              href={`mailto:${COMPANY.email}`}
-              className="link-sweep font-normal text-ink hover:text-gold transition-colors duration-250"
-            >
-              {COMPANY.email}
-            </a>
-          </p>
-        </div>
+          <div className="space-y-1">
+            <dt className="text-[12px] font-medium text-gold tracking-[0.02em]">
+              {pt ? "Telefone" : "Phone"}
+            </dt>
+            <dd>
+              <a
+                href={COMPANY.phoneHref}
+                className="link-sweep text-ink font-normal hover:text-gold transition-colors duration-250 tabular-nums"
+              >
+                {COMPANY.phoneDisplay}
+              </a>
+            </dd>
+          </div>
+
+          <div className="space-y-1">
+            <dt className="text-[12px] font-medium text-gold tracking-[0.02em]">
+              Email
+            </dt>
+            <dd>
+              <a
+                href={`mailto:${COMPANY.email}`}
+                className="link-sweep text-ink font-normal hover:text-gold transition-colors duration-250"
+              >
+                {COMPANY.email}
+              </a>
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      {/* Right Column: Minimalist Floating-Label Contact Form */}
-      <div className="lg:col-span-7 lg:pl-8">
-        <h2 className="font-serif text-[32px] sm:text-[38px] leading-[1.16] text-ink mb-8">
-          {t.heading}
-        </h2>
+      {/* Right Column: Clean, Airy Editorial Contact Form */}
+      <div className="lg:col-span-7 lg:pl-6 lg:pt-2">
+        <div className="mb-8 sm:mb-10 space-y-1.5 sm:space-y-2">
+          <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[40px] leading-[1.12] text-ink">
+            {pt ? "Enviar mensagem." : "Send a message."}
+          </h2>
+          <p className="text-[13px] sm:text-[14px] text-muted font-light">
+            {pt
+              ? "Partilhe o seu pedido - respondemos com brevidade."
+              : "Share your inquiry - we will get back to you promptly."}
+          </p>
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-7" noValidate>
+        <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8" noValidate>
           {/* Honeypot field */}
           <input
             type="text"
@@ -263,9 +293,18 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
             className="hidden"
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
-            <div>
-              <div className="field-sweep relative pt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+            <div className="group">
+              <label
+                htmlFor="nome"
+                className={labelClass(Boolean(fieldErrors.nome))}
+              >
+                {pt ? "Nome" : "Name"}{" "}
+                <span className="text-gold" aria-hidden="true">
+                  *
+                </span>
+              </label>
+              <div className="field-sweep">
                 <input
                   ref={nomeRef}
                   id="nome"
@@ -274,7 +313,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
                   required
                   maxLength={CONTACT_LIMITS.nomeMax}
                   autoComplete="name"
-                  placeholder=" "
+                  placeholder={pt ? "O seu nome" : "Your name"}
                   value={nome}
                   aria-invalid={Boolean(fieldErrors.nome)}
                   aria-describedby={fieldErrors.nome ? "nome-error" : undefined}
@@ -282,14 +321,9 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
                     setNome(e.target.value);
                     clearFieldError("nome");
                   }}
+                  style={{ outline: "none", boxShadow: "none" }}
                   className={inputClass(Boolean(fieldErrors.nome))}
                 />
-                <label
-                  htmlFor="nome"
-                  className={labelClass(Boolean(fieldErrors.nome))}
-                >
-                  {t.fields.nome}
-                </label>
               </div>
               {fieldErrors.nome && (
                 <p
@@ -302,8 +336,14 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
               )}
             </div>
 
-            <div>
-              <div className="field-sweep relative pt-4">
+            <div className="group">
+              <label
+                htmlFor="telefone"
+                className={labelClass(Boolean(fieldErrors.telefone))}
+              >
+                {pt ? "Telefone" : "Phone"}
+              </label>
+              <div className="field-sweep">
                 <input
                   ref={telefoneRef}
                   id="telefone"
@@ -311,7 +351,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
                   type="tel"
                   maxLength={CONTACT_LIMITS.telefoneMax}
                   autoComplete="tel"
-                  placeholder=" "
+                  placeholder="+351"
                   value={telefone}
                   aria-invalid={Boolean(fieldErrors.telefone)}
                   aria-describedby={
@@ -321,14 +361,9 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
                     setTelefone(e.target.value);
                     clearFieldError("telefone");
                   }}
+                  style={{ outline: "none", boxShadow: "none" }}
                   className={inputClass(Boolean(fieldErrors.telefone))}
                 />
-                <label
-                  htmlFor="telefone"
-                  className={labelClass(Boolean(fieldErrors.telefone))}
-                >
-                  {t.fields.telefone}
-                </label>
               </div>
               {fieldErrors.telefone && (
                 <p
@@ -342,9 +377,18 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
-            <div>
-              <div className="field-sweep relative pt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+            <div className="group">
+              <label
+                htmlFor="email"
+                className={labelClass(Boolean(fieldErrors.email))}
+              >
+                Email{" "}
+                <span className="text-gold" aria-hidden="true">
+                  *
+                </span>
+              </label>
+              <div className="field-sweep">
                 <input
                   ref={emailRef}
                   id="email"
@@ -353,7 +397,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
                   required
                   maxLength={CONTACT_LIMITS.emailMax}
                   autoComplete="email"
-                  placeholder=" "
+                  placeholder="nome@empresa.com"
                   value={email}
                   aria-invalid={Boolean(fieldErrors.email)}
                   aria-describedby={
@@ -363,14 +407,9 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
                     setEmail(e.target.value);
                     clearFieldError("email");
                   }}
+                  style={{ outline: "none", boxShadow: "none" }}
                   className={inputClass(Boolean(fieldErrors.email))}
                 />
-                <label
-                  htmlFor="email"
-                  className={labelClass(Boolean(fieldErrors.email))}
-                >
-                  {t.fields.email}
-                </label>
               </div>
               {fieldErrors.email && (
                 <p
@@ -383,15 +422,23 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
               )}
             </div>
 
-            <div>
-              <div className="field-sweep relative pt-4">
+            <div className="group">
+              <label
+                htmlFor="assunto"
+                className={labelClass(Boolean(fieldErrors.assunto))}
+              >
+                {pt ? "Assunto" : "Subject"}
+              </label>
+              <div className="field-sweep">
                 <input
                   ref={assuntoRef}
                   id="assunto"
                   name="assunto"
                   type="text"
                   maxLength={CONTACT_LIMITS.assuntoMax}
-                  placeholder=" "
+                  placeholder={
+                    pt ? "Informações ou orçamento" : "Inquiry or quotation"
+                  }
                   value={assunto}
                   aria-invalid={Boolean(fieldErrors.assunto)}
                   aria-describedby={
@@ -401,14 +448,9 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
                     setAssunto(e.target.value);
                     clearFieldError("assunto");
                   }}
+                  style={{ outline: "none", boxShadow: "none" }}
                   className={inputClass(Boolean(fieldErrors.assunto))}
                 />
-                <label
-                  htmlFor="assunto"
-                  className={labelClass(Boolean(fieldErrors.assunto))}
-                >
-                  {t.fields.assunto}
-                </label>
               </div>
               {fieldErrors.assunto && (
                 <p
@@ -422,16 +464,27 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div>
-            <div className="field-sweep relative pt-4">
+          <div className="group">
+            <label
+              htmlFor="mensagem"
+              className={labelClass(Boolean(fieldErrors.mensagem))}
+            >
+              {pt ? "Mensagem" : "Message"}{" "}
+              <span className="text-gold" aria-hidden="true">
+                *
+              </span>
+            </label>
+            <div className="field-sweep">
               <textarea
                 ref={mensagemRef}
                 id="mensagem"
                 name="mensagem"
-                rows={4}
+                rows={3}
                 required
                 maxLength={CONTACT_LIMITS.mensagemMax}
-                placeholder=" "
+                placeholder={
+                  pt ? "Como podemos ajudar?" : "How can we help you?"
+                }
                 value={mensagem}
                 aria-invalid={Boolean(fieldErrors.mensagem)}
                 aria-describedby={
@@ -441,14 +494,9 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
                   setCustomMessage(e.target.value);
                   clearFieldError("mensagem");
                 }}
+                style={{ outline: "none", boxShadow: "none" }}
                 className={`${inputClass(Boolean(fieldErrors.mensagem))} block resize-y`}
               />
-              <label
-                htmlFor="mensagem"
-                className={labelClass(Boolean(fieldErrors.mensagem))}
-              >
-                {t.fields.mensagem}
-              </label>
             </div>
             {fieldErrors.mensagem && (
               <p
@@ -462,7 +510,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
           </div>
 
           <div>
-            <label className="flex items-start gap-3 text-[13px] text-muted font-light leading-relaxed cursor-pointer pt-1">
+            <label className="flex items-start gap-3 text-[13px] text-muted font-light leading-relaxed cursor-pointer">
               <input
                 ref={rgpdRef}
                 id="rgpd"
@@ -475,7 +523,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
                   setRgpd(e.target.checked);
                   clearFieldError("rgpd");
                 }}
-                className="mt-1 accent-ink shrink-0"
+                className="mt-1 accent-gold shrink-0"
               />
               <span>
                 {t.consentPrefix}
@@ -544,7 +592,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
               )}
           </div>
 
-          <div className="pt-2">
+          <div className="pt-1">
             <button
               type="submit"
               disabled={formState === "loading"}

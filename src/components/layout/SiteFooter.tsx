@@ -23,21 +23,26 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
   return (
     <footer className="bg-white text-body border-t border-line">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 pb-10 lg:pt-20 lg:pb-12">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-20 lg:pb-12">
         {/* 4-Column Architectural Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10 pb-14 lg:pb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-9 sm:gap-10 pb-10 sm:pb-14 lg:pb-16">
           {/* Col 1: Brand Identity */}
-          <div className="lg:col-span-4 space-y-5">
-            <Link href={`/${locale}`} className="inline-block">
-              <Image
-                src="/images/brand/dsc-confeccoes-logo-dark.webp"
-                alt="DSC Confecções"
-                width={150}
-                height={141}
-                className="h-14 w-auto object-contain"
-              />
-            </Link>
-            <p className="text-[14px] text-muted font-light leading-relaxed max-w-xs">
+          <div className="lg:col-span-4 space-y-4 sm:space-y-5">
+            <div className="space-y-2.5 sm:space-y-3">
+              <Link href={`/${locale}`} className="inline-block">
+                <Image
+                  src="/images/brand/dsc-confeccoes-logo-dark.webp"
+                  alt="DSC Confecções"
+                  width={150}
+                  height={141}
+                  className="h-11 sm:h-13 lg:h-14 w-auto object-contain"
+                />
+              </Link>
+              <p className="font-serif text-[18px] sm:text-[20px] leading-snug text-ink">
+                {COMPANY.name}
+              </p>
+            </div>
+            <p className="text-[13px] sm:text-[14px] text-muted font-light leading-relaxed max-w-xs">
               {t.footer.tagline}
             </p>
             <p className="text-[11px] uppercase tracking-[0.2em] text-muted/80">
@@ -147,7 +152,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         {/* Hairline Divider + 3-Slot Bottom Bar */}
-        <div className="pt-7 border-t border-line grid grid-cols-1 md:grid-cols-3 items-center gap-4 text-[12px] text-muted">
+        <div className="pt-6 sm:pt-7 border-t border-line grid grid-cols-1 md:grid-cols-3 items-center gap-3.5 sm:gap-4 text-[12px] text-muted">
           {/* Left: Copyright */}
           <p className="text-center md:text-left">
             &copy; 2026 {COMPANY.name} {t.footer.rights}

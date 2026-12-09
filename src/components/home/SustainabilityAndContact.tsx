@@ -29,7 +29,7 @@ export function SustainabilityAndContact({ locale }: { locale: Locale }) {
       <section ref={sectionRef} className="w-full bg-white overflow-hidden">
         <m.div
           style={{ scale: frameScale, borderRadius: frameRadius }}
-          className="relative h-[48svh] min-h-[340px] max-h-[540px] w-full overflow-hidden bg-ink origin-center will-change-transform"
+          className="relative h-[40svh] sm:h-[44svh] lg:h-[48svh] min-h-[280px] sm:min-h-[340px] max-h-[540px] w-full overflow-hidden bg-ink origin-center will-change-transform"
         >
           <m.div
             style={{ scale: imageScale }}
@@ -60,15 +60,15 @@ export function SustainabilityAndContact({ locale }: { locale: Locale }) {
 
           <div
             id="contactos"
-            className="scroll-mt-20 relative z-10 h-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 pb-12 sm:pb-16 flex flex-col justify-end"
+            className="scroll-mt-20 relative z-10 h-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 pb-8 sm:pb-12 lg:pb-16 flex flex-col justify-end"
           >
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div className="max-w-2xl space-y-3">
-                <h2 className="font-serif text-white text-[34px] sm:text-[48px] leading-[1.06]">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
+              <div className="max-w-2xl space-y-2 sm:space-y-3">
+                <h2 className="font-serif text-white text-[28px] sm:text-[38px] lg:text-[48px] leading-[1.06]">
                   <MaskedLine>{t.contactBand.title}</MaskedLine>
                 </h2>
                 <FadeIn delay={0.1}>
-                  <p className="text-[15px] sm:text-[16px] text-white/85 font-light leading-relaxed max-w-xl">
+                  <p className="text-[14px] sm:text-[15px] lg:text-[16px] text-white/85 font-light leading-relaxed max-w-xl">
                     {t.contactBand.lead}
                   </p>
                 </FadeIn>

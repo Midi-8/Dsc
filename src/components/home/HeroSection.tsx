@@ -23,7 +23,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
     <section
       id="hero-section"
       ref={ref}
-      className="relative h-[100svh] min-h-[620px] flex items-end pb-16 sm:pb-24 pt-44 bg-ink overflow-hidden"
+      className="relative h-[100svh] min-h-[540px] sm:min-h-[600px] lg:min-h-[620px] flex items-end pb-12 sm:pb-16 lg:pb-24 pt-28 sm:pt-36 lg:pt-44 bg-ink overflow-hidden"
     >
       <m.div
         style={{ y: imageY, scale: imageScale }}
@@ -59,7 +59,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
 
       <m.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 w-full will-change-transform"
+        className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 w-full will-change-transform"
       >
         <div className="max-w-3xl">
           <div className="overflow-hidden">
@@ -67,7 +67,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
               initial={{ y: "100%", opacity: 0.15 }}
               animate={{ y: "0%", opacity: 1 }}
               transition={{ duration: 0.95, delay: 0.12, ease: LUXURY_EASE }}
-              className="font-serif text-white drop-shadow-[0_2px_18px_rgba(14,34,53,0.45)] text-[44px] sm:text-[64px] lg:text-[80px] leading-[1.03]"
+              className="font-serif text-white drop-shadow-[0_2px_18px_rgba(14,34,53,0.45)] text-[34px] sm:text-[50px] md:text-[60px] lg:text-[80px] leading-[1.06] sm:leading-[1.03]"
             >
               {pt
                 ? "Atoalhados feitos em Portugal."
@@ -79,7 +79,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.28, ease: LUXURY_EASE }}
-            className="font-sans font-light text-white/90 drop-shadow-[0_1px_12px_rgba(14,34,53,0.45)] text-[18px] sm:text-[22px] mt-5 tracking-[0.01em]"
+            className="font-sans font-light text-white/90 drop-shadow-[0_1px_12px_rgba(14,34,53,0.45)] text-[15px] sm:text-[18px] lg:text-[22px] mt-3.5 sm:mt-5 tracking-[0.01em]"
           >
             {pt
               ? "Confeção têxtil desde 1993."

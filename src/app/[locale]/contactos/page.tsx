@@ -32,7 +32,6 @@ async function ContactosContent({
 
   return (
     <main className="bg-white">
-      {/* LASA Contacts Section 1: Full-Bleed Editorial Hero + Scroll Down */}
       <PageIntro
         title={
           pt
@@ -42,13 +41,18 @@ async function ContactosContent({
         subtitle={
           pt ? "Alinhados com a missão da DSC" : "Aligned with DSC's mission"
         }
-        imageAlt={pt ? "Unidade fabril DSC" : "DSC factory"}
-        scrollTarget="#conteudo"
+        imageSrc="/images/hero/hero-contactos.webp"
+        imageAlt={
+          pt
+            ? "Fachada da unidade fabril da Domingos Silva & Cunha, Lda. em Roriz, Santo Tirso"
+            : "Facade of Domingos Silva & Cunha, Lda. manufacturing plant in Roriz, Santo Tirso"
+        }
+        topScrim
       />
 
       {/* LASA Contacts Section 2: WHERE TO FIND US + LET'S TALK Minimal Form */}
-      <section id="conteudo" className="scroll-mt-20 py-20 lg:py-28 bg-white">
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+      <section id="conteudo" className="scroll-mt-20 py-14 sm:py-20 lg:py-28 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
           <Suspense
             fallback={
               <div className="py-12 text-sm text-muted">
@@ -64,7 +68,7 @@ async function ContactosContent({
       {/* LASA Contacts Section 3: Full-Width Edge-to-Edge Interactive Map (Consent-Gated Facade) */}
       <section
         aria-label={pt ? "Mapa de localização DSC" : "DSC location map"}
-        className="w-full h-[440px] sm:h-[500px] lg:h-[540px] bg-stone border-t border-line"
+        className="w-full h-[340px] sm:h-[440px] lg:h-[540px] bg-stone border-t border-line"
       >
         <GoogleMapFacade locale={locale} />
       </section>

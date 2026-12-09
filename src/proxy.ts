@@ -31,6 +31,12 @@ function buildCspHeader(nonce: string): string {
 }
 
 export function proxy(request: NextRequest) {
+  // Keep local development (`next dev`) free of strict CSP/X-Frame-Options so HMR,
+  // Next.js DevTools, and embedded localhost previews never get blocked.
+  if (isDev) {
+    return NextResponse.next();
+  }
+
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const cspHeaderValue = buildCspHeader(nonce);
 
@@ -69,7 +75,7 @@ export const config = {
   matcher: [
     {
       source:
-        "/((?!api/|_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|robots.txt|sitemap.xml|images/|\\.well-known/).*)",
+        "/((?!api/|_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|robots.txt|sitemap.xml|images/|videos/|\\.well-known/).*)",
       missing: [
         { type: "header", key: "next-router-prefetch" },
         { type: "header", key: "purpose", value: "prefetch" },

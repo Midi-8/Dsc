@@ -130,22 +130,13 @@
   transform: scaleX(1);
 }
 
-/* Minimalist floating labels with browser autofill support */
-.floating-input:-webkit-autofill,
-.floating-input:-webkit-autofill:hover,
-.floating-input:-webkit-autofill:focus {
+/* Keep browser autofill styling clean on contact form inputs */
+.contact-input:-webkit-autofill,
+.contact-input:-webkit-autofill:hover,
+.contact-input:-webkit-autofill:focus {
   -webkit-text-fill-color: var(--color-ink);
   -webkit-box-shadow: 0 0 0 1000px var(--color-surface) inset;
   transition: background-color 5000s ease-in-out 0s;
-}
-
-.floating-input:-webkit-autofill + .floating-label,
-.floating-input:autofill + .floating-label {
-  top: 0;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: rgba(14, 34, 53, 0.75);
 }
 
 /* Bidirectional sweep underline for inline contact links (enters from left, exits to right) */
@@ -188,7 +179,21 @@
   background: var(--color-ink);
 }
 
-:focus-visible {
+/* Never draw an outline box around text inputs/textareas; .field-sweep handles focus cleanly */
+input:not([type="checkbox"]):not([type="radio"]):focus,
+input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
   outline: 1.5px solid var(--color-gold);
   outline-offset: 3px;
 }

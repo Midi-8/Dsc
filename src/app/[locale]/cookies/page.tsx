@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ManageCookiesButton } from "@/components/legal/ManageCookiesButton";
 import { COMPANY, COMPANY_LEGAL } from "@/data/company";
 import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { FadeIn, MaskedLine } from "@/components/ui/Reveal";
+import { PageIntro } from "@/components/ui/PageIntro";
 
 export async function generateMetadata({
   params,
@@ -77,7 +79,7 @@ async function CookiesContent({
           provider: "Google LLC (página de contactos)",
           purpose:
             "Apresentação do mapa interativo de localização da fábrica. O iframe só é carregado após consentimento explícito em Terceiros/Mapas.",
-          duration: "Variável (política Google, até 6–13 meses)",
+          duration: "Variável (política Google, até 6-13 meses)",
           category: "Terceiros / Mapas",
         },
       ]
@@ -119,88 +121,106 @@ async function CookiesContent({
           provider: "Google LLC (contacts page)",
           purpose:
             "Displays the interactive factory location map. The iframe is loaded only after explicit consent under Third-Party/Maps.",
-          duration: "Varies (Google policy, up to 6–13 months)",
+          duration: "Varies (Google policy, up to 6-13 months)",
           category: "Third-Party / Maps",
         },
       ];
 
   return (
-    <main className="pt-36 sm:pt-44 bg-cream">
-      <section className="py-16 lg:py-24 max-w-4xl mx-auto px-6 lg:px-12 space-y-10">
-        <header className="space-y-4">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-gold font-medium">
-            {pt ? "Transparência & Consentimento" : "Transparency & Consent"}
-          </p>
-          <h1 className="font-serif text-[40px] sm:text-[52px] leading-tight text-ink">
-            {pt ? "Política de Cookies" : "Cookie Policy"}
-          </h1>
-          <p className="text-[13px] text-muted font-light">
-            {pt ? "Última atualização: " : "Last updated: "}
-            {pt ? COMPANY_LEGAL.lastUpdatedPt : COMPANY_LEGAL.lastUpdatedEn}
-          </p>
-        </header>
+    <main className="bg-white space-y-6 sm:space-y-8">
+      <PageIntro
+        title={pt ? "Política de Cookies" : "Cookie Policy"}
+        subtitle={
+          pt
+            ? `Transparência e consentimento · Atualizado em ${COMPANY_LEGAL.lastUpdatedPt}`
+            : `Transparency & consent · Updated ${COMPANY_LEGAL.lastUpdatedEn}`
+        }
+        imageSrc="/images/hero/hero-cookies-producao.webp"
+        imageAlt={
+          pt
+            ? "Produção industrial automatizada de atoalhados na DSC em Roriz"
+            : "Automated industrial terry production at DSC in Roriz"
+        }
+      />
 
-        <div className="space-y-10 pt-8 border-t border-line">
-          <article className="space-y-3.5">
-            <h2 className="font-serif text-[24px] sm:text-[28px] text-ink">
-              {pt
-                ? "1. O que são cookies e armazenamento local?"
-                : "1. What are cookies and local storage?"}
+      {/* Band 1: 2-Column Editorial Explanation */}
+      <section id="conteudo" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-16 items-start">
+          <div className="lg:col-span-5">
+            <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[42px] leading-[1.08] text-ink">
+              <MaskedLine>
+                {pt
+                  ? "O que são cookies e armazenamento local?"
+                  : "What are cookies and local storage?"}
+              </MaskedLine>
             </h2>
-            <p className="text-[14px] text-body font-light leading-relaxed">
+          </div>
+
+          <FadeIn delay={0.08} className="lg:col-span-7">
+            <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.78]">
               {pt
                 ? `Cookies são pequenos ficheiros de texto armazenados no seu navegador quando visita um website. Tecnologias semelhantes, como o armazenamento local (localStorage e sessionStorage), permitem guardar preferências técnicas diretamente no dispositivo. No website da ${COMPANY.name}, utilizamos apenas os mecanismos estritamente necessários ao funcionamento e, mediante o seu consentimento prévio, serviços de estatística sem cookies invasivos e mapas interativos.`
                 : `Cookies are small text files stored in your browser when you visit a website. Similar technologies, such as localStorage and sessionStorage, allow technical preferences to be saved directly on your device. On the ${COMPANY.name} website, we use only mechanisms strictly necessary for technical operation and, subject to your prior consent, privacy-friendly statistics and interactive maps.`}
             </p>
-          </article>
+          </FadeIn>
+        </div>
+      </section>
 
-          <article className="space-y-4">
-            <h2 className="font-serif text-[24px] sm:text-[28px] text-ink">
+      {/* Band 2: Full-Container Technical Inventory Table on Warm Stone */}
+      <section className="py-14 sm:py-20 lg:py-24 bg-stone">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 space-y-6 sm:space-y-8">
+          <div className="max-w-2xl space-y-2.5 sm:space-y-3">
+            <h2 className="font-serif text-[24px] sm:text-[32px] lg:text-[38px] leading-tight text-ink">
               {pt
-                ? "2. Cookies e armazenamento utilizados"
-                : "2. Cookies and storage technologies used"}
+                ? "Cookies e armazenamento utilizados"
+                : "Cookies and storage technologies used"}
             </h2>
-            <p className="text-[14px] text-body font-light leading-relaxed">
+            <p className="text-[14px] sm:text-[15px] text-body font-light leading-relaxed">
               {pt
                 ? "A tabela seguinte reflete exclusivamente os cookies e entradas de armazenamento efetivamente utilizados por este website e pelas suas integrações:"
                 : "The table below lists exclusively the cookies and browser storage entries actually used by this website and its integrations:"}
             </p>
+          </div>
 
+          <FadeIn delay={0.06}>
             <div className="overflow-x-auto border border-line bg-white">
-              <table className="w-full text-left border-collapse text-[13px]">
+              <table className="w-full min-w-[640px] text-left border-collapse text-[12px] sm:text-[13px]">
                 <thead>
-                  <tr className="border-b border-line bg-stone text-ink">
-                    <th className="py-3.5 px-4 font-medium">
+                  <tr className="border-b border-line bg-white text-ink">
+                    <th className="py-3 px-3.5 sm:py-4 sm:px-5 font-medium">
                       {pt ? "Nome / Tecnologia" : "Name / Technology"}
                     </th>
-                    <th className="py-3.5 px-4 font-medium">
+                    <th className="py-3 px-3.5 sm:py-4 sm:px-5 font-medium">
                       {pt ? "Fornecedor" : "Provider"}
                     </th>
-                    <th className="py-3.5 px-4 font-medium">
+                    <th className="py-3 px-3.5 sm:py-4 sm:px-5 font-medium">
                       {pt ? "Finalidade" : "Purpose"}
                     </th>
-                    <th className="py-3.5 px-4 font-medium">
+                    <th className="py-3 px-3.5 sm:py-4 sm:px-5 font-medium">
                       {pt ? "Duração" : "Duration"}
                     </th>
-                    <th className="py-3.5 px-4 font-medium">
+                    <th className="py-3 px-3.5 sm:py-4 sm:px-5 font-medium">
                       {pt ? "Categoria" : "Category"}
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line text-body font-light">
                   {rows.map((row) => (
-                    <tr key={row.name}>
-                      <td className="py-3.5 px-4 font-medium text-ink align-top">
+                    <tr
+                      key={row.name}
+                      className="transition-colors duration-300 hover:bg-stone/40"
+                    >
+                      <td className="py-3 px-3.5 sm:py-4 sm:px-5 font-medium text-ink align-top">
                         {row.name}
                       </td>
-                      <td className="py-3.5 px-4 align-top">{row.provider}</td>
-                      <td className="py-3.5 px-4 align-top leading-relaxed">
+                      <td className="py-3 px-3.5 sm:py-4 sm:px-5 align-top">{row.provider}</td>
+                      <td className="py-3 px-3.5 sm:py-4 sm:px-5 align-top leading-relaxed">
                         {row.purpose}
                       </td>
-                      <td className="py-3.5 px-4 align-top whitespace-nowrap">
+                      <td className="py-3 px-3.5 sm:py-4 sm:px-5 align-top whitespace-nowrap">
                         {row.duration}
                       </td>
-                      <td className="py-3.5 px-4 align-top whitespace-nowrap">
+                      <td className="py-3 px-3.5 sm:py-4 sm:px-5 align-top whitespace-nowrap">
                         {row.category}
                       </td>
                     </tr>
@@ -208,20 +228,25 @@ async function CookiesContent({
                 </tbody>
               </table>
             </div>
-          </article>
+          </FadeIn>
+        </div>
+      </section>
 
-          <article className="space-y-4">
-            <h2 className="font-serif text-[24px] sm:text-[28px] text-ink">
+      {/* Band 3: Split Preference Control & Privacy Cross-Link */}
+      <section className="py-14 sm:py-20 lg:py-24 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
+          <FadeIn className="lg:col-span-7 space-y-4 sm:space-y-5">
+            <h2 className="font-serif text-[24px] sm:text-[32px] lg:text-[38px] leading-tight text-ink">
               {pt
-                ? "3. Como gerir ou retirar o consentimento"
-                : "3. How to manage or withdraw consent"}
+                ? "Como gerir ou retirar o consentimento"
+                : "How to manage or withdraw consent"}
             </h2>
-            <p className="text-[14px] text-body font-light leading-relaxed">
+            <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.75]">
               {pt
                 ? "Pode alterar ou retirar o seu consentimento a qualquer momento clicando no botão abaixo ou através da ligação «Gerir cookies» disponível no rodapé de todas as páginas. Pode também configurar o seu navegador para bloquear ou eliminar cookies existentes."
                 : "You can change or withdraw your consent at any time by clicking the button below or via the 'Manage cookies' link in the footer of every page. You may also configure your browser to block or delete existing cookies."}
             </p>
-            <div>
+            <div className="pt-2">
               <ManageCookiesButton
                 label={
                   pt
@@ -231,25 +256,27 @@ async function CookiesContent({
                 className="btn-dsc-orange inline-flex items-center px-6 py-3 rounded-full bg-ink text-white text-[13px] font-medium tracking-[0.015em] cursor-pointer"
               />
             </div>
-          </article>
+          </FadeIn>
 
-          <aside className="p-5 bg-stone border border-line text-[13px] text-muted font-light leading-relaxed space-y-2">
-            <p>
-              {pt
-                ? "Nota informativa: este documento tem caráter informativo e deve ser validado por aconselhamento jurídico antes da publicação final."
-                : "Notice: this document is provided for informational purposes and should be reviewed by legal counsel prior to final publication."}
-            </p>
-            <p>
-              <Link
-                href={`/${locale}/privacidade`}
-                className="underline decoration-ink/35 underline-offset-4 text-ink hover:text-gold transition-colors"
-              >
+          <FadeIn delay={0.08} className="lg:col-span-5">
+            <aside className="p-6 sm:p-8 bg-stone border border-line text-[13px] text-muted font-light leading-relaxed space-y-3">
+              <p>
                 {pt
-                  ? "Consultar Política de Privacidade"
-                  : "View Privacy Policy"}
-              </Link>
-            </p>
-          </aside>
+                  ? "Nota informativa: este documento tem caráter informativo e deve ser validado por aconselhamento jurídico antes da publicação final."
+                  : "Notice: this document is provided for informational purposes and should be reviewed by legal counsel prior to final publication."}
+              </p>
+              <p>
+                <Link
+                  href={`/${locale}/privacidade`}
+                  className="underline decoration-ink/35 underline-offset-4 text-ink hover:text-gold transition-colors"
+                >
+                  {pt
+                    ? "Consultar Política de Privacidade"
+                    : "View Privacy Policy"}
+                </Link>
+              </p>
+            </aside>
+          </FadeIn>
         </div>
       </section>
     </main>
@@ -262,7 +289,7 @@ export default function CookiesPage({
   params: Promise<{ locale: string }>;
 }) {
   return (
-    <Suspense fallback={<main className="min-h-screen pt-[68px] bg-cream" />}>
+    <Suspense fallback={<main className="min-h-screen bg-white" />}>
       <CookiesContent params={params} />
     </Suspense>
   );

@@ -81,7 +81,7 @@ export function DrawLine({
 }
 
 /**
- * Curtain reveal (clip-path + soft scale settle) paired with discreet vertical scroll parallax.
+ * Curtain reveal (clip-path + blur-to-sharp + scale settle) paired with discreet scroll parallax.
  */
 export function ImageReveal({
   children,
@@ -108,17 +108,19 @@ export function ImageReveal({
     >
       <m.div
         initial={{
-          clipPath: "inset(7% 0% 0% 0%)",
-          scale: 1.07,
-          opacity: 0.85,
+          clipPath: "inset(10% 0% 0% 0%)",
+          scale: 1.09,
+          opacity: 0.82,
+          filter: "blur(4px)",
         }}
         whileInView={{
           clipPath: "inset(0% 0% 0% 0%)",
           scale: 1,
           opacity: 1,
+          filter: "blur(0px)",
         }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.95, ease: LUXURY_EASE }}
+        transition={{ duration: 1.05, ease: LUXURY_EASE }}
         className="absolute inset-0 will-change-transform"
       >
         {parallax ? (
@@ -131,6 +133,44 @@ export function ImageReveal({
         ) : (
           <div className="absolute inset-0">{children}</div>
         )}
+      </m.div>
+    </div>
+  );
+}
+
+/**
+ * Scroll-linked expanding frame: starts smaller and rounded, then smoothly opens
+ * to full width as the user scrolls it into view.
+ */
+export function ScrollExpandImage({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "center center"],
+  });
+
+  const frameScale = useTransform(scrollYProgress, [0, 1], [0.76, 1]);
+  const frameRadius = useTransform(scrollYProgress, [0, 1], [20, 0]);
+  const innerScale = useTransform(scrollYProgress, [0, 1], [1.14, 1]);
+
+  return (
+    <div ref={ref} className="w-full overflow-hidden">
+      <m.div
+        style={{ scale: frameScale, borderRadius: frameRadius }}
+        className={`relative w-full overflow-hidden origin-center will-change-transform ${className}`}
+      >
+        <m.div
+          style={{ scale: innerScale }}
+          className="absolute inset-0 will-change-transform"
+        >
+          {children}
+        </m.div>
       </m.div>
     </div>
   );

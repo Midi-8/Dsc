@@ -1,58 +1,104 @@
-import { ArrowDown } from "lucide-react";
-import { FadeIn, MaskedLine } from "@/components/ui/Reveal";
+"use client";
+
+import { useRef } from "react";
+import Image from "next/image";
+import { m, useScroll, useTransform } from "framer-motion";
+import { LUXURY_EASE } from "@/components/ui/Reveal";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 export function PageIntro({
   title,
   subtitle,
   imageAlt = "DSC Têxteis - Roriz, Santo Tirso",
-  scrollTarget = "#conteudo",
+  imageSrc,
+  topScrim = false,
 }: {
   title: string;
   subtitle: string;
   imageAlt?: string;
-  scrollTarget?: string;
+  imageSrc?: string;
+  topScrim?: boolean;
 }) {
+  const ref = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+
+  const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0]);
+
   return (
     <section
       id="hero-section"
-      className="relative h-[66svh] min-h-[500px] max-h-[680px] flex items-end pb-14 sm:pb-20 pt-44 bg-ink overflow-hidden"
+      ref={ref}
+      className="relative h-[100svh] min-h-[540px] sm:min-h-[600px] lg:min-h-[620px] flex items-end pb-12 sm:pb-16 lg:pb-24 pt-28 sm:pt-36 lg:pt-44 bg-ink overflow-hidden"
     >
-      <ImagePlaceholder
-        tone="dark"
-        label={imageAlt}
-        hint="Foto de cabeçalho · 1920×1080"
-        className="items-start pt-40"
-      />
-
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 w-full flex items-end justify-between gap-8">
-        <div className="max-w-3xl">
-          <h1 className="font-serif text-white text-[40px] sm:text-[56px] lg:text-[66px] leading-[1.05]">
-            <MaskedLine>{title}</MaskedLine>
-          </h1>
-          <FadeIn delay={0.18}>
-            <p className="font-serif text-white/85 text-[19px] sm:text-[23px] mt-4">
-              {subtitle}
-            </p>
-          </FadeIn>
+      <m.div
+        style={{ y: imageY, scale: imageScale }}
+        className="absolute inset-0 will-change-transform"
+      >
+        <div className="absolute inset-0 transition-transform duration-[1050ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-data-[menu-open=true]/shell:-translate-x-[3%] group-data-[menu-open=true]/shell:scale-[1.04]">
+          <div className="absolute inset-0 animate-hero-breathe">
+            {imageSrc ? (
+              <Image
+                src={imageSrc}
+                alt={imageAlt}
+                fill
+                priority
+                quality={95}
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            ) : (
+              <ImagePlaceholder
+                tone="dark"
+                label={imageAlt}
+                hint="1920×1080"
+                className="items-start pt-44"
+              />
+            )}
+          </div>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background: topScrim
+                ? "linear-gradient(180deg, rgba(14,34,53,0.46) 0%, rgba(14,34,53,0.12) 26%, rgba(14,34,53,0) 54%, rgba(14,34,53,0.62) 100%)"
+                : "linear-gradient(180deg, rgba(14,34,53,0.16) 0%, rgba(14,34,53,0) 24%, rgba(14,34,53,0) 56%, rgba(14,34,53,0.6) 100%)",
+            }}
+          />
         </div>
+      </m.div>
 
-        {/* Circular scroll-down button with vertical dual-arrow drop-through */}
-        <a
-          href={scrollTarget}
-          aria-label="Descer para conteúdo"
-          className="group relative hidden sm:flex shrink-0 w-14 h-14 rounded-full border border-white/45 text-white items-center justify-center overflow-hidden transition-[background-color,border-color,color,scale] duration-400 ease-[cubic-bezier(0.19,1,0.22,1)] hover:scale-105 hover:bg-gold hover:border-gold hover:text-white active:scale-95"
-        >
-          <ArrowDown
-            className="w-5 h-5 transition-[translate,opacity] duration-400 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-7 group-hover:opacity-0"
-            strokeWidth={1.4}
-          />
-          <ArrowDown
-            className="w-5 h-5 absolute -translate-y-7 opacity-0 transition-[translate,opacity] duration-400 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-0 group-hover:opacity-100"
-            strokeWidth={1.4}
-          />
-        </a>
-      </div>
+      <m.div
+        style={{ y: contentY, opacity: contentOpacity }}
+        className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 w-full will-change-transform"
+      >
+        <div className="max-w-3xl">
+          <div className="overflow-hidden">
+            <m.h1
+              initial={{ y: "100%", opacity: 0.15 }}
+              animate={{ y: "0%", opacity: 1 }}
+              transition={{ duration: 0.95, delay: 0.12, ease: LUXURY_EASE }}
+              className="font-serif text-white drop-shadow-[0_2px_18px_rgba(14,34,53,0.45)] text-[34px] sm:text-[50px] md:text-[60px] lg:text-[80px] leading-[1.06] sm:leading-[1.03]"
+            >
+              {title}
+            </m.h1>
+          </div>
+
+          <m.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.28, ease: LUXURY_EASE }}
+            className="font-sans font-light text-white/90 drop-shadow-[0_1px_12px_rgba(14,34,53,0.45)] text-[15px] sm:text-[18px] lg:text-[22px] mt-3.5 sm:mt-5 tracking-[0.01em]"
+          >
+            {subtitle}
+          </m.p>
+        </div>
+      </m.div>
     </section>
   );
 }

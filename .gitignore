@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# raw camera uploads (optimized assets live in public/images/{hero,factory} and public/videos)
+/public/images/all/

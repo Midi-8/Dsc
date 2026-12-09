@@ -4,7 +4,7 @@ export const DICTIONARY = {
       home: "Início",
       about: "Quem Somos",
       services: "Serviços",
-      quality: "Qualidade & Projetos",
+      quality: "Certificações & Projetos",
       contact: "Contactos",
       cta: "Fale Connosco",
     },
@@ -61,10 +61,10 @@ export const DICTIONARY = {
       ],
     },
     sustainabilitySection: {
-      eyebrow: "Sustentabilidade & Projetos",
+      eyebrow: "Certificações & Projetos",
       title: "Energia solar, mobilidade elétrica e transparência europeia.",
       lead: "A modernização da DSC assenta em projetos concretos cofinanciados - da transição energética à certificação ISO 9001 e internacionalização.",
-      cta: "Projetos",
+      cta: "Certificações",
       metrics: [
         {
           figure: "168.253 €",
@@ -215,7 +215,7 @@ export const DICTIONARY = {
       home: "Home",
       about: "About Us",
       services: "Services",
-      quality: "Quality & Projects",
+      quality: "Certifications & Projects",
       contact: "Contacts",
       cta: "Talk With Us",
     },
@@ -272,10 +272,10 @@ export const DICTIONARY = {
       ],
     },
     sustainabilitySection: {
-      eyebrow: "Sustainability & Projects",
+      eyebrow: "Certifications & Projects",
       title: "Solar power, electric logistics, and EU-backed transparency.",
       lead: "DSC's modernization rests on measurable investments - spanning solar self-consumption, ISO 9001 process qualification, and international expansion.",
-      cta: "Projects",
+      cta: "Certifications",
       metrics: [
         {
           figure: "€168,253",

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { COMPANY, COMPANY_LEGAL } from "@/data/company";
 import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { DrawLine, FadeIn } from "@/components/ui/Reveal";
+import { PageIntro } from "@/components/ui/PageIntro";
 
 export async function generateMetadata({
   params,
@@ -114,7 +116,7 @@ async function PrivacidadeContent({
           ],
           afterList: [
             `Para exercer qualquer destes direitos, envie pedido escrito para ${COMPANY_LEGAL.privacyEmail} ou por via postal para a sede em ${COMPANY.addressLine1}, ${COMPANY.addressLine2}.`,
-            `Tem ainda o direito de apresentar reclamação junto da autoridade de controlo competente em Portugal — Comissão Nacional de Proteção de Dados (CNPD), através de ${COMPANY_LEGAL.cnpdUrl}.`,
+            `Tem ainda o direito de apresentar reclamação junto da autoridade de controlo competente em Portugal - Comissão Nacional de Proteção de Dados (CNPD), através de ${COMPANY_LEGAL.cnpdUrl}.`,
           ],
         },
       ]
@@ -202,75 +204,124 @@ async function PrivacidadeContent({
           ],
           afterList: [
             `To exercise any of these rights, please write to ${COMPANY_LEGAL.privacyEmail} or by post to ${COMPANY.addressLine1}, ${COMPANY.addressLine2}.`,
-            `You also have the right to lodge a complaint with the Portuguese Data Protection Authority — Comissão Nacional de Proteção de Dados (CNPD) at ${COMPANY_LEGAL.cnpdUrl}.`,
+            `You also have the right to lodge a complaint with the Portuguese Data Protection Authority - Comissão Nacional de Proteção de Dados (CNPD) at ${COMPANY_LEGAL.cnpdUrl}.`,
           ],
         },
       ];
 
   return (
-    <main className="pt-36 sm:pt-44 bg-cream">
-      <section className="py-16 lg:py-24 max-w-3xl mx-auto px-6 lg:px-12 space-y-10">
-        <header className="space-y-4">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-gold font-medium">
-            {pt ? "RGPD · Proteção de Dados" : "GDPR · Data Protection"}
-          </p>
-          <h1 className="font-serif text-[40px] sm:text-[52px] leading-tight text-ink">
-            {pt ? "Política de Privacidade" : "Privacy Policy"}
-          </h1>
-          <p className="text-[13px] text-muted font-light">
-            {pt ? "Última atualização: " : "Last updated: "}
-            {pt ? COMPANY_LEGAL.lastUpdatedPt : COMPANY_LEGAL.lastUpdatedEn}
-          </p>
-        </header>
+    <main className="bg-white">
+      <PageIntro
+        title={pt ? "Política de Privacidade" : "Privacy Policy"}
+        subtitle={
+          pt
+            ? `Proteção de dados e RGPD · Atualizado em ${COMPANY_LEGAL.lastUpdatedPt}`
+            : `Data protection & GDPR · Updated ${COMPANY_LEGAL.lastUpdatedEn}`
+        }
+        imageSrc="/images/hero/hero-privacidade.webp"
+        imageAlt={
+          pt
+            ? "Armazenamento organizado de atoalhados na DSC em Roriz"
+            : "Organized terry cloth storage at DSC in Roriz"
+        }
+      />
 
-        <div className="space-y-10 pt-8 border-t border-line">
-          {sections.map((section) => (
-            <article key={section.id} id={section.id} className="space-y-3.5">
-              <h2 className="font-serif text-[24px] sm:text-[28px] text-ink">
-                {section.title}
-              </h2>
-              {section.paragraphs.map((paragraph, idx) => (
-                <p
-                  key={idx}
-                  className="text-[14px] text-body font-light leading-relaxed"
-                >
-                  {paragraph}
+      {/* Sticky Section Index + Structured Legal Clauses */}
+      <section id="conteudo" className="scroll-mt-20 py-14 sm:py-20 lg:py-28 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+            <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6 sm:space-y-8">
+              <div className="bg-stone p-5 sm:p-7 lg:p-8 space-y-4 sm:space-y-5">
+                <p className="font-serif text-[20px] sm:text-[22px] text-ink">
+                  {pt ? "Índice" : "Contents"}
                 </p>
-              ))}
-              {section.list && (
-                <ul className="list-disc pl-5 space-y-2 text-[14px] text-body font-light leading-relaxed">
-                  {section.list.map((item, idx) => (
-                    <li key={idx}>{item}</li>
+                <nav
+                  aria-label={
+                    pt
+                      ? "Índice da Política de Privacidade"
+                      : "Privacy Policy contents"
+                  }
+                  className="flex flex-col space-y-2.5 text-[13px]"
+                >
+                  {sections.map((section) => (
+                    <a
+                      key={section.id}
+                      href={`#${section.id}`}
+                      className="text-body hover:text-gold transition-colors duration-300 leading-snug"
+                    >
+                      {section.title}
+                    </a>
                   ))}
-                </ul>
-              )}
-              {section.afterList &&
-                section.afterList.map((paragraph, idx) => (
-                  <p
-                    key={idx}
-                    className="text-[14px] text-body font-light leading-relaxed"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-            </article>
-          ))}
+                </nav>
+              </div>
 
-          <aside className="p-5 bg-stone border border-line text-[13px] text-muted font-light leading-relaxed space-y-2">
-            <p>
-              {pt
-                ? "Nota informativa: este documento tem caráter informativo e deve ser validado por aconselhamento jurídico antes da publicação final."
-                : "Notice: this document is provided for informational purposes and should be reviewed by legal counsel prior to final publication."}
-            </p>
-            <p>
-              <Link
-                href={`/${locale}/cookies`}
-                className="underline decoration-ink/35 underline-offset-4 text-ink hover:text-gold transition-colors"
-              >
-                {pt ? "Consultar Política de Cookies" : "View Cookie Policy"}
-              </Link>
-            </p>
-          </aside>
+              <div className="border-t border-line pt-6 space-y-2 text-[13px] text-muted font-light leading-relaxed">
+                <p className="font-medium text-ink">{COMPANY.name}</p>
+                <p>NIPC {COMPANY_LEGAL.nipc}</p>
+                <p>{COMPANY_LEGAL.privacyEmail}</p>
+              </div>
+            </aside>
+
+            <div className="lg:col-span-8 space-y-8 sm:space-y-10">
+              {sections.map((section, sectionIdx) => (
+                <div key={section.id}>
+                  {sectionIdx > 0 && <DrawLine delay={0.03} />}
+                  <FadeIn delay={0.04}>
+                    <article
+                      id={section.id}
+                      className={`scroll-mt-24 space-y-3.5 sm:space-y-4 ${
+                        sectionIdx > 0 ? "pt-8 sm:pt-10" : ""
+                      }`}
+                    >
+                      <h2 className="font-serif text-[22px] sm:text-[26px] lg:text-[32px] leading-tight text-ink">
+                        {section.title}
+                      </h2>
+                      {section.paragraphs.map((paragraph, idx) => (
+                        <p
+                          key={idx}
+                          className="text-[14px] sm:text-[15px] text-body font-light leading-[1.75]"
+                        >
+                          {paragraph}
+                        </p>
+                      ))}
+                      {section.list && (
+                        <ul className="list-disc pl-5 space-y-2.5 text-[14px] text-body font-light leading-relaxed">
+                          {section.list.map((item, idx) => (
+                            <li key={idx}>{item}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {section.afterList &&
+                        section.afterList.map((paragraph, idx) => (
+                          <p
+                            key={idx}
+                            className="text-[15px] text-body font-light leading-[1.75]"
+                          >
+                            {paragraph}
+                          </p>
+                        ))}
+                    </article>
+                  </FadeIn>
+                </div>
+              ))}
+
+              <aside className="p-6 sm:p-8 bg-stone border border-line text-[13px] text-muted font-light leading-relaxed space-y-3">
+                <p>
+                  {pt
+                    ? "Nota informativa: este documento tem caráter informativo e deve ser validado por aconselhamento jurídico antes da publicação final."
+                    : "Notice: this document is provided for informational purposes and should be reviewed by legal counsel prior to final publication."}
+                </p>
+                <p>
+                  <Link
+                    href={`/${locale}/cookies`}
+                    className="underline decoration-ink/35 underline-offset-4 text-ink hover:text-gold transition-colors"
+                  >
+                    {pt ? "Consultar Política de Cookies" : "View Cookie Policy"}
+                  </Link>
+                </p>
+              </aside>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -283,7 +334,7 @@ export default function PrivacidadePage({
   params: Promise<{ locale: string }>;
 }) {
   return (
-    <Suspense fallback={<main className="min-h-screen pt-[68px] bg-cream" />}>
+    <Suspense fallback={<main className="min-h-screen bg-white" />}>
       <PrivacidadeContent params={params} />
     </Suspense>
   );

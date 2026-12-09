@@ -53,7 +53,7 @@ function CookieConsentDialog({
       role="dialog"
       aria-modal="false"
       aria-labelledby="cookie-consent-title"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-lg z-50 bg-white border border-line shadow-[0_20px_60px_rgba(14,34,53,0.16)] p-6 sm:p-7 text-ink"
+      className="fixed bottom-3 left-3 right-3 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-50 max-h-[82svh] overflow-y-auto bg-white border border-line shadow-[0_20px_60px_rgba(14,34,53,0.16)] p-5 sm:p-6 text-ink"
     >
       <div className="flex items-start justify-between gap-4 mb-3">
         <div>
@@ -62,7 +62,7 @@ function CookieConsentDialog({
           </p>
           <h2
             id="cookie-consent-title"
-            className="font-serif text-[22px] leading-snug text-ink"
+            className="font-serif text-[19px] sm:text-[22px] leading-snug text-ink"
           >
             {t.title}
           </h2>
