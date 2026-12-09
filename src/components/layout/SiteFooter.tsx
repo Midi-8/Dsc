@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
+import { ManageCookiesButton } from "@/components/legal/ManageCookiesButton";
 import { COMPANY } from "@/data/company";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
@@ -137,6 +138,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                   href={`/${locale}/cookies`}
                   label={pt ? "Política de Cookies" : "Cookies Policy"}
                 />
+              </li>
+              <li>
+                <ManageCookiesButton label={t.footer.manageCookies} />
               </li>
             </ul>
           </div>

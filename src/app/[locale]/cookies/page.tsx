@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { COMPANY } from "@/data/company";
+import Link from "next/link";
+import { ManageCookiesButton } from "@/components/legal/ManageCookiesButton";
+import { COMPANY, COMPANY_LEGAL } from "@/data/company";
 import { normalizeLocale } from "@/i18n/locales";
 
 export async function generateMetadata({
@@ -11,7 +13,18 @@ export async function generateMetadata({
   const pt = normalizeLocale((await params).locale) === "pt";
   return {
     title: pt ? "Política de Cookies" : "Cookie Policy",
+    description: pt
+      ? "Informação detalhada sobre cookies e armazenamento local utilizados no website da Domingos Silva & Cunha, Lda. (DSC Têxteis)."
+      : "Detailed information about cookies and local storage used on the Domingos Silva & Cunha, Lda. (DSC Têxteis) website.",
   };
+}
+
+interface CookieRow {
+  name: string;
+  provider: string;
+  purpose: string;
+  duration: string;
+  category: string;
 }
 
 async function CookiesContent({
@@ -20,25 +33,221 @@ async function CookiesContent({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: raw } = await params;
-  const pt = normalizeLocale(raw) === "pt";
+  const locale = normalizeLocale(raw);
+  const pt = locale === "pt";
+
+  const rows: CookieRow[] = pt
+    ? [
+        {
+          name: "dsc_cookie_consent (cookie + localStorage)",
+          provider: "DSC Têxteis (1.ª parte)",
+          purpose:
+            "Guarda as suas preferências de consentimento de cookies para não repetir o pedido em cada visita.",
+          duration: "180 dias",
+          category: "Necessário",
+        },
+        {
+          name: "dsc_keep_menu_open (sessionStorage)",
+          provider: "DSC Têxteis (1.ª parte)",
+          purpose:
+            "Mantém o estado do menu de navegação durante a troca de idioma PT/EN.",
+          duration: "Sessão",
+          category: "Necessário",
+        },
+        {
+          name: "__cf_bm / cf_clearance (Cloudflare Turnstile)",
+          provider: "Cloudflare (página de contactos)",
+          purpose:
+            "Verificação anti-bot e prevenção de spam no formulário de contacto.",
+          duration: "Sessão / até 30 min",
+          category: "Necessário (segurança)",
+        },
+        {
+          name: "Vercel Web Analytics & Speed Insights",
+          provider: "Vercel Inc.",
+          purpose:
+            "Métricas agregadas de desempenho e visitas, sem cookies nem identificadores pessoais. Carregado apenas após consentimento em Estatísticas.",
+          duration: "Sem cookies",
+          category: "Estatísticas",
+        },
+        {
+          name: "NID, AEC, SOCS (Google Maps)",
+          provider: "Google LLC (página de contactos)",
+          purpose:
+            "Apresentação do mapa interativo de localização da fábrica. O iframe só é carregado após consentimento explícito em Terceiros/Mapas.",
+          duration: "Variável (política Google, até 6–13 meses)",
+          category: "Terceiros / Mapas",
+        },
+      ]
+    : [
+        {
+          name: "dsc_cookie_consent (cookie + localStorage)",
+          provider: "DSC Têxteis (1st party)",
+          purpose:
+            "Stores your cookie consent choices so you are not asked on every visit.",
+          duration: "180 days",
+          category: "Necessary",
+        },
+        {
+          name: "dsc_keep_menu_open (sessionStorage)",
+          provider: "DSC Têxteis (1st party)",
+          purpose:
+            "Preserves the navigation drawer state when switching between PT and EN.",
+          duration: "Session",
+          category: "Necessary",
+        },
+        {
+          name: "__cf_bm / cf_clearance (Cloudflare Turnstile)",
+          provider: "Cloudflare (contacts page)",
+          purpose:
+            "Anti-bot verification and spam prevention on the contact form.",
+          duration: "Session / up to 30 min",
+          category: "Necessary (security)",
+        },
+        {
+          name: "Vercel Web Analytics & Speed Insights",
+          provider: "Vercel Inc.",
+          purpose:
+            "Aggregated performance and traffic metrics without cookies or personal identifiers. Loaded only after Statistics consent.",
+          duration: "Cookie-free",
+          category: "Statistics",
+        },
+        {
+          name: "NID, AEC, SOCS (Google Maps)",
+          provider: "Google LLC (contacts page)",
+          purpose:
+            "Displays the interactive factory location map. The iframe is loaded only after explicit consent under Third-Party/Maps.",
+          duration: "Varies (Google policy, up to 6–13 months)",
+          category: "Third-Party / Maps",
+        },
+      ];
 
   return (
     <main className="pt-36 sm:pt-44 bg-cream">
-      <section className="py-16 lg:py-24 max-w-3xl mx-auto px-6 lg:px-12 space-y-6">
-        <h1 className="font-serif text-[42px] sm:text-[54px] leading-tight text-ink">
-          {pt ? "Política de Cookies" : "Cookie Policy"}
-        </h1>
-        <div className="space-y-4 text-[14px] text-body font-light leading-relaxed pt-4 border-t border-line">
-          <p>
-            {pt
-              ? `Este website da ${COMPANY.name} utiliza apenas cookies estritamente necessários ao funcionamento técnico e apresentação de conteúdos (como o mapa incorporado na página de contactos).`
-              : `This website operated by ${COMPANY.name} uses only strictly necessary cookies for technical operation and embedded content (such as the map on the contacts page).`}
+      <section className="py-16 lg:py-24 max-w-4xl mx-auto px-6 lg:px-12 space-y-10">
+        <header className="space-y-4">
+          <p className="text-[11px] uppercase tracking-[0.2em] text-gold font-medium">
+            {pt ? "Transparência & Consentimento" : "Transparency & Consent"}
           </p>
-          <p>
-            {pt
-              ? `Não utilizamos cookies publicitários de terceiros. Pode gerir ou desativar cookies a qualquer momento nas definições do seu navegador.`
-              : `We do not use third-party advertising cookies. You may manage or disable cookies at any time through your browser settings.`}
+          <h1 className="font-serif text-[40px] sm:text-[52px] leading-tight text-ink">
+            {pt ? "Política de Cookies" : "Cookie Policy"}
+          </h1>
+          <p className="text-[13px] text-muted font-light">
+            {pt ? "Última atualização: " : "Last updated: "}
+            {pt ? COMPANY_LEGAL.lastUpdatedPt : COMPANY_LEGAL.lastUpdatedEn}
           </p>
+        </header>
+
+        <div className="space-y-10 pt-8 border-t border-line">
+          <article className="space-y-3.5">
+            <h2 className="font-serif text-[24px] sm:text-[28px] text-ink">
+              {pt
+                ? "1. O que são cookies e armazenamento local?"
+                : "1. What are cookies and local storage?"}
+            </h2>
+            <p className="text-[14px] text-body font-light leading-relaxed">
+              {pt
+                ? `Cookies são pequenos ficheiros de texto armazenados no seu navegador quando visita um website. Tecnologias semelhantes, como o armazenamento local (localStorage e sessionStorage), permitem guardar preferências técnicas diretamente no dispositivo. No website da ${COMPANY.name}, utilizamos apenas os mecanismos estritamente necessários ao funcionamento e, mediante o seu consentimento prévio, serviços de estatística sem cookies invasivos e mapas interativos.`
+                : `Cookies are small text files stored in your browser when you visit a website. Similar technologies, such as localStorage and sessionStorage, allow technical preferences to be saved directly on your device. On the ${COMPANY.name} website, we use only mechanisms strictly necessary for technical operation and, subject to your prior consent, privacy-friendly statistics and interactive maps.`}
+            </p>
+          </article>
+
+          <article className="space-y-4">
+            <h2 className="font-serif text-[24px] sm:text-[28px] text-ink">
+              {pt
+                ? "2. Cookies e armazenamento utilizados"
+                : "2. Cookies and storage technologies used"}
+            </h2>
+            <p className="text-[14px] text-body font-light leading-relaxed">
+              {pt
+                ? "A tabela seguinte reflete exclusivamente os cookies e entradas de armazenamento efetivamente utilizados por este website e pelas suas integrações:"
+                : "The table below lists exclusively the cookies and browser storage entries actually used by this website and its integrations:"}
+            </p>
+
+            <div className="overflow-x-auto border border-line bg-white">
+              <table className="w-full text-left border-collapse text-[13px]">
+                <thead>
+                  <tr className="border-b border-line bg-stone text-ink">
+                    <th className="py-3.5 px-4 font-medium">
+                      {pt ? "Nome / Tecnologia" : "Name / Technology"}
+                    </th>
+                    <th className="py-3.5 px-4 font-medium">
+                      {pt ? "Fornecedor" : "Provider"}
+                    </th>
+                    <th className="py-3.5 px-4 font-medium">
+                      {pt ? "Finalidade" : "Purpose"}
+                    </th>
+                    <th className="py-3.5 px-4 font-medium">
+                      {pt ? "Duração" : "Duration"}
+                    </th>
+                    <th className="py-3.5 px-4 font-medium">
+                      {pt ? "Categoria" : "Category"}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line text-body font-light">
+                  {rows.map((row) => (
+                    <tr key={row.name}>
+                      <td className="py-3.5 px-4 font-medium text-ink align-top">
+                        {row.name}
+                      </td>
+                      <td className="py-3.5 px-4 align-top">{row.provider}</td>
+                      <td className="py-3.5 px-4 align-top leading-relaxed">
+                        {row.purpose}
+                      </td>
+                      <td className="py-3.5 px-4 align-top whitespace-nowrap">
+                        {row.duration}
+                      </td>
+                      <td className="py-3.5 px-4 align-top whitespace-nowrap">
+                        {row.category}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article className="space-y-4">
+            <h2 className="font-serif text-[24px] sm:text-[28px] text-ink">
+              {pt
+                ? "3. Como gerir ou retirar o consentimento"
+                : "3. How to manage or withdraw consent"}
+            </h2>
+            <p className="text-[14px] text-body font-light leading-relaxed">
+              {pt
+                ? "Pode alterar ou retirar o seu consentimento a qualquer momento clicando no botão abaixo ou através da ligação «Gerir cookies» disponível no rodapé de todas as páginas. Pode também configurar o seu navegador para bloquear ou eliminar cookies existentes."
+                : "You can change or withdraw your consent at any time by clicking the button below or via the 'Manage cookies' link in the footer of every page. You may also configure your browser to block or delete existing cookies."}
+            </p>
+            <div>
+              <ManageCookiesButton
+                label={
+                  pt
+                    ? "Alterar preferências de cookies"
+                    : "Change cookie preferences"
+                }
+                className="btn-dsc-orange inline-flex items-center px-6 py-3 rounded-full bg-ink text-white text-[13px] font-medium tracking-[0.015em] cursor-pointer"
+              />
+            </div>
+          </article>
+
+          <aside className="p-5 bg-stone border border-line text-[13px] text-muted font-light leading-relaxed space-y-2">
+            <p>
+              {pt
+                ? "Nota informativa: este documento tem caráter informativo e deve ser validado por aconselhamento jurídico antes da publicação final."
+                : "Notice: this document is provided for informational purposes and should be reviewed by legal counsel prior to final publication."}
+            </p>
+            <p>
+              <Link
+                href={`/${locale}/privacidade`}
+                className="underline decoration-ink/35 underline-offset-4 text-ink hover:text-gold transition-colors"
+              >
+                {pt
+                  ? "Consultar Política de Privacidade"
+                  : "View Privacy Policy"}
+              </Link>
+            </p>
+          </aside>
         </div>
       </section>
     </main>

@@ -115,7 +115,48 @@ export const DICTIONARY = {
       interLink: "Projeto de Internacionalização",
       privacy: "Privacidade",
       cookies: "Cookies",
+      manageCookies: "Gerir cookies",
       rights: "Todos os direitos reservados.",
+    },
+    cookieConsent: {
+      eyebrow: "Privacidade & RGPD",
+      title: "Preferências de cookies",
+      description:
+        "Utilizamos cookies e armazenamento estritamente necessários ao funcionamento do site. O mapa interativo e as métricas agregadas só são carregados com o seu consentimento.",
+      cookiesPolicyLink: "Política de Cookies",
+      privacyPolicyLink: "Política de Privacidade",
+      acceptAll: "Aceitar",
+      rejectAll: "Rejeitar",
+      customize: "Personalizar",
+      savePreferences: "Guardar preferências",
+      alwaysActive: "Sempre ativo",
+      close: "Fechar preferências de cookies",
+      categories: {
+        necessary: {
+          title: "Estritamente necessários",
+          description:
+            "Guardam a sua escolha de consentimento, o estado do menu e a proteção anti-spam do formulário de contacto.",
+        },
+        analytics: {
+          title: "Estatísticas",
+          description:
+            "Métricas agregadas e sem cookies de identificação pessoal para avaliar o desempenho do website.",
+        },
+        thirdParty: {
+          title: "Terceiros e mapas",
+          description:
+            "Permite carregar o mapa interativo do Google Maps na página de contactos.",
+        },
+      },
+    },
+    mapFacade: {
+      eyebrow: "Localização · Google Maps",
+      description:
+        "O mapa interativo é um serviço externo da Google que pode definir cookies de terceiros. Consulte a nossa",
+      policyLink: "Política de Cookies",
+      acceptButton: "Aceitar e carregar mapa",
+      externalLink: "Abrir no Google Maps",
+      iframeTitle: "Localização DSC Têxteis - Roriz, Santo Tirso",
     },
     contactForm: {
       heading: "Enviar mensagem",
@@ -285,7 +326,48 @@ export const DICTIONARY = {
       interLink: "Internationalization Project",
       privacy: "Privacy",
       cookies: "Cookies",
+      manageCookies: "Manage cookies",
       rights: "All rights reserved.",
+    },
+    cookieConsent: {
+      eyebrow: "Privacy & GDPR",
+      title: "Cookie preferences",
+      description:
+        "We use cookies and browser storage strictly necessary for site operation. The interactive map and aggregated metrics are only loaded with your consent.",
+      cookiesPolicyLink: "Cookie Policy",
+      privacyPolicyLink: "Privacy Policy",
+      acceptAll: "Accept",
+      rejectAll: "Reject",
+      customize: "Customize",
+      savePreferences: "Save preferences",
+      alwaysActive: "Always active",
+      close: "Close cookie preferences",
+      categories: {
+        necessary: {
+          title: "Strictly necessary",
+          description:
+            "Stores your consent preference, navigation state, and anti-spam security on the contact form.",
+        },
+        analytics: {
+          title: "Statistics",
+          description:
+            "Aggregated, cookie-free performance and traffic metrics to improve the website.",
+        },
+        thirdParty: {
+          title: "Third-party & maps",
+          description:
+            "Enables loading the interactive Google Maps embed on the contacts page.",
+        },
+      },
+    },
+    mapFacade: {
+      eyebrow: "Location · Google Maps",
+      description:
+        "The interactive map is an external Google service that may set third-party cookies. See our",
+      policyLink: "Cookie Policy",
+      acceptButton: "Accept and load map",
+      externalLink: "Open in Google Maps",
+      iframeTitle: "DSC Têxteis Location - Roriz, Santo Tirso",
     },
     contactForm: {
       heading: "Send a message",

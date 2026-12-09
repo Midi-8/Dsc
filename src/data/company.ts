@@ -21,6 +21,37 @@ export const COMPANY = {
     "https://www.google.com/maps?q=41.342554,-8.384385&t=k&z=17&output=embed",
 } as const;
 
+/**
+ * Dados societários e prazos para as páginas legais (RGPD).
+ * Campos marcados com `TODO:` devem ser confirmados pela gerência / revisão jurídica.
+ */
+export const COMPANY_LEGAL = {
+  // Obtido do histórico do repositório (ficheiros legados); confirmar na certidão permanente.
+  nipc: "505 528 606", // TODO: confirmar NIPC/NIF na certidão permanente
+  shareCapital: "TODO: confirmar capital social (ex.: 50.000,00 €)",
+  registryOffice: "TODO: confirmar Conservatória do Registo Comercial",
+  privacyEmail: COMPANY.email,
+  cnpdUrl: "https://www.cnpd.pt",
+  lastUpdatedPt: "9 de dezembro de 2026",
+  lastUpdatedEn: "December 9, 2026",
+  retention: {
+    contactInquiriesPt:
+      "TODO: confirmar prazo de conservação para pedidos comerciais (ex.: 24 meses após o último contacto ou até conclusão da diligência pré-contratual).",
+    contactInquiriesEn:
+      "TODO: confirm retention period for commercial inquiries (e.g., 24 months after last contact or until pre-contractual steps conclude).",
+    contractualTaxPt:
+      "10 anos (obrigação legal fiscal e contabilística em Portugal, quando exista relação comercial).",
+    contractualTaxEn:
+      "10 years (statutory tax and accounting obligation in Portugal, where a commercial relationship exists).",
+    securityLogsPt:
+      "Até 10 minutos na janela de rate limiting (memória/Redis) e registos técnicos transitórios sem conteúdo pessoal desnecessário.",
+    securityLogsEn:
+      "Up to 10 minutes in the rate-limiting window (memory/Redis) and transient technical logs without unnecessary personal content.",
+    consentRecordPt: "180 dias (6 meses) ou até alteração/retirada pelo utilizador.",
+    consentRecordEn: "180 days (6 months) or until modified/withdrawn by the user.",
+  },
+} as const;
+
 export interface FundedProject {
   id: string;
   tag: Record<Locale, string>;
