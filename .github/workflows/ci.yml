@@ -33,6 +33,9 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Generate Next.js types
+        run: npx next typegen
+
       - name: Run TypeScript type check
         run: npx tsc --noEmit
 
@@ -51,6 +54,7 @@ jobs:
         with:
           name: next-build
           path: .next
+          include-hidden-files: true
           retention-days: 1
 
   e2e:
