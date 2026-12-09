@@ -140,6 +140,10 @@ export const DICTIONARY = {
         "Não foi possível enviar a sua mensagem. Por favor, verifique os campos assinalados e tente novamente.",
       rateLimitError:
         "Demasiados pedidos num curto período. Por favor, aguarde alguns minutos antes de tentar novamente.",
+      tooFastError:
+        "Por favor, aguarde um momento antes de submeter o formulário.",
+      turnstileError:
+        "Não foi possível concluir a verificação anti-spam. Tente novamente.",
       serverError:
         "Ocorreu um erro ao processar o pedido. Se o problema persistir, contacte-nos diretamente por email ou telefone.",
       networkError:
@@ -306,6 +310,10 @@ export const DICTIONARY = {
         "Unable to submit your message. Please review the highlighted fields and try again.",
       rateLimitError:
         "Too many requests in a short period. Please wait a few minutes before trying again.",
+      tooFastError:
+        "Please wait a moment before submitting the form.",
+      turnstileError:
+        "Unable to complete the anti-spam verification. Please try again.",
       serverError:
         "An error occurred while processing your request. If the issue persists, please contact us directly by email or phone.",
       networkError:

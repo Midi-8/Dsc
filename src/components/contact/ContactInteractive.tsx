@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, Loader2 } from "lucide-react";
+import { TurnstileWidget } from "@/components/contact/TurnstileWidget";
 import { COMPANY } from "@/data/company";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
@@ -41,6 +42,17 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
   const [customMessage, setCustomMessage] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const [rgpd, setRgpd] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetSignal, setTurnstileResetSignal] = useState(0);
+
+  const formStartedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    formStartedAtRef.current = Date.now();
+  }, []);
+
+  const turnstileSiteKey =
+    process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
 
   const [formState, setFormState] = useState<FormState>("idle");
   const [statusMessage, setStatusMessage] = useState<string>("");
@@ -100,7 +112,9 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
       mensagem,
       rgpd,
       website: honeypot,
+      turnstileToken,
       locale,
+      formStartedAt: formStartedAtRef.current || undefined,
     };
 
     const parsed = contactFormSchema.safeParse(payload);
@@ -116,6 +130,16 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
       setFormState("error");
       setStatusMessage(t.genericError);
       focusFirstInvalid(translated);
+      return;
+    }
+
+    if (turnstileSiteKey && !turnstileToken) {
+      const turnstileErr = {
+        turnstileToken: t.validation.turnstile_required,
+      };
+      setFieldErrors(turnstileErr);
+      setFormState("error");
+      setStatusMessage(t.validation.turnstile_required);
       return;
     }
 
@@ -140,6 +164,9 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
           body.error ||
             (response.status === 429 ? t.rateLimitError : t.serverError)
         );
+        if (turnstileSiteKey) {
+          setTurnstileResetSignal((s) => s + 1);
+        }
         focusFirstInvalid(serverFieldErrors);
         return;
       }
@@ -153,9 +180,17 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
       setCustomMessage("");
       setHoneypot("");
       setRgpd(false);
+      setTurnstileToken("");
+      formStartedAtRef.current = Date.now();
+      if (turnstileSiteKey) {
+        setTurnstileResetSignal((s) => s + 1);
+      }
     } catch {
       setFormState("error");
       setStatusMessage(t.networkError);
+      if (turnstileSiteKey) {
+        setTurnstileResetSignal((s) => s + 1);
+      }
     }
   }
 
@@ -463,6 +498,35 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
               </p>
             )}
           </div>
+
+          {turnstileSiteKey && (
+            <div>
+              <TurnstileWidget
+                siteKey={turnstileSiteKey}
+                locale={locale}
+                resetSignal={turnstileResetSignal}
+                onTokenChange={(token) => {
+                  setTurnstileToken(token);
+                  if (token) clearFieldError("turnstileToken");
+                }}
+                onError={() => {
+                  setFieldErrors((prev) => ({
+                    ...prev,
+                    turnstileToken: t.turnstileError,
+                  }));
+                }}
+              />
+              {fieldErrors.turnstileToken && (
+                <p
+                  id="turnstile-error"
+                  role="alert"
+                  className="mt-1.5 text-[12px] text-red-700"
+                >
+                  {fieldErrors.turnstileToken}
+                </p>
+              )}
+            </div>
+          )}
 
           <div aria-live="polite" aria-atomic="true">
             {(formState === "success" || formState === "error") &&
