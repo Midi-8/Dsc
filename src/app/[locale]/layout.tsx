@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { headers } from "next/headers";
+import { AnalyticsGate } from "@/components/analytics/AnalyticsGate";
 import { ConsentProvider } from "@/components/legal/ConsentProvider";
 import { CookieConsent } from "@/components/legal/CookieConsent";
 import { SiteShell } from "@/components/layout/SiteShell";
@@ -56,6 +57,7 @@ async function LocaleShell({
           {children}
         </SiteShell>
         <CookieConsent locale={locale} />
+        <AnalyticsGate />
       </MotionProvider>
     </ConsentProvider>
   );
