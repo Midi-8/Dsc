@@ -130,7 +130,7 @@ async function QualidadeProjetosContent({
 
           {/* Highlighted ISO 9001 Certificate Feature Banner */}
           <FadeIn delay={0.1} className="mb-10 sm:mb-14 lg:mb-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center bg-stone p-6 sm:p-8 lg:p-14 border border-line/80 transition-[border-color,box-shadow] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:border-gold/45 hover:shadow-[0_18px_40px_-24px_rgba(14,34,53,0.14)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center bg-stone p-6 sm:p-8 lg:p-14 border border-line/80">
               <div className="lg:col-span-7 space-y-3 sm:space-y-4">
                 <div className="inline-flex items-center gap-2 text-gold">
                   <Award className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.6} aria-hidden="true" />
@@ -153,14 +153,14 @@ async function QualidadeProjetosContent({
               <div className="lg:col-span-5">
                 <ImageReveal className="aspect-[16/10] bg-white border border-line/70">
                   <Image
-                    src="/images/factory/certificacoes-texturas.webp"
+                    src="/images/factory/certificacoes-iso-acabamento.webp"
                     alt={
                       pt
-                        ? "Detalhe de texturas e acabamentos em atoalhados certificados ISO 9001 na DSC"
-                        : "Detail of ISO 9001 certified terry towel textures and finishes at DSC"
+                        ? "Lotes de atoalhados acabados e etiquetados sob controlo ISO 9001 na DSC"
+                        : "Finished and labeled terry towel batches under ISO 9001 control at DSC"
                     }
                     fill
-                    quality={92}
+                    quality={100}
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-center"
                   />
@@ -177,7 +177,7 @@ async function QualidadeProjetosContent({
                 <FadeIn
                   key={item.title}
                   delay={idx * 0.06}
-                  className="group space-y-3 sm:space-y-4"
+                  className="space-y-3 sm:space-y-4"
                 >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-2 text-[11px] sm:text-[12px] tracking-[0.12em] uppercase text-gold font-medium">
@@ -185,7 +185,7 @@ async function QualidadeProjetosContent({
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="font-serif text-[22px] sm:text-[26px] lg:text-[30px] leading-tight text-ink transition-[color,translate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:text-gold group-hover:translate-x-1">
+                  <h3 className="font-serif text-[22px] sm:text-[26px] lg:text-[30px] leading-tight text-ink">
                     {item.title}
                   </h3>
                   <p className="text-[14px] text-body font-light leading-[1.75]">
@@ -241,7 +241,7 @@ async function QualidadeProjetosContent({
               <FadeIn key={project.id} delay={idx * 0.06}>
                 <article
                   id={project.id}
-                  className="scroll-mt-24 bg-white border border-line/80 p-6 sm:p-8 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center transition-[border-color,box-shadow,translate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 hover:border-gold/45 hover:shadow-[0_18px_40px_-24px_rgba(14,34,53,0.18)]"
+                  className="scroll-mt-24 bg-white border border-line/80 p-6 sm:p-8 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center"
                 >
                   <div className="lg:col-span-7 space-y-3 sm:space-y-4">
                     <p className="text-[12px] tracking-[0.04em] tabular-nums text-gold font-medium">
@@ -280,42 +280,6 @@ async function QualidadeProjetosContent({
                 </article>
               </FadeIn>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3: Balanced 2-Panel Visual Showcase */}
-      <section className="py-12 sm:py-16 lg:py-24 bg-white">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-            <ImageReveal className="aspect-[16/10] bg-stone">
-              <Image
-                src="/images/factory/certificacoes-inspecao.webp"
-                alt={
-                  pt
-                    ? "Mesa de inspeção e controlo de qualidade ISO 9001 na unidade fabril DSC"
-                    : "ISO 9001 quality inspection table at the DSC manufacturing plant"
-                }
-                fill
-                quality={92}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-center"
-              />
-            </ImageReveal>
-            <ImageReveal className="aspect-[16/10] bg-stone">
-              <Image
-                src="/images/factory/certificacoes-logistica.webp"
-                alt={
-                  pt
-                    ? "Armazém e logística interna eletrificada da DSC em Roriz, Santo Tirso"
-                    : "DSC warehouse and electric internal logistics in Roriz, Santo Tirso"
-                }
-                fill
-                quality={92}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-center"
-              />
-            </ImageReveal>
           </div>
         </div>
       </section>

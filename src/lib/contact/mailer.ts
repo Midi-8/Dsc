@@ -53,10 +53,10 @@ function buildHtmlBody(data: SanitizedContactData): string {
   <meta charset="utf-8" />
   <title>Novo contacto — DSC Têxteis</title>
 </head>
-<body style="margin:0;padding:24px;background-color:#F6F4F0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0E2235;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background-color:#FFFFFF;border:1px solid #DFDBD3;">
+<body style="margin:0;padding:24px;background-color:#F3F6FA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0E2235;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:0 auto;background-color:#FFFFFF;border:1px solid #DCE4EE;">
     <tr>
-      <td style="padding:28px 32px;border-bottom:1px solid #DFDBD3;background-color:#0E2235;color:#FFFFFF;">
+      <td style="padding:28px 32px;border-bottom:1px solid #DCE4EE;background-color:#0E2235;color:#FFFFFF;">
         <p style="margin:0 0 6px 0;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#E59A4B;">DSC Têxteis · Website (${safeLocale})</p>
         <h1 style="margin:0;font-size:22px;font-weight:400;">Novo pedido de contacto</h1>
       </td>
@@ -81,14 +81,14 @@ function buildHtmlBody(data: SanitizedContactData): string {
             <td style="padding:8px 0;color:#0E2235;">${safeSubject}</td>
           </tr>
         </table>
-        <div style="margin-top:20px;padding-top:20px;border-top:1px solid #DFDBD3;">
+        <div style="margin-top:20px;padding-top:20px;border-top:1px solid #DCE4EE;">
           <p style="margin:0 0 8px 0;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6E747A;">Mensagem</p>
           <p style="margin:0;font-size:14px;line-height:1.7;color:#0E2235;">${safeMessage}</p>
         </div>
       </td>
     </tr>
     <tr>
-      <td style="padding:16px 32px;background-color:#EFECE7;font-size:12px;color:#6E747A;">
+      <td style="padding:16px 32px;background-color:#F3F6FA;font-size:12px;color:#667788;">
         Consentimento RGPD confirmado no envio · Responder diretamente para ${safeEmail}
       </td>
     </tr>

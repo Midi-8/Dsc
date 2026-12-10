@@ -78,8 +78,8 @@ test.describe("Navigation, i18n PT/EN, and Curtain Drawer", () => {
   });
 });
 
-test.describe("GDPR Cookie Consent & Always-Visible Satellite Map", () => {
-  test("blocks analytics before consent, persists preferences, and renders localized Google Maps iframe", async ({
+test.describe("GDPR Cookie Preferences & Always-Visible Satellite Map", () => {
+  test("does not auto-open cookie popup, blocks analytics before consent, allows opening preferences on /cookies, and renders localized Google Maps iframe", async ({
     page,
   }) => {
     const blockedRequests: string[] = [];
@@ -95,13 +95,9 @@ test.describe("GDPR Cookie Consent & Always-Visible Satellite Map", () => {
 
     await page.goto("/pt/contactos");
 
-    // Cookie consent banner is visible with equal Accept / Reject options
+    // Cookie consent banner does not auto-open on entry
     const dialog = page.getByRole("dialog", { name: "Preferências de cookies" });
-    await expect(dialog).toBeVisible();
-    const rejectBtn = dialog.getByRole("button", { name: "Rejeitar" });
-    const acceptBtn = dialog.getByRole("button", { name: "Aceitar" });
-    await expect(rejectBtn).toBeVisible();
-    await expect(acceptBtn).toBeVisible();
+    await expect(dialog).toBeHidden();
 
     // Analytics must NOT be loaded before consent
     expect(blockedRequests).toEqual([]);
@@ -111,16 +107,11 @@ test.describe("GDPR Cookie Consent & Always-Visible Satellite Map", () => {
     await expect(ptIframe).toHaveCount(1);
     await expect(ptIframe).toHaveAttribute("src", /hl=pt-PT/);
 
-    // Reject optional cookies
-    await rejectBtn.click();
-    await expect(dialog).toBeHidden();
-
-    // Reload preserves choice (banner stays hidden)
-    await page.reload();
-    await expect(dialog).toBeHidden();
-
-    // Footer "Gerir cookies" reopens preferences, Esc closes it
-    await page.locator("footer").getByRole("button", { name: "Gerir cookies" }).click();
+    // Preferences dialog remains accessible via the Cookies policy page
+    await page.goto("/pt/cookies");
+    await page
+      .getByRole("button", { name: "Alterar preferências de cookies" })
+      .click();
     await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();

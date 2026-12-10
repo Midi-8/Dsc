@@ -60,15 +60,15 @@ export function SiteHeader({
             }}
             aria-label={pt ? "Abrir menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="group w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center cursor-pointer transition-[scale,border-color,background-color] duration-300 ease-out hover:scale-105 active:scale-95 bg-[#091522]/90 text-white border border-white/15 backdrop-blur-sm hover:border-gold-light/60"
+            className="btn-dsc-orange w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center cursor-pointer bg-[#091522]/90 text-white border border-white/15 backdrop-blur-sm"
           >
             <span
               className="flex flex-col justify-center gap-[4px] sm:gap-[4.5px] w-[16px] sm:w-[18px]"
               aria-hidden="true"
             >
-              <span className="block h-[1.5px] w-full rounded-full bg-current origin-right transition-[translate,scale,background-color] duration-300 ease-out group-hover:translate-x-[2px] group-hover:scale-x-[0.72]" />
-              <span className="block h-[1.5px] w-full rounded-full bg-current transition-[scale,background-color] duration-300 ease-out group-hover:bg-gold-light" />
-              <span className="block h-[1.5px] w-full rounded-full bg-current origin-left transition-[translate,scale,background-color] duration-300 ease-out group-hover:-translate-x-[2px] group-hover:scale-x-[0.72]" />
+              <span className="block h-[1.5px] w-full rounded-full bg-current" />
+              <span className="block h-[1.5px] w-full rounded-full bg-current" />
+              <span className="block h-[1.5px] w-full rounded-full bg-current" />
             </span>
           </button>
         </div>

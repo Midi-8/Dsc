@@ -206,10 +206,7 @@ async function CookiesContent({
                 </thead>
                 <tbody className="divide-y divide-line text-body font-light">
                   {rows.map((row) => (
-                    <tr
-                      key={row.name}
-                      className="transition-colors duration-300 hover:bg-stone/40"
-                    >
+                    <tr key={row.name}>
                       <td className="py-3 px-3.5 sm:py-4 sm:px-5 font-medium text-ink align-top">
                         {row.name}
                       </td>

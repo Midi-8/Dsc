@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
-import { ManageCookiesButton } from "@/components/legal/ManageCookiesButton";
 import { COMPANY } from "@/data/company";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
@@ -144,43 +143,41 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                   label={pt ? "Política de Cookies" : "Cookies Policy"}
                 />
               </li>
-              <li>
-                <ManageCookiesButton label={t.footer.manageCookies} />
-              </li>
+              {/* ManageCookiesButton kept in src/components/legal/ManageCookiesButton.tsx if needed later */}
             </ul>
           </div>
         </div>
 
         {/* Hairline Divider + 3-Slot Bottom Bar */}
-        <div className="pt-6 sm:pt-7 border-t border-line grid grid-cols-1 md:grid-cols-3 items-center gap-3.5 sm:gap-4 text-[12px] text-muted">
+        <div className="pt-6 sm:pt-7 border-t border-line grid grid-cols-1 md:grid-cols-3 md:items-baseline gap-3.5 sm:gap-4 text-[12px] leading-none text-muted">
           {/* Left: Copyright */}
-          <p className="text-center md:text-left">
+          <p className="text-center md:text-left leading-none">
             &copy; 2026 {COMPANY.name} {t.footer.rights}
           </p>
 
           {/* Center: Desenvolvido por midi8 */}
-          <p className="text-center text-body">
+          <p className="text-center text-body leading-none">
             {pt ? "Desenvolvido por " : "Developed by "}
             <a
               href="https://midi8.pt"
               target="_blank"
               rel="noopener noreferrer"
-              className="link-sweep text-ink hover:text-gold font-medium transition-colors duration-300"
+              className="link-sweep pb-0! after:-bottom-[2px]! text-ink hover:text-gold font-medium transition-colors duration-300"
             >
               midi8
             </a>
           </p>
 
           {/* Right: PT / EN + Topo */}
-          <div className="flex items-center justify-center md:justify-end gap-6">
-            <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase">
+          <div className="flex items-baseline justify-center md:justify-end gap-6 leading-none">
+            <span className="inline-flex items-baseline gap-2 text-[11px] leading-none tracking-[0.18em] uppercase">
               <Link
                 href="/pt"
                 aria-label="Português"
-                className={`transition-colors duration-200 ${
+                className={`pb-[2px] border-b transition-colors duration-200 ${
                   pt
-                    ? "text-ink font-medium border-b border-gold"
-                    : "text-muted hover:text-gold"
+                    ? "text-ink font-medium border-gold"
+                    : "text-muted border-transparent hover:text-gold"
                 }`}
               >
                 PT
@@ -191,10 +188,10 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <Link
                 href="/en"
                 aria-label="English"
-                className={`transition-colors duration-200 ${
+                className={`pb-[2px] border-b transition-colors duration-200 ${
                   !pt
-                    ? "text-ink font-medium border-b border-gold"
-                    : "text-muted hover:text-gold"
+                    ? "text-ink font-medium border-gold"
+                    : "text-muted border-transparent hover:text-gold"
                 }`}
               >
                 EN
@@ -203,7 +200,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
             <a
               href="#hero-section"
-              className="group inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-muted hover:text-ink transition-colors duration-300"
+              className="group inline-flex items-center gap-1.5 text-[11px] leading-none uppercase tracking-[0.2em] text-muted hover:text-ink transition-colors duration-300"
             >
               <span>{pt ? "Topo" : "Top"}</span>
               <ArrowUp

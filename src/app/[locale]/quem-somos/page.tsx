@@ -170,13 +170,13 @@ async function QuemSomosContent({
               <FadeIn
                 key={item.year}
                 delay={idx * 0.06}
-                className="group space-y-3 sm:space-y-4"
+                className="space-y-3 sm:space-y-4"
               >
-                <p className="font-serif text-[34px] sm:text-[42px] lg:text-[54px] text-ink leading-none tabular-nums transition-colors duration-500 group-hover:text-gold">
+                <p className="font-serif text-[34px] sm:text-[42px] lg:text-[54px] text-ink leading-none tabular-nums">
                   {item.year}
                 </p>
                 <DrawLine delay={idx * 0.06} />
-                <div className="pt-1 space-y-1.5 sm:space-y-2 transition-[translate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-1">
+                <div className="pt-1 space-y-1.5 sm:space-y-2">
                   <p className="font-serif text-[19px] sm:text-[21px] text-ink">
                     {item.title}
                   </p>
@@ -191,16 +191,16 @@ async function QuemSomosContent({
 
         <ScrollExpandImage className="h-[34svh] sm:h-[46svh] lg:h-[62svh] min-h-[230px] sm:min-h-[320px] max-h-[640px] bg-ink">
           <Image
-            src="/images/factory/quem-somos-armazem.webp"
+            src="/images/factory/quem-somos-equipa.webp"
             alt={
               pt
-                ? "Armazém e logística interna de atoalhados na fábrica DSC em Roriz"
-                : "Terry textile warehouse and internal logistics at the DSC factory in Roriz"
+                ? "Equipa de confeção têxtil da DSC em trabalho na fábrica em Roriz"
+                : "DSC textile confection team at work at the Roriz factory"
             }
             fill
-            quality={92}
+            quality={100}
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[center_42%]"
           />
         </ScrollExpandImage>
       </section>
@@ -229,7 +229,7 @@ async function QuemSomosContent({
                 <li key={idx}>
                   <DrawLine delay={idx * 0.04} />
                   <FadeIn delay={idx * 0.04}>
-                    <div className="py-5 sm:py-6 pl-3.5 sm:pl-4 pr-2 sm:pr-3 -mx-3.5 sm:-mx-4 border-l-2 border-transparent transition-[background-color,border-color,padding] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:bg-stone/50 hover:border-gold hover:pl-5 sm:hover:pl-6">
+                    <div className="py-5 sm:py-6">
                       <p className="text-[14px] sm:text-[15px] text-body font-light leading-relaxed">
                         {item}
                       </p>

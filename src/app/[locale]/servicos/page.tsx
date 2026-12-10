@@ -76,14 +76,10 @@ async function ServicosContent({
               <FadeIn
                 key={item.num}
                 delay={idx * 0.06}
-                className="group relative bg-white p-6 sm:p-8 lg:p-14 flex flex-col justify-center transition-colors duration-500 hover:bg-stone/45"
+                className="bg-white p-6 sm:p-8 lg:p-14 flex flex-col justify-center"
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 right-0 h-[2px] bg-gold origin-left scale-x-0 transition-[scale] duration-600 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-x-100"
-                />
-                <div className="space-y-2.5 sm:space-y-3.5 transition-[translate] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-1">
-                  <h3 className="font-serif text-[22px] sm:text-[26px] lg:text-[32px] leading-tight text-ink transition-colors duration-500 group-hover:text-gold">
+                <div className="space-y-2.5 sm:space-y-3.5">
+                  <h3 className="font-serif text-[22px] sm:text-[26px] lg:text-[32px] leading-tight text-ink">
                     {item.title}
                   </h3>
                   <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.75]">
@@ -143,7 +139,7 @@ async function ServicosContent({
                       : "Finished terry textiles organized by order at the DSC facility"
                   }
                   fill
-                  quality={92}
+                  quality={100}
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center"
                 />

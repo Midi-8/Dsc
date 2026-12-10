@@ -29,7 +29,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
         style={{ y: imageY, scale: imageScale }}
         className="absolute inset-0 will-change-transform"
       >
-        <div className="absolute inset-0 transition-transform duration-[1050ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-data-[menu-open=true]/shell:-translate-x-[3%] group-data-[menu-open=true]/shell:scale-[1.04]">
+        <div className="absolute -inset-[2%] transition-[translate,scale] duration-[1050ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-data-[menu-open=true]/shell:-translate-x-[2%] group-data-[menu-open=true]/shell:scale-[1.05]">
           <div className="absolute inset-0 animate-hero-breathe">
             <Image
               src="/images/hero/hero-palete-toalhas.webp"
@@ -40,7 +40,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
               }
               fill
               priority
-              quality={95}
+              quality={100}
               sizes="100vw"
               className="object-cover object-center"
             />

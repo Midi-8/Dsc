@@ -21,17 +21,17 @@ export function SustainabilitySplit({ locale }: { locale: Locale }) {
   return (
     <section className="bg-white">
       <div className="grid grid-cols-1 lg:grid-cols-2">
-        {/* Left 50%: Curtain reveal + discreet scroll parallax with real_toalhas_empilhadas */}
+        {/* Left 50%: Curtain reveal + discreet scroll parallax */}
         <ImageReveal className="min-h-[300px] sm:min-h-[420px] md:min-h-[480px] lg:min-h-[680px] bg-beige-deep order-2 lg:order-1">
           <Image
-            src="/images/factory/real_toalhas_empilhadas.jpg"
+            src="/images/factory/home-unidade-fabril.webp"
             alt={
               pt
-                ? "Toalhas empilhadas na unidade fabril da DSC em Roriz, Santo Tirso"
-                : "Stacked terry towels at the DSC factory in Roriz, Santo Tirso"
+                ? "Linha de confeção e equipa especializada na unidade fabril da DSC em Roriz, Santo Tirso"
+                : "Confection line and specialized team at the DSC factory in Roriz, Santo Tirso"
             }
             fill
-            quality={95}
+            quality={100}
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-center"
           />

@@ -36,14 +36,14 @@ export function SustainabilityAndContact({ locale }: { locale: Locale }) {
             className="absolute inset-0 will-change-transform"
           >
             <Image
-              src="/images/factory/real_carrinhos_toalhas.jpg"
+              src="/images/factory/home-vamos-falar.webp"
               alt={
                 pt
-                  ? "Carrinhos de atoalhados em produção na DSC em Roriz, Santo Tirso"
-                  : "Terry towel trolleys in production at DSC in Roriz, Santo Tirso"
+                  ? "Detalhe de atoalhados e acabamentos têxteis produzidos na DSC em Roriz, Santo Tirso"
+                  : "Detail of terry textiles and finishes manufactured at DSC in Roriz, Santo Tirso"
               }
               fill
-              quality={95}
+              quality={100}
               sizes="100vw"
               className="object-cover object-center"
             />

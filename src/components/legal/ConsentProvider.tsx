@@ -127,7 +127,11 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     setPreferencesOpen(false);
   }, []);
 
-  const bannerOpen = hydrated && (consent === null || preferencesOpen);
+  // Keep the cookie consent system ready in code without auto-opening on page load.
+  // Flip to `true` if non-essential marketing/tracking cookies are enabled in the future.
+  const AUTO_SHOW_COOKIE_BANNER = false;
+  const bannerOpen =
+    hydrated && ((AUTO_SHOW_COOKIE_BANNER && consent === null) || preferencesOpen);
 
   return (
     <ConsentContext.Provider

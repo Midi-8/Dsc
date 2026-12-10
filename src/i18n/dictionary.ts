@@ -105,7 +105,7 @@ export const DICTIONARY = {
     },
     footer: {
       tagline:
-        "Fabricação, comercialização e serviços de confeção de atoalhados em Portugal. Experiência desde 1993.",
+        "Fabricação, comercialização e serviços de confeção de atoalhados em Portugal.",
       navTitle: "Navegação",
       instTitle: "Institucional",
       contactTitle: "Contactos",
@@ -316,7 +316,7 @@ export const DICTIONARY = {
     },
     footer: {
       tagline:
-        "Manufacturing, commercialization, and terry textile confection in Portugal. Experience since 1993.",
+        "Manufacturing, commercialization, and terry textile confection in Portugal.",
       navTitle: "Navigation",
       instTitle: "Institutional",
       contactTitle: "Contacts",

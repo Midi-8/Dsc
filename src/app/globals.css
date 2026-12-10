@@ -4,16 +4,16 @@
   --font-serif: var(--font-castoro), Georgia, serif;
   --font-sans: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Opção 1 - Editorial Têxtil DSC (derivada do logótipo #037BBF + #E07703) */
+  /* Paleta DSC - Branco, Azul Marinho/Gelo e Detalhes Laranja (logótipo #037BBF + #E07703) */
   --color-cream: #FFFFFF;
-  --color-stone: #EFECE7;
-  --color-beige: #F6F4F0;
-  --color-beige-deep: #E5E0D8;
-  --color-line: #DFDBD3;
+  --color-stone: #EEF3F9;
+  --color-beige: #F5F8FC;
+  --color-beige-deep: #E2ECF6;
+  --color-line: #D6E1EE;
   --color-ink: #0E2235;
   --color-ink-soft: #075E94;
-  --color-body: #464E56;
-  --color-muted: #6E747A;
+  --color-body: #3E4C59;
+  --color-muted: #667788;
   --color-gold: #C86D14;
   --color-gold-light: #E59A4B;
   --color-surface: #FFFFFF;
@@ -173,7 +173,7 @@
   background: #FFFFFF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CFCBC3;
+  background: #C6D3E1;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-ink);

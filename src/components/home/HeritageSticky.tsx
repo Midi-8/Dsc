@@ -64,14 +64,14 @@ export function HeritageSticky({ locale }: { locale: Locale }) {
         {/* Right 50%: Curtain reveal + discreet scroll parallax */}
         <ImageReveal className="min-h-[300px] sm:min-h-[420px] md:min-h-[480px] lg:min-h-[680px] bg-stone">
           <Image
-            src="/images/factory/real_corte_dsc.jpg"
+            src="/images/factory/home-corte-dsc.webp"
             alt={
               pt
                 ? "Corte de atoalhados na unidade fabril da DSC em Roriz, Santo Tirso"
                 : "Terry cloth cutting at the DSC factory in Roriz, Santo Tirso"
             }
             fill
-            quality={95}
+            quality={100}
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-[65%_center]"
           />
