@@ -11,9 +11,11 @@ const ROUTES = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const lastModified = new Date("2026-12-10");
   return LOCALES.flatMap((locale) =>
     ROUTES.map((route) => ({
       url: `${SITE_URL}/${locale}${route.path}`,
+      lastModified,
       changeFrequency: "monthly" as const,
       priority: route.priority,
       alternates: {

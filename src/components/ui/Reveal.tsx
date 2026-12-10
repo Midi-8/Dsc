@@ -1,17 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { m, useInView, useScroll, useTransform } from "framer-motion";
+import { m, useInView, useScroll, useSpring, useTransform } from "framer-motion";
 
 export const LUXURY_EASE: [number, number, number, number] = [
   0.19, 1, 0.22, 1,
 ];
 
+export const SCROLL_SPRING = {
+  stiffness: 120,
+  damping: 26,
+  mass: 0.22,
+};
+
 export function FadeIn({
   children,
   className = "",
   delay = 0,
-  y = 18,
+  y = 14,
 }: {
   children: ReactNode;
   className?: string;
@@ -23,7 +29,7 @@ export function FadeIn({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
-      transition={{ duration: 0.78, delay, ease: LUXURY_EASE }}
+      transition={{ duration: 0.85, delay, ease: LUXURY_EASE }}
       className={className}
     >
       {children}
@@ -97,7 +103,8 @@ export function ImageReveal({
     target: containerRef,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
+  const smoothProgress = useSpring(scrollYProgress, SCROLL_SPRING);
+  const y = useTransform(smoothProgress, [0, 1], ["-4%", "4%"]);
 
   const positionClass = className.includes("absolute") ? "" : "relative";
 
@@ -108,9 +115,9 @@ export function ImageReveal({
     >
       <m.div
         initial={{
-          clipPath: "inset(8% 0% 0% 0%)",
-          scale: 1.06,
-          opacity: 0.88,
+          clipPath: "inset(6% 0% 0% 0%)",
+          scale: 1.05,
+          opacity: 0.9,
         }}
         whileInView={{
           clipPath: "inset(0% 0% 0% 0%)",
@@ -118,7 +125,7 @@ export function ImageReveal({
           opacity: 1,
         }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.85, ease: LUXURY_EASE }}
+        transition={{ duration: 0.95, ease: LUXURY_EASE }}
         className="absolute inset-0 will-change-transform"
       >
         {parallax ? (
@@ -152,10 +159,11 @@ export function ScrollExpandImage({
     target: ref,
     offset: ["start end", "center center"],
   });
+  const smoothProgress = useSpring(scrollYProgress, SCROLL_SPRING);
 
-  const frameScale = useTransform(scrollYProgress, [0, 1], [0.76, 1]);
-  const frameRadius = useTransform(scrollYProgress, [0, 1], [20, 0]);
-  const innerScale = useTransform(scrollYProgress, [0, 1], [1.14, 1]);
+  const frameScale = useTransform(smoothProgress, [0, 1], [0.76, 1]);
+  const frameRadius = useTransform(smoothProgress, [0, 1], [20, 0]);
+  const innerScale = useTransform(smoothProgress, [0, 1], [1.14, 1]);
 
   return (
     <div ref={ref} className="w-full overflow-hidden">

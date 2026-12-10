@@ -3,13 +3,43 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { m } from "framer-motion";
 import { X } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { LUXURY_EASE } from "@/components/ui/Reveal";
 
 const TRANSITION_MS = 1050;
+const NAV_CLOSE_MS = 520;
 const MENU_PERSIST_KEY = "dsc_keep_menu_open";
+
+const HERO_PRELOAD_URLS = [
+  "/images/hero/hero-palete-toalhas.webp",
+  "/images/hero/hero-quem-somos.webp",
+  "/images/hero/hero-servicos-linhas.webp",
+  "/images/hero/hero-certificacoes.webp",
+  "/images/hero/hero-contactos.webp",
+] as const;
+
+const preloadedHeroes = new Set<string>();
+
+function preloadHeroImage(url: string) {
+  if (typeof window === "undefined" || preloadedHeroes.has(url)) return;
+  preloadedHeroes.add(url);
+  const img = new window.Image();
+  img.decoding = "async";
+  img.src = url;
+  if (typeof img.decode === "function") {
+    img.decode().catch(() => {});
+  }
+}
+
+function preloadAllMainHeroes() {
+  for (const url of HERO_PRELOAD_URLS) {
+    preloadHeroImage(url);
+  }
+}
 
 function consumePersistedMenuOpen() {
   if (typeof window === "undefined") return false;
@@ -49,45 +79,80 @@ export function SiteShell({
   const pt = locale === "pt";
 
   const [menuOpen, setMenuOpen] = useState(consumePersistedMenuOpen);
-  // Keeps the menu underneath visible & viewport framed while the page glides back over it on the same page
-  const [closingFrame, setClosingFrame] = useState(false);
+  // Keeps the menu underneath visible & viewport framed while the page glides back over it
+  const [closingMode, setClosingMode] = useState<"idle" | "menu" | "nav">("idle");
 
   const navItems = useMemo(
     () => [
-      { key: "inicio", label: t.nav.home, route: `/${locale}` },
-      { key: "quem-somos", label: t.nav.about, route: `/${locale}/quem-somos` },
-      { key: "servicos", label: t.nav.services, route: `/${locale}/servicos` },
+      {
+        key: "inicio",
+        label: t.nav.home,
+        route: `/${locale}`,
+        hero: "/images/hero/hero-palete-toalhas.webp",
+      },
+      {
+        key: "quem-somos",
+        label: t.nav.about,
+        route: `/${locale}/quem-somos`,
+        hero: "/images/hero/hero-quem-somos.webp",
+      },
+      {
+        key: "servicos",
+        label: t.nav.services,
+        route: `/${locale}/servicos`,
+        hero: "/images/hero/hero-servicos-linhas.webp",
+      },
       {
         key: "qualidade",
         label: t.nav.quality,
         route: `/${locale}/qualidade-projetos`,
+        hero: "/images/hero/hero-certificacoes.webp",
       },
-      { key: "contactos", label: t.nav.contact, route: `/${locale}/contactos` },
+      {
+        key: "contactos",
+        label: t.nav.contact,
+        route: `/${locale}/contactos`,
+        hero: "/images/hero/hero-contactos.webp",
+      },
     ],
     [locale, t.nav]
   );
 
+  // Quietly warm all 5 main hero images right after initial paint so page switches are 0ms instant
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (win.requestIdleCallback) {
+      const id = win.requestIdleCallback(preloadAllMainHeroes, { timeout: 1200 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(preloadAllMainHeroes, 500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   function openMenu() {
-    setClosingFrame(false);
+    preloadAllMainHeroes();
+    setClosingMode("idle");
     setMenuOpen(true);
   }
 
   function closeMenu() {
     if (!menuOpen) return;
     setPersistedMenuOpen(false);
-    setClosingFrame(true);
+    setClosingMode("menu");
     setMenuOpen(false);
   }
 
-  // When navigating to another page from the menu, drop the menu frame immediately
-  // so the new page arrives centered and immediately scrollable (no 1s sideways drift)
+  // Smooth, brisk glide back over the menu on route navigation (520ms) without locking scrolling
   function handleNavClick(isSameRoute: boolean) {
     setPersistedMenuOpen(false);
     if (isSameRoute) {
       closeMenu();
       return;
     }
-    setClosingFrame(false);
+    setClosingMode("nav");
     setMenuOpen(false);
   }
 
@@ -98,14 +163,15 @@ export function SiteShell({
   }, [pathname]);
 
   useEffect(() => {
-    if (!closingFrame) return;
+    if (closingMode === "idle") return;
+    const duration = closingMode === "nav" ? NAV_CLOSE_MS : TRANSITION_MS;
     const timer = window.setTimeout(() => {
-      setClosingFrame(false);
-    }, TRANSITION_MS);
+      setClosingMode("idle");
+    }, duration);
     return () => window.clearTimeout(timer);
-  }, [closingFrame]);
+  }, [closingMode]);
 
-  const isFramed = menuOpen || closingFrame;
+  const isFramed = menuOpen || closingMode !== "idle";
 
   useEffect(() => {
     document.body.style.overflow = isFramed ? "hidden" : "";
@@ -119,7 +185,7 @@ export function SiteShell({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setPersistedMenuOpen(false);
-        setClosingFrame(true);
+        setClosingMode("menu");
         setMenuOpen(false);
       }
     };
@@ -138,6 +204,12 @@ export function SiteShell({
       data-menu-open={menuOpen}
       className="group/shell relative min-h-screen bg-white overflow-x-clip"
     >
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-ink focus:text-white focus:text-[13px] focus:font-medium focus:shadow-lg"
+      >
+        {pt ? "Saltar para o conteúdo" : "Skip to content"}
+      </a>
       {/* LAYER 1 (z-10, UNDERNEATH the page): aligned vertically to the shrunken image span (17vh..83vh on md, 14vh..86vh on lg) */}
       <aside
         aria-label={pt ? "Menu de navegação" : "Navigation menu"}
@@ -166,6 +238,8 @@ export function SiteShell({
                 key={item.key}
                 href={item.route}
                 prefetch={true}
+                onMouseEnter={() => preloadHeroImage(item.hero)}
+                onFocus={() => preloadHeroImage(item.hero)}
                 onClick={() => handleNavClick(isActive)}
                 tabIndex={menuOpen ? 0 : -1}
                 className={`inline-block font-sans font-light text-[22px] sm:text-[25px] lg:text-[31px] leading-[1.2] tracking-[-0.01em] transition-[color,opacity,translate] duration-500 ease-out ${
@@ -226,7 +300,11 @@ export function SiteShell({
         onClick={menuOpen ? closeMenu : undefined}
         className={`relative z-20 flex flex-col bg-cream text-ink ${
           isFramed
-            ? "h-screen overflow-hidden origin-[50vw_50vh] transition-[translate,scale,box-shadow] duration-[1050ms] ease-[cubic-bezier(0.19,1,0.22,1)] will-change-[translate,scale]"
+            ? `h-screen overflow-hidden origin-[50vw_50vh] transition-[translate,scale,box-shadow] ${
+                closingMode === "nav"
+                  ? "duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  : "duration-[1050ms] ease-[cubic-bezier(0.19,1,0.22,1)]"
+              } will-change-[translate,scale]`
             : "min-h-screen"
         } ${
           menuOpen
@@ -245,7 +323,15 @@ export function SiteShell({
           menuOpen={menuOpen}
           onToggleMenu={() => (menuOpen ? closeMenu() : openMenu())}
         />
-        <div className="flex-1">{children}</div>
+        <m.div
+          key={pathname}
+          initial={{ opacity: 0.92 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.42, ease: LUXURY_EASE }}
+          className="flex-1"
+        >
+          {children}
+        </m.div>
         {footer}
       </div>
 

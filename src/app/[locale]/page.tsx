@@ -32,7 +32,7 @@ export default async function HomePage({
   const locale = normalizeLocale(rawLocale);
 
   return (
-    <main className="bg-white space-y-6 sm:space-y-8">
+    <main id="conteudo" className="bg-white space-y-6 sm:space-y-8">
       <HeroSection locale={locale} />
       <HeritageSticky locale={locale} />
       <SustainabilitySplit locale={locale} />

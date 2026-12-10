@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Locale } from "@/i18n/locales";
+import { getBlurDataUrl } from "@/data/blur-placeholders";
 import { FadeIn, ImageReveal, MaskedLine } from "@/components/ui/Reveal";
 import { EditorialLink } from "@/components/ui/EditorialLink";
 
@@ -31,7 +32,9 @@ export function SustainabilitySplit({ locale }: { locale: Locale }) {
                 : "Confection line and specialized team at the DSC factory in Roriz, Santo Tirso"
             }
             fill
-            quality={95}
+            placeholder="blur"
+            blurDataURL={getBlurDataUrl("/images/factory/home-unidade-fabril.webp")}
+            quality={88}
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-center"
           />

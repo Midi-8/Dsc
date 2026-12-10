@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUp } from "lucide-react";
+import { FooterLocaleSwitcher } from "@/components/layout/FooterLocaleSwitcher";
 import { COMPANY } from "@/data/company";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
@@ -168,35 +169,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             </a>
           </p>
 
-          {/* Right: PT / EN + Topo */}
+          {/* Right: PT / EN (preserves current route) + Topo */}
           <div className="flex items-baseline justify-center md:justify-end gap-6 leading-none">
-            <span className="inline-flex items-baseline gap-2 text-[11px] leading-none tracking-[0.18em] uppercase">
-              <Link
-                href="/pt"
-                aria-label="Português"
-                className={`pb-[2px] border-b transition-colors duration-200 ${
-                  pt
-                    ? "text-ink font-medium border-gold"
-                    : "text-muted border-transparent hover:text-gold"
-                }`}
-              >
-                PT
-              </Link>
-              <span className="text-ink/20" aria-hidden="true">
-                /
-              </span>
-              <Link
-                href="/en"
-                aria-label="English"
-                className={`pb-[2px] border-b transition-colors duration-200 ${
-                  !pt
-                    ? "text-ink font-medium border-gold"
-                    : "text-muted border-transparent hover:text-gold"
-                }`}
-              >
-                EN
-              </Link>
-            </span>
+            <FooterLocaleSwitcher locale={locale} />
 
             <a
               href="#hero-section"

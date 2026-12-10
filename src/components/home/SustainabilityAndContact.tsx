@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { m, useScroll, useTransform } from "framer-motion";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
+import { getBlurDataUrl } from "@/data/blur-placeholders";
 import { FadeIn, MaskedLine } from "@/components/ui/Reveal";
 
 export function SustainabilityAndContact({ locale }: { locale: Locale }) {
@@ -43,7 +44,9 @@ export function SustainabilityAndContact({ locale }: { locale: Locale }) {
                   : "Detail of terry textiles and finishes manufactured at DSC in Roriz, Santo Tirso"
               }
               fill
-              quality={95}
+              placeholder="blur"
+              blurDataURL={getBlurDataUrl("/images/factory/home-vamos-falar.webp")}
+              quality={88}
               sizes="100vw"
               className="object-cover object-center"
             />

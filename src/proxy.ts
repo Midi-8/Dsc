@@ -31,16 +31,22 @@ function buildCspHeader(nonce: string): string {
 }
 
 export function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const locale = pathname === "/en" || pathname.startsWith("/en/") ? "en" : "pt";
+
   // Keep local development (`next dev`) free of strict CSP/X-Frame-Options so HMR,
   // Next.js DevTools, and embedded localhost previews never get blocked.
   if (isDev) {
-    return NextResponse.next();
+    const devHeaders = new Headers(request.headers);
+    devHeaders.set("x-locale", locale);
+    return NextResponse.next({ request: { headers: devHeaders } });
   }
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const cspHeaderValue = buildCspHeader(nonce);
 
   const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-locale", locale);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", cspHeaderValue);
 

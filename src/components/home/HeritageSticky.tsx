@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
+import { getBlurDataUrl } from "@/data/blur-placeholders";
 import {
   CountUp,
   FadeIn,
@@ -71,7 +72,9 @@ export function HeritageSticky({ locale }: { locale: Locale }) {
                 : "Terry cloth cutting at the DSC factory in Roriz, Santo Tirso"
             }
             fill
-            quality={95}
+            placeholder="blur"
+            blurDataURL={getBlurDataUrl("/images/factory/home-corte-dsc.webp")}
+            quality={88}
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-[65%_center]"
           />

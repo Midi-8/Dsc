@@ -156,9 +156,9 @@ const nextConfig: NextConfig = {
   // HTML document and framework bootstrap `<script>` receives the fresh request nonce.
   images: {
     formats: ["image/webp"],
-    qualities: [75, 82, 92, 95, 100],
+    qualities: [75, 82, 88, 95],
     minimumCacheTTL: 31536000,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2400],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2200],
   },
   turbopack: {
     rules: {
@@ -207,6 +207,15 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/images/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/videos/(.*)",
         headers: [
           {
             key: "Cache-Control",

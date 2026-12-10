@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Award, ShieldCheck, Sun, Zap } from "lucide-react";
 import { FUNDED_PROJECTS } from "@/data/company";
 import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { getBlurDataUrl } from "@/data/blur-placeholders";
 import {
   FadeIn,
   ImageReveal,
@@ -159,7 +160,11 @@ export default async function QualidadeProjetosPage({
                         : "Finished and labeled terry towel batches under ISO 9001 control at DSC"
                     }
                     fill
-                    quality={95}
+                    placeholder="blur"
+                    blurDataURL={getBlurDataUrl(
+                      "/images/factory/certificacoes-iso-acabamento.webp"
+                    )}
+                    quality={88}
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-center"
                   />

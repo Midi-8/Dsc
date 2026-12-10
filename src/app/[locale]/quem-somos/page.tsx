@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { DICTIONARY } from "@/i18n/dictionary";
 import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { getBlurDataUrl } from "@/data/blur-placeholders";
 import {
   DrawLine,
   FadeIn,
@@ -197,7 +198,9 @@ export default async function QuemSomosPage({
                 : "DSC textile confection team at work at the Roriz factory"
             }
             fill
-            quality={95}
+            placeholder="blur"
+            blurDataURL={getBlurDataUrl("/images/factory/quem-somos-equipa.webp")}
+            quality={88}
             sizes="100vw"
             className="object-cover object-[center_42%]"
           />

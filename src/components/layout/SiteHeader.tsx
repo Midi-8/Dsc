@@ -35,6 +35,7 @@ export function SiteHeader({
             height={206}
             sizes="(max-width: 640px) 100px, (max-width: 1024px) 160px, 220px"
             priority
+            fetchPriority="high"
             className="h-full w-auto object-contain"
           />
         </Link>

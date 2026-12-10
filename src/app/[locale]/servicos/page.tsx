@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
 import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { getBlurDataUrl } from "@/data/blur-placeholders";
 import { FadeIn, ImageReveal, MaskedLine } from "@/components/ui/Reveal";
 import { PageIntro } from "@/components/ui/PageIntro";
 
@@ -138,7 +139,9 @@ export default async function ServicosPage({
                       : "Finished terry textiles organized by order at the DSC facility"
                   }
                   fill
-                  quality={95}
+                  placeholder="blur"
+                  blurDataURL={getBlurDataUrl("/images/factory/servicos-acabamento.webp")}
+                  quality={88}
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center"
                 />
