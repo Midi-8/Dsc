@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { headers } from "next/headers";
@@ -12,6 +14,19 @@ import {
   MaskedLine,
 } from "@/components/ui/Reveal";
 import { PageIntro } from "@/components/ui/PageIntro";
+
+function resolveFundLogoSrc(baseName: string): string | null {
+  for (const ext of ["svg", "webp", "png"]) {
+    if (
+      fs.existsSync(
+        path.join(process.cwd(), "public", "images", "funds", `${baseName}.${ext}`)
+      )
+    ) {
+      return `/images/funds/${baseName}.${ext}`;
+    }
+  }
+  return null;
+}
 
 export async function generateMetadata({
   params,
@@ -118,28 +133,36 @@ export default async function QualidadeProjetosPage({
   const euFundLogos = [
     {
       id: "portugal-2020",
-      src: "/images/funds/portugal-2020.svg",
+      label: "Portugal 2020",
+      expectedPath: "/images/funds/portugal-2020.svg",
+      src: resolveFundLogoSrc("portugal-2020"),
       alt: pt
         ? "Logótipo oficial Portugal 2020"
         : "Official Portugal 2020 logo",
     },
     {
       id: "norte-2020",
-      src: "/images/funds/norte-2020.svg",
+      label: "Norte 2020",
+      expectedPath: "/images/funds/norte-2020.svg",
+      src: resolveFundLogoSrc("norte-2020"),
       alt: pt
         ? "Logótipo oficial Norte 2020 — Programa Operacional Regional do Norte"
         : "Official Norte 2020 — Northern Portugal Regional Operational Programme logo",
     },
     {
       id: "prr",
-      src: "/images/funds/prr.svg",
+      label: "PRR",
+      expectedPath: "/images/funds/prr.svg",
+      src: resolveFundLogoSrc("prr"),
       alt: pt
         ? "Logótipo oficial PRR — Plano de Recuperação e Resiliência"
         : "Official PRR — Recovery and Resilience Plan logo",
     },
     {
       id: "uniao-europeia",
-      src: "/images/funds/uniao-europeia.svg",
+      label: pt ? "União Europeia" : "European Union",
+      expectedPath: "/images/funds/uniao-europeia.svg",
+      src: resolveFundLogoSrc("uniao-europeia"),
       alt: pt
         ? "Logótipo oficial da União Europeia — Fundo Europeu de Desenvolvimento Regional"
         : "Official European Union — European Regional Development Fund logo",
@@ -402,17 +425,27 @@ export default async function QualidadeProjetosPage({
               {euFundLogos.map((fund) => (
                 <div
                   key={fund.id}
+                  data-expected-logo={fund.expectedPath}
                   className="bg-white border border-line/80 px-5 py-4 flex items-center justify-center min-h-[84px]"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={fund.src}
-                    alt={fund.alt}
-                    width={180}
-                    height={56}
-                    loading="lazy"
-                    className="max-h-12 w-auto object-contain"
-                  />
+                  {fund.src ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={fund.src}
+                      alt={fund.alt}
+                      width={180}
+                      height={56}
+                      loading="lazy"
+                      className="max-h-12 w-auto object-contain"
+                    />
+                  ) : (
+                    <span
+                      aria-label={fund.alt}
+                      className="text-[12px] uppercase tracking-[0.16em] text-ink/75 font-medium text-center"
+                    >
+                      {fund.label}
+                    </span>
+                  )}
                 </div>
               ))}
             </div>

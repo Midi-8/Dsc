@@ -307,3 +307,133 @@ test.describe("Legacy 301/308 Redirects & Legal Pages", () => {
     expect(cspViolations).toEqual([]);
   });
 });
+
+test.describe("Bloco B: SEO, Accessibility Focus Trap, Legal Footer & Resilience", () => {
+  test("supports skip-to-content, real drawer focus trap, focus restoration, and query-preserving locale switcher", async ({
+    page,
+  }) => {
+    const failedAssets: string[] = [];
+    page.on("response", (res) => {
+      if (res.status() >= 400 && !res.url().includes("/pagina-inexistente")) {
+        failedAssets.push(`${res.status()} ${res.url()}`);
+      }
+    });
+
+    await page.goto("/pt/servicos?ref=b3");
+
+    // 1. Skip link receives focus on first Tab and targets #main-content
+    await page.keyboard.press("Tab");
+    const skipLink = page.locator('a[href="#main-content"]');
+    await expect(skipLink).toBeFocused();
+    await expect(page.locator("main#main-content")).toHaveCount(1);
+
+    // 2. Open drawer and verify initial focus inside dialog, Tab/Shift+Tab cycle, and focus restore on Esc
+    const openMenuBtn = page.getByRole("button", { name: "Abrir menu" });
+    await openMenuBtn.focus();
+    await openMenuBtn.click();
+
+    const drawerDialog = page.locator('#site-navigation-drawer[role="dialog"]');
+    await expect(drawerDialog).toHaveAttribute("aria-modal", "true");
+    await expect(drawerDialog).toHaveAttribute("aria-labelledby", "nav-drawer-title");
+
+    const firstNavLink = drawerDialog.locator("nav a").first();
+    await expect(firstNavLink).toBeFocused();
+
+    // Shift+Tab from first item wraps to last focusable (Close button) inside dialog
+    await page.keyboard.press("Shift+Tab");
+    const closeBtn = drawerDialog.getByRole("button", { name: "Fechar menu" });
+    await expect(closeBtn).toBeFocused();
+
+    // Tab from last item wraps back to first item inside dialog
+    await page.keyboard.press("Tab");
+    await expect(firstNavLink).toBeFocused();
+
+    // Escape closes drawer and restores focus to the opener button
+    await page.keyboard.press("Escape");
+    await expect(openMenuBtn).toHaveAttribute("aria-expanded", "false");
+    await expect(openMenuBtn).toBeFocused();
+
+    // 3. Footer language switcher preserves subroute + query string
+    const footerEnLink = page
+      .locator("footer")
+      .getByRole("link", { name: "English" });
+    await expect(footerEnLink).toHaveAttribute("href", "/en/servicos?ref=b3");
+    await footerEnLink.click();
+    await expect(page).toHaveURL(/\/en\/servicos\?ref=b3$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+    // 4. Mandatory Portuguese legal footer links (Livro de Reclamações & TRIAVE RAL)
+    const livroLink = page
+      .locator("footer")
+      .locator('a[href="https://www.livroreclamacoes.pt/inicio"]');
+    await expect(livroLink).toHaveAttribute("target", "_blank");
+    await expect(livroLink).toHaveAttribute("rel", /noopener/);
+
+    const ralLink = page
+      .locator("footer")
+      .locator('a[href="https://www.triave.pt/"]');
+    await expect(ralLink).toHaveAttribute("target", "_blank");
+    await expect(ralLink).toHaveAttribute("rel", /noopener/);
+
+    // 5. Qualidade & Projetos renders PDF download links & EU fund slots with zero 404 image requests
+    await page.goto("/pt/qualidade-projetos");
+    await expect(
+      page.locator('a[href="/docs/certificado-iso-9001.pdf"]')
+    ).toHaveCount(1);
+    await expect(
+      page.locator('a[href="/docs/ficha-descarbonizacao.pdf"]')
+    ).toHaveCount(1);
+    await expect(
+      page.locator('a[href="/docs/ficha-qualificacao-1447.pdf"]')
+    ).toHaveCount(1);
+    await expect(
+      page.locator('a[href="/docs/ficha-internacionalizacao-012955.pdf"]')
+    ).toHaveCount(1);
+    await expect(page.locator("[data-expected-logo]")).toHaveCount(4);
+
+    expect(failedAssets).toEqual([]);
+  });
+
+  test("serves SEO endpoints, PWA manifest icons, OG image, and bilingual 404 pages", async ({
+    request,
+    page,
+  }) => {
+    // Sitemap with lastmod & hreflang
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.status()).toBe(200);
+    const sitemapXml = await sitemapRes.text();
+    expect(sitemapXml).toContain("<lastmod>");
+    expect(sitemapXml).toContain('hreflang="x-default"');
+
+    // Manifest with #FFFFFF colors and 192/512 PNG icons
+    const manifestRes = await request.get("/manifest.webmanifest");
+    expect(manifestRes.status()).toBe(200);
+    const manifest = await manifestRes.json();
+    expect(manifest.background_color).toBe("#FFFFFF");
+    expect(manifest.theme_color).toBe("#FFFFFF");
+    const iconSizes = manifest.icons.map((i: { sizes: string }) => i.sizes);
+    expect(iconSizes).toContain("192x192");
+    expect(iconSizes).toContain("512x512");
+
+    // OG image, Apple icon, and PWA icons
+    for (const imgPath of [
+      "/opengraph-image",
+      "/apple-icon.png",
+      "/images/icons/icon-192.png",
+      "/images/icons/icon-512.png",
+    ]) {
+      const res = await request.get(imgPath);
+      expect(res.status()).toBe(200);
+      expect(res.headers()["content-type"]).toContain("image/png");
+    }
+
+    // Bilingual 404 pages
+    const pt404 = await page.goto("/pt/pagina-inexistente");
+    expect(pt404?.status()).toBe(404);
+    await expect(page.locator("h1")).toContainText("Página não encontrada.");
+
+    const en404 = await page.goto("/en/non-existent-page");
+    expect(en404?.status()).toBe(404);
+    await expect(page.locator("h1")).toContainText("Page not found.");
+  });
+});

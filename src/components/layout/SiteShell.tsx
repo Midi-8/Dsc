@@ -388,32 +388,39 @@ export function SiteShell({
 
       {/* LAYER 2 (z-20, ON TOP): Foreground page glides left to uncover the menu underneath */}
       <div
-        inert={menuOpen ? true : undefined}
-        onClick={menuOpen ? closeMenu : undefined}
         className={`relative z-20 flex flex-col bg-cream text-ink ${
           isFramed
             ? "h-screen overflow-hidden origin-[50vw_50vh] transition-[translate,scale,box-shadow] duration-[1050ms] ease-[cubic-bezier(0.19,1,0.22,1)] will-change-[translate,scale]"
             : "min-h-screen"
         } ${
           menuOpen
-            ? "cursor-pointer select-none shadow-[0_28px_80px_rgba(14,34,53,0.16)] -translate-x-[100vw] scale-[0.94] md:-translate-x-[19vw] md:scale-[0.64] lg:-translate-x-[11.5vw] lg:scale-[0.72]"
+            ? "select-none shadow-[0_28px_80px_rgba(14,34,53,0.16)] -translate-x-[100vw] scale-[0.94] md:-translate-x-[19vw] md:scale-[0.64] lg:-translate-x-[11.5vw] lg:scale-[0.72]"
             : isFramed
               ? "translate-x-0 scale-100 shadow-none"
               : ""
         }`}
       >
         {menuOpen && (
-          <div aria-hidden="true" className="absolute inset-0 z-40" />
+          <div
+            aria-hidden="true"
+            onClick={closeMenu}
+            className="absolute inset-0 z-40 cursor-pointer"
+          />
         )}
 
-        <SiteHeader
-          locale={locale}
-          menuOpen={menuOpen}
-          onToggleMenu={() => (menuOpen ? closeMenu() : openMenu())}
-          menuButtonRef={menuButtonRef}
-        />
-        <div className="flex-1">{children}</div>
-        {footer}
+        <div
+          inert={menuOpen ? true : undefined}
+          className="flex flex-col flex-1"
+        >
+          <SiteHeader
+            locale={locale}
+            menuOpen={menuOpen}
+            onToggleMenu={() => (menuOpen ? closeMenu() : openMenu())}
+            menuButtonRef={menuButtonRef}
+          />
+          <div className="flex-1">{children}</div>
+          {footer}
+        </div>
       </div>
     </div>
   );
