@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { headers } from "next/headers";
-import { Award, ShieldCheck, Sun, Zap } from "lucide-react";
+import { Award, FileDown, ShieldCheck, Sun, Zap } from "lucide-react";
 import { FUNDED_PROJECTS } from "@/data/company";
 import { DICTIONARY } from "@/i18n/dictionary";
 import { normalizeLocale } from "@/i18n/locales";
@@ -94,8 +94,64 @@ export default async function QualidadeProjetosPage({
     },
   ];
 
+  const projectDocs: Record<
+    string,
+    { href: string; labelPt: string; labelEn: string }
+  > = {
+    descarbonizacao: {
+      href: "/docs/ficha-descarbonizacao.pdf",
+      labelPt: "Descarregar ficha do projeto (PDF)",
+      labelEn: "Download project sheet (PDF)",
+    },
+    qualificacao: {
+      href: "/docs/ficha-qualificacao-1447.pdf",
+      labelPt: "Descarregar ficha do projeto n.º 1447 (PDF)",
+      labelEn: "Download project No. 1447 sheet (PDF)",
+    },
+    internacionalizacao: {
+      href: "/docs/ficha-internacionalizacao-012955.pdf",
+      labelPt: "Descarregar ficha NORTE-02-0752-FEDER-012955 (PDF)",
+      labelEn: "Download NORTE-02-0752-FEDER-012955 sheet (PDF)",
+    },
+  };
+
+  const euFundLogos = [
+    {
+      id: "portugal-2020",
+      src: "/images/funds/portugal-2020.svg",
+      alt: pt
+        ? "Logótipo oficial Portugal 2020"
+        : "Official Portugal 2020 logo",
+    },
+    {
+      id: "norte-2020",
+      src: "/images/funds/norte-2020.svg",
+      alt: pt
+        ? "Logótipo oficial Norte 2020 — Programa Operacional Regional do Norte"
+        : "Official Norte 2020 — Northern Portugal Regional Operational Programme logo",
+    },
+    {
+      id: "prr",
+      src: "/images/funds/prr.svg",
+      alt: pt
+        ? "Logótipo oficial PRR — Plano de Recuperação e Resiliência"
+        : "Official PRR — Recovery and Resilience Plan logo",
+    },
+    {
+      id: "uniao-europeia",
+      src: "/images/funds/uniao-europeia.svg",
+      alt: pt
+        ? "Logótipo oficial da União Europeia — Fundo Europeu de Desenvolvimento Regional"
+        : "Official European Union — European Regional Development Fund logo",
+    },
+  ];
+
   return (
-    <main id="main-content" tabIndex={-1} className="bg-white space-y-6 sm:space-y-8 focus:outline-none">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="bg-white space-y-6 sm:space-y-8 focus:outline-none"
+    >
       <script
         type="application/ld+json"
         nonce={nonce}
@@ -162,6 +218,22 @@ export default async function QualidadeProjetosPage({
                     ? "O nosso Sistema de Gestão da Qualidade cobre a fabricação, comercialização e serviços de confeção de atoalhados, garantindo conformidade técnica, legal e regulamentar, rastreabilidade de lotes e melhoria contínua."
                     : "Our Quality Management System spans terry manufacturing, commercialization, and client confection services, ensuring technical, legal, and regulatory compliance, batch traceability, and continuous improvement."}
                 </p>
+                <div className="pt-2">
+                  <a
+                    href="/docs/certificado-iso-9001.pdf"
+                    download
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-dsc-orange inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-ink text-white text-[13px] font-medium tracking-[0.015em]"
+                  >
+                    <FileDown className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                    <span>
+                      {pt
+                        ? "Certificado ISO 9001 (PDF)"
+                        : "ISO 9001 Certificate (PDF)"}
+                    </span>
+                  </a>
+                </div>
               </div>
 
               <div className="lg:col-span-5">
@@ -174,7 +246,7 @@ export default async function QualidadeProjetosPage({
                         : "Finished and labeled terry towel batches under ISO 9001 control at DSC"
                     }
                     fill
-                    quality={95}
+                    quality={82}
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-center"
                   />
@@ -183,7 +255,7 @@ export default async function QualidadeProjetosPage({
             </div>
           </FadeIn>
 
-          {/* 3 Certification & Sustainability Pillars (clean, no top or side divider lines) */}
+          {/* 3 Certification & Sustainability Pillars */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-14 pt-2 sm:pt-4">
             {certifications.map((item, idx) => {
               const Icon = item.icon;
@@ -251,49 +323,99 @@ export default async function QualidadeProjetosPage({
           </div>
 
           <div className="space-y-5 sm:space-y-7">
-            {FUNDED_PROJECTS.map((project, idx) => (
-              <FadeIn key={project.id} delay={idx * 0.06}>
-                <article
-                  id={project.id}
-                  className="scroll-mt-24 bg-white border border-line/80 p-6 sm:p-8 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center"
-                >
-                  <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-                    <p className="text-[12px] tracking-[0.04em] tabular-nums text-gold font-medium">
-                      {project.tag[locale]}
-                    </p>
-                    <h3 className="font-serif text-[24px] sm:text-[30px] lg:text-[36px] leading-tight text-ink">
-                      {project.title[locale]}
-                    </h3>
-                    <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.75] max-w-2xl">
-                      {project.description[locale]}
-                    </p>
-                    <p className="text-[12px] sm:text-[13px] text-muted font-light">
-                      {project.note[locale]}
-                    </p>
-                  </div>
+            {FUNDED_PROJECTS.map((project, idx) => {
+              const doc = projectDocs[project.id];
+              return (
+                <FadeIn key={project.id} delay={idx * 0.06}>
+                  <article
+                    id={project.id}
+                    className="scroll-mt-24 bg-white border border-line/80 p-6 sm:p-8 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center"
+                  >
+                    <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+                      <p className="text-[12px] tracking-[0.04em] tabular-nums text-gold font-medium">
+                        {project.tag[locale]}
+                      </p>
+                      <h3 className="font-serif text-[24px] sm:text-[30px] lg:text-[36px] leading-tight text-ink">
+                        {project.title[locale]}
+                      </h3>
+                      <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.75] max-w-2xl">
+                        {project.description[locale]}
+                      </p>
+                      <p className="text-[12px] sm:text-[13px] text-muted font-light">
+                        {project.note[locale]}
+                      </p>
+                      {doc && (
+                        <div className="pt-2">
+                          <a
+                            href={doc.href}
+                            download
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-[13px] font-medium text-ink hover:text-gold transition-colors duration-300"
+                          >
+                            <FileDown
+                              className="w-4 h-4 shrink-0"
+                              strokeWidth={1.6}
+                              aria-hidden="true"
+                            />
+                            <span className="link-sweep">
+                              {pt ? doc.labelPt : doc.labelEn}
+                            </span>
+                          </a>
+                        </div>
+                      )}
+                    </div>
 
-                  <dl className="lg:col-span-5 bg-stone/65 p-5 sm:p-6 lg:p-8 space-y-3 sm:space-y-3.5 text-[12px] sm:text-[13px]">
-                    {project.details.map((row) => (
-                      <div
-                        key={row.label.pt}
-                        className="flex justify-between gap-4 items-baseline border-b border-line/70 last:border-b-0 pb-3 last:pb-0"
-                      >
-                        <dt className="text-muted">{row.label[locale]}</dt>
-                        <dd
-                          className={
-                            row.prominent
-                              ? "font-serif text-[20px] sm:text-[24px] lg:text-[26px] text-ink leading-none tabular-nums whitespace-nowrap"
-                              : "text-ink font-medium text-right tabular-nums"
-                          }
+                    <dl className="lg:col-span-5 bg-stone/65 p-5 sm:p-6 lg:p-8 space-y-3 sm:space-y-3.5 text-[12px] sm:text-[13px]">
+                      {project.details.map((row) => (
+                        <div
+                          key={row.label.pt}
+                          className="flex justify-between gap-4 items-baseline border-b border-line/70 last:border-b-0 pb-3 last:pb-0"
                         >
-                          {row.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </article>
-              </FadeIn>
-            ))}
+                          <dt className="text-muted">{row.label[locale]}</dt>
+                          <dd
+                            className={
+                              row.prominent
+                                ? "font-serif text-[20px] sm:text-[24px] lg:text-[26px] text-ink leading-none tabular-nums whitespace-nowrap"
+                                : "text-ink font-medium text-right tabular-nums"
+                            }
+                          >
+                            {row.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </article>
+                </FadeIn>
+              );
+            })}
+          </div>
+
+          {/* Official EU & National Co-Funding Logos */}
+          <div className="mt-12 sm:mt-16 pt-8 sm:pt-10 border-t border-line/80">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-muted font-medium mb-6">
+              {pt
+                ? "Cofinanciado por fundos europeus e nacionais"
+                : "Co-funded by European and national programs"}
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 items-center">
+              {euFundLogos.map((fund) => (
+                <div
+                  key={fund.id}
+                  className="bg-white border border-line/80 px-5 py-4 flex items-center justify-center min-h-[84px]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={fund.src}
+                    alt={fund.alt}
+                    width={180}
+                    height={56}
+                    loading="lazy"
+                    className="max-h-12 w-auto object-contain"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
