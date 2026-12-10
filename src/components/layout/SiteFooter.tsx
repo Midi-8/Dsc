@@ -1,9 +1,16 @@
+"use client";
+
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp } from "lucide-react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { ArrowUp, BookOpen, ExternalLink } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
+
+const LIVRO_RECLAMACOES_URL = "https://www.livroreclamacoes.pt/inicio";
+const TRIAVE_RAL_URL = "https://www.triave.pt/";
 
 function FooterLink({ href, label }: { href: string; label: string }) {
   return (
@@ -13,6 +20,64 @@ function FooterLink({ href, label }: { href: string; label: string }) {
     >
       {label}
     </Link>
+  );
+}
+
+function buildLocalizedHref(
+  pathname: string,
+  currentLocale: Locale,
+  targetLocale: Locale,
+  query: string
+): string {
+  const replaced = pathname.replace(
+    new RegExp(`^/${currentLocale}(?=/|$)`),
+    `/${targetLocale}`
+  );
+  const basePath = replaced.startsWith(`/${targetLocale}`)
+    ? replaced
+    : `/${targetLocale}`;
+  return query ? `${basePath}?${query}` : basePath;
+}
+
+function FooterLocaleLinks({ locale }: { locale: Locale }) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+  const pt = locale === "pt";
+
+  const ptHref = buildLocalizedHref(pathname, locale, "pt", query);
+  const enHref = buildLocalizedHref(pathname, locale, "en", query);
+
+  return (
+    <>
+      <Link
+        href={ptHref}
+        aria-label="Português"
+        aria-current={pt ? "page" : undefined}
+        className={`pb-[2px] border-b transition-colors duration-200 ${
+          pt
+            ? "text-ink font-medium border-gold"
+            : "text-muted border-transparent hover:text-gold"
+        }`}
+      >
+        PT
+      </Link>
+      <span className="text-ink/20" aria-hidden="true">
+        /
+      </span>
+      <Link
+        href={enHref}
+        aria-label="English"
+        aria-current={!pt ? "page" : undefined}
+        className={`pb-[2px] border-b transition-colors duration-200 ${
+          !pt
+            ? "text-ink font-medium border-gold"
+            : "text-muted border-transparent hover:text-gold"
+        }`}
+      >
+        EN
+      </Link>
+    </>
   );
 }
 
@@ -150,7 +215,58 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 />
               </li>
               {/* ManageCookiesButton kept in src/components/legal/ManageCookiesButton.tsx if needed later */}
+              <li className="pt-1">
+                <a
+                  href={LIVRO_RECLAMACOES_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={
+                    pt
+                      ? "Livro de Reclamações Eletrónico (abre numa nova janela)"
+                      : "Electronic Complaints Book (opens in a new tab)"
+                  }
+                  className="inline-flex items-center gap-2 text-[13px] text-ink hover:text-gold transition-colors duration-300"
+                >
+                  <BookOpen
+                    className="w-3.5 h-3.5 shrink-0"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  <span className="link-sweep">
+                    {pt
+                      ? "Livro de Reclamações Eletrónico"
+                      : "Electronic Complaints Book"}
+                  </span>
+                  <ExternalLink
+                    className="w-3 h-3 text-muted shrink-0"
+                    strokeWidth={1.5}
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
             </ul>
+
+            <p className="pt-2 text-[12px] text-muted font-light leading-relaxed">
+              {pt
+                ? "Resolução Alternativa de Litígios (RAL): "
+                : "Alternative Dispute Resolution (ADR): "}
+              <a
+                href={TRIAVE_RAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={
+                  pt
+                    ? "TRIAVE – Centro de Arbitragem de Conflitos de Consumo do Ave, Tâmega e Sousa (abre numa nova janela)"
+                    : "TRIAVE – Ave, Tâmega and Sousa Consumer Arbitration Center (opens in a new tab)"
+                }
+                className="underline decoration-line underline-offset-4 text-ink/85 hover:text-gold transition-colors"
+              >
+                {pt
+                  ? "TRIAVE – Centro de Arbitragem de Conflitos de Consumo do Ave, Tâmega e Sousa"
+                  : "TRIAVE – Ave, Tâmega & Sousa Consumer Arbitration Center"}
+              </a>
+              .
+            </p>
           </div>
         </div>
 
@@ -177,39 +293,33 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           {/* Right: PT / EN + Topo */}
           <div className="flex items-baseline justify-center md:justify-end gap-6 leading-none">
             <span className="inline-flex items-baseline gap-2 text-[11px] leading-none tracking-[0.18em] uppercase">
-              <Link
-                href="/pt"
-                aria-label="Português"
-                className={`pb-[2px] border-b transition-colors duration-200 ${
-                  pt
-                    ? "text-ink font-medium border-gold"
-                    : "text-muted border-transparent hover:text-gold"
-                }`}
+              <Suspense
+                fallback={
+                  <>
+                    <Link href="/pt" aria-label="Português">
+                      PT
+                    </Link>
+                    <span className="text-ink/20" aria-hidden="true">
+                      /
+                    </span>
+                    <Link href="/en" aria-label="English">
+                      EN
+                    </Link>
+                  </>
+                }
               >
-                PT
-              </Link>
-              <span className="text-ink/20" aria-hidden="true">
-                /
-              </span>
-              <Link
-                href="/en"
-                aria-label="English"
-                className={`pb-[2px] border-b transition-colors duration-200 ${
-                  !pt
-                    ? "text-ink font-medium border-gold"
-                    : "text-muted border-transparent hover:text-gold"
-                }`}
-              >
-                EN
-              </Link>
+                <FooterLocaleLinks locale={locale} />
+              </Suspense>
             </span>
 
             <a
               href="#hero-section"
+              aria-label={pt ? "Voltar ao topo" : "Back to top"}
               className="group inline-flex items-center gap-1.5 text-[11px] leading-none uppercase tracking-[0.2em] text-muted hover:text-ink transition-colors duration-300"
             >
               <span>{pt ? "Topo" : "Top"}</span>
               <ArrowUp
+                aria-hidden="true"
                 className="w-3.5 h-3.5 transition-[translate] duration-300 ease-out group-hover:-translate-y-0.5"
                 strokeWidth={1.6}
               />

@@ -1,5 +1,6 @@
 "use client";
 
+import type { RefObject } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Phone } from "lucide-react";
@@ -10,10 +11,12 @@ export function SiteHeader({
   locale,
   menuOpen,
   onToggleMenu,
+  menuButtonRef,
 }: {
   locale: Locale;
   menuOpen: boolean;
   onToggleMenu: () => void;
+  menuButtonRef?: RefObject<HTMLButtonElement | null>;
 }) {
   const t = DICTIONARY[locale];
   const pt = locale === "pt";
@@ -55,6 +58,7 @@ export function SiteHeader({
           </Link>
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={(e) => {
               e.stopPropagation();
@@ -62,6 +66,7 @@ export function SiteHeader({
             }}
             aria-label={pt ? "Abrir menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="site-navigation-drawer"
             className="btn-dsc-orange w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center cursor-pointer bg-[#091522]/90 text-white border border-white/15 backdrop-blur-sm"
           >
             <span

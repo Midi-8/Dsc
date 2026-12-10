@@ -39,7 +39,7 @@ export default async function ContactosPage({
   ]);
 
   return (
-    <main className="bg-white">
+    <main id="main-content" tabIndex={-1} className="bg-white focus:outline-none">
       <script
         type="application/ld+json"
         nonce={nonce}

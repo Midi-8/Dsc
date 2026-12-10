@@ -1,8 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
 import type { Locale } from "@/i18n/locales";
@@ -35,6 +43,79 @@ function setPersistedMenuOpen(value: boolean) {
   }
 }
 
+function buildSwitchedHref(
+  pathname: string,
+  currentLocale: Locale,
+  targetLocale: Locale,
+  query: string
+): string {
+  const replaced = pathname.replace(
+    new RegExp(`^/${currentLocale}(?=/|$)`),
+    `/${targetLocale}`
+  );
+  const basePath = replaced.startsWith(`/${targetLocale}`)
+    ? replaced
+    : `/${targetLocale}`;
+  return query ? `${basePath}?${query}` : basePath;
+}
+
+function DrawerLanguageLinks({
+  locale,
+  pathname,
+  menuOpen,
+  onPersistMenu,
+}: {
+  locale: Locale;
+  pathname: string;
+  menuOpen: boolean;
+  onPersistMenu: () => void;
+}) {
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+  const ptHref = buildSwitchedHref(pathname, locale, "pt", query);
+  const enHref = buildSwitchedHref(pathname, locale, "en", query);
+
+  return (
+    <>
+      <Link
+        href={ptHref}
+        onClick={() => {
+          if (locale !== "pt") onPersistMenu();
+        }}
+        tabIndex={menuOpen ? 0 : -1}
+        aria-label="Português"
+        aria-current={locale === "pt" ? "page" : undefined}
+        className={`pb-0.5 transition-colors duration-200 ${
+          locale === "pt"
+            ? "text-ink font-medium border-b border-gold"
+            : "text-muted/80 hover:text-gold"
+        }`}
+      >
+        PT
+      </Link>
+      <span className="text-ink/20 font-light" aria-hidden="true">
+        /
+      </span>
+      <Link
+        href={enHref}
+        onClick={() => {
+          if (locale !== "en") onPersistMenu();
+        }}
+        tabIndex={menuOpen ? 0 : -1}
+        aria-label="English"
+        aria-current={locale === "en" ? "page" : undefined}
+        className={`pb-0.5 transition-colors duration-200 ${
+          locale === "en"
+            ? "text-ink font-medium border-b border-gold"
+            : "text-muted/80 hover:text-gold"
+        }`}
+      >
+        EN
+      </Link>
+    </>
+  );
+}
+
 export function SiteShell({
   locale,
   footer,
@@ -52,6 +133,13 @@ export function SiteShell({
   // Keeps the menu underneath visible & viewport framed while the page glides back over it on the same page
   const [closingFrame, setClosingFrame] = useState(false);
 
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const firstNavLinkRef = useRef<HTMLAnchorElement | null>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const navigatingRef = useRef(false);
+  const wasOpenRef = useRef(false);
+
   const navItems = useMemo(
     () => [
       { key: "inicio", label: t.nav.home, route: `/${locale}` },
@@ -67,17 +155,22 @@ export function SiteShell({
     [locale, t.nav]
   );
 
-  function openMenu() {
+  const openMenu = useCallback(() => {
+    navigatingRef.current = false;
+    openerRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : menuButtonRef.current;
     setClosingFrame(false);
     setMenuOpen(true);
-  }
+  }, []);
 
-  function closeMenu() {
-    if (!menuOpen) return;
+  const closeMenu = useCallback(() => {
+    navigatingRef.current = false;
     setPersistedMenuOpen(false);
     setClosingFrame(true);
     setMenuOpen(false);
-  }
+  }, []);
 
   // When navigating to another page from the menu, drop the menu frame immediately
   // so the new page arrives centered and immediately scrollable (no 1s sideways drift)
@@ -87,6 +180,7 @@ export function SiteShell({
       closeMenu();
       return;
     }
+    navigatingRef.current = true;
     setClosingFrame(false);
     setMenuOpen(false);
   }
@@ -118,115 +212,183 @@ export function SiteShell({
     };
   }, [isFramed]);
 
+  // Move focus inside drawer on open and return focus to opener on close
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setPersistedMenuOpen(false);
-        setClosingFrame(true);
-        setMenuOpen(false);
+    if (menuOpen && !wasOpenRef.current) {
+      wasOpenRef.current = true;
+      const rafId = window.requestAnimationFrame(() => {
+        firstNavLinkRef.current?.focus({ preventScroll: true });
+      });
+      return () => window.cancelAnimationFrame(rafId);
+    }
+
+    if (!menuOpen && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      if (!navigatingRef.current) {
+        const target =
+          openerRef.current && openerRef.current.isConnected
+            ? openerRef.current
+            : menuButtonRef.current;
+        target?.focus({ preventScroll: true });
       }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+      navigatingRef.current = false;
+    }
   }, [menuOpen]);
 
-  const otherLocale: Locale = locale === "pt" ? "en" : "pt";
-  const switchedPath = pathname.replace(
-    new RegExp(`^/${locale}(?=/|$)`),
-    `/${otherLocale}`
-  );
+  // Real focus trap (Tab / Shift+Tab cycle + Escape to close)
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu();
+        return;
+      }
+
+      if (e.key !== "Tab" || !dialogRef.current) return;
+
+      const focusables = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => !el.hasAttribute("disabled") && el.tabIndex !== -1);
+
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+
+      if (e.shiftKey) {
+        if (
+          !active ||
+          active === first ||
+          !dialogRef.current.contains(active)
+        ) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (
+        !active ||
+        active === last ||
+        !dialogRef.current.contains(active)
+      ) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen, closeMenu]);
 
   return (
     <div
       data-menu-open={menuOpen}
       className="group/shell relative min-h-screen bg-white overflow-x-clip"
     >
-      {/* LAYER 1 (z-10, UNDERNEATH the page): aligned vertically to the shrunken image span (17vh..83vh on md, 14vh..86vh on lg) */}
-      <aside
-        aria-label={pt ? "Menu de navegação" : "Navigation menu"}
-        aria-hidden={!menuOpen}
-        className={`fixed inset-y-0 right-0 z-10 w-full md:w-[37vw] lg:w-[25.5vw] bg-white flex flex-col justify-between px-7 sm:px-10 lg:px-14 py-10 md:py-[18vh] lg:py-[14vh] ${
-          isFramed
-            ? menuOpen
-              ? "visible pointer-events-auto"
-              : "visible pointer-events-none"
-            : "invisible pointer-events-none"
-        }`}
+      {/* Skip to main content link (visible on keyboard focus) */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-5 focus:py-2.5 focus:rounded-full focus:bg-ink focus:text-white focus:text-[13px] focus:font-medium focus:shadow-lg"
       >
-        {/* Top balance spacer */}
-        <div className="hidden md:block h-4" aria-hidden="true" />
+        {pt ? "Saltar para o conteúdo principal" : "Skip to main content"}
+      </a>
 
-        {/* Airy Light Sans Navigation Links with calm, understated hover */}
-        <nav className="my-auto flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
-          {navItems.map((item) => {
-            const isActive =
-              item.key === "inicio"
-                ? pathname === `/${locale}` || pathname === `/${locale}/`
-                : pathname.startsWith(item.route);
-
-            return (
-              <Link
-                key={item.key}
-                href={item.route}
-                prefetch={true}
-                onClick={() => handleNavClick(isActive)}
-                tabIndex={menuOpen ? 0 : -1}
-                className={`inline-block font-sans font-light text-[22px] sm:text-[25px] lg:text-[31px] leading-[1.2] tracking-[-0.01em] transition-[color,opacity,translate] duration-500 ease-out ${
-                  isActive
-                    ? "text-gold"
-                    : "text-ink/85 hover:text-gold hover:translate-x-[3px]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Minimalist PT / EN Switcher below Contactos, aligned flush with the bottom of the shrunken image */}
-        <div
-          aria-label={pt ? "Idioma" : "Language"}
-          className="pt-6 md:pt-0 flex items-center gap-2.5 text-[12px] tracking-[0.2em] uppercase"
-        >
-          <Link
-            href={locale === "pt" ? pathname : switchedPath || "/pt"}
-            onClick={() => {
-              if (locale !== "pt") setPersistedMenuOpen(true);
-            }}
-            tabIndex={menuOpen ? 0 : -1}
-            aria-label="Português"
-            className={`pb-0.5 transition-colors duration-200 ${
-              locale === "pt"
-                ? "text-ink font-medium border-b border-gold"
-                : "text-muted/80 hover:text-gold"
-            }`}
-          >
-            PT
-          </Link>
-          <span className="text-ink/20 font-light" aria-hidden="true">
-            /
-          </span>
-          <Link
-            href={locale === "en" ? pathname : switchedPath || "/en"}
-            onClick={() => {
-              if (locale !== "en") setPersistedMenuOpen(true);
-            }}
-            tabIndex={menuOpen ? 0 : -1}
-            aria-label="English"
-            className={`pb-0.5 transition-colors duration-200 ${
-              locale === "en"
-                ? "text-ink font-medium border-b border-gold"
-                : "text-muted/80 hover:text-gold"
-            }`}
-          >
-            EN
-          </Link>
-        </div>
-      </aside>
-
-      {/* LAYER 2 (z-20, ON TOP): Foreground page glides left to uncover the menu underneath, then glides right to cover it completely */}
+      {/* Navigation Drawer Dialog (non-stacking wrapper preserves Layer 1 z-10 & Layer 3 z-30) */}
       <div
+        ref={dialogRef}
+        id="site-navigation-drawer"
+        role="dialog"
+        aria-modal={menuOpen ? "true" : undefined}
+        aria-labelledby="nav-drawer-title"
+        aria-hidden={!menuOpen}
+      >
+        {/* LAYER 1 (z-10, UNDERNEATH the page) */}
+        <aside
+          aria-label={pt ? "Menu de navegação" : "Navigation menu"}
+          className={`fixed inset-y-0 right-0 z-10 w-full md:w-[37vw] lg:w-[25.5vw] bg-white flex flex-col justify-between px-7 sm:px-10 lg:px-14 py-10 md:py-[18vh] lg:py-[14vh] ${
+            isFramed
+              ? menuOpen
+                ? "visible pointer-events-auto"
+                : "visible pointer-events-none"
+              : "invisible pointer-events-none"
+          }`}
+        >
+          <h2 id="nav-drawer-title" className="sr-only">
+            {pt ? "Menu de navegação" : "Navigation menu"}
+          </h2>
+
+          {/* Top balance spacer */}
+          <div className="hidden md:block h-4" aria-hidden="true" />
+
+          {/* Airy Light Sans Navigation Links with calm, understated hover */}
+          <nav
+            aria-label={pt ? "Navegação principal" : "Main navigation"}
+            className="my-auto flex flex-col items-start gap-4 sm:gap-5 lg:gap-6"
+          >
+            {navItems.map((item, idx) => {
+              const isActive =
+                item.key === "inicio"
+                  ? pathname === `/${locale}` || pathname === `/${locale}/`
+                  : pathname.startsWith(item.route);
+
+              return (
+                <Link
+                  key={item.key}
+                  ref={idx === 0 ? firstNavLinkRef : undefined}
+                  href={item.route}
+                  prefetch={true}
+                  onClick={() => handleNavClick(isActive)}
+                  tabIndex={menuOpen ? 0 : -1}
+                  className={`inline-block font-sans font-light text-[22px] sm:text-[25px] lg:text-[31px] leading-[1.2] tracking-[-0.01em] transition-[color,opacity,translate] duration-500 ease-out ${
+                    isActive
+                      ? "text-gold"
+                      : "text-ink/85 hover:text-gold hover:translate-x-[3px]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Minimalist PT / EN Switcher */}
+          <div
+            aria-label={pt ? "Idioma" : "Language"}
+            className="pt-6 md:pt-0 flex items-center gap-2.5 text-[12px] tracking-[0.2em] uppercase"
+          >
+            <Suspense fallback={null}>
+              <DrawerLanguageLinks
+                locale={locale}
+                pathname={pathname}
+                menuOpen={menuOpen}
+                onPersistMenu={() => setPersistedMenuOpen(true)}
+              />
+            </Suspense>
+          </div>
+        </aside>
+
+        {/* LAYER 3 (z-30): Floating circular white Close button right on the seam */}
+        <button
+          type="button"
+          onClick={closeMenu}
+          tabIndex={menuOpen ? 0 : -1}
+          aria-label={pt ? "Fechar menu" : "Close menu"}
+          className={`fixed top-5 right-5 sm:top-7 sm:right-7 md:top-1/2 md:-translate-y-1/2 md:right-[37vw] lg:right-[25.5vw] md:translate-x-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-ink shadow-[0_10px_32px_rgba(14,34,53,0.18)] border border-black/5 flex items-center justify-center hover:scale-105 hover:text-gold transition-[scale,rotate,opacity] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] cursor-pointer ${
+            menuOpen
+              ? "scale-100 rotate-0 opacity-100 delay-300 pointer-events-auto"
+              : "scale-75 rotate-90 opacity-0 delay-0 pointer-events-none"
+          }`}
+        >
+          <X className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
+        </button>
+      </div>
+
+      {/* LAYER 2 (z-20, ON TOP): Foreground page glides left to uncover the menu underneath */}
+      <div
+        inert={menuOpen ? true : undefined}
         onClick={menuOpen ? closeMenu : undefined}
         className={`relative z-20 flex flex-col bg-cream text-ink ${
           isFramed
@@ -248,25 +410,11 @@ export function SiteShell({
           locale={locale}
           menuOpen={menuOpen}
           onToggleMenu={() => (menuOpen ? closeMenu() : openMenu())}
+          menuButtonRef={menuButtonRef}
         />
         <div className="flex-1">{children}</div>
         {footer}
       </div>
-
-      {/* LAYER 3 (z-30): Floating circular white Close button right on the seam between the page and revealed menu */}
-      <button
-        type="button"
-        onClick={closeMenu}
-        tabIndex={menuOpen ? 0 : -1}
-        aria-label={pt ? "Fechar menu" : "Close menu"}
-        className={`fixed top-5 right-5 sm:top-7 sm:right-7 md:top-1/2 md:-translate-y-1/2 md:right-[37vw] lg:right-[25.5vw] md:translate-x-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-ink shadow-[0_10px_32px_rgba(14,34,53,0.18)] border border-black/5 flex items-center justify-center hover:scale-105 hover:text-gold transition-[scale,rotate,opacity] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] cursor-pointer ${
-          menuOpen
-            ? "scale-100 rotate-0 opacity-100 delay-300 pointer-events-auto"
-            : "scale-75 rotate-90 opacity-0 delay-0 pointer-events-none"
-        }`}
-      >
-        <X className="w-5 h-5" strokeWidth={1.5} />
-      </button>
     </div>
   );
 }

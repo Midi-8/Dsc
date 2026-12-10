@@ -95,7 +95,7 @@ export default async function QualidadeProjetosPage({
   ];
 
   return (
-    <main className="bg-white space-y-6 sm:space-y-8">
+    <main id="main-content" tabIndex={-1} className="bg-white space-y-6 sm:space-y-8 focus:outline-none">
       <script
         type="application/ld+json"
         nonce={nonce}
