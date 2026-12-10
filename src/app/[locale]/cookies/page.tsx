@@ -126,7 +126,7 @@ export default async function CookiesPage({
       ];
 
   return (
-    <main className="bg-white space-y-6 sm:space-y-8">
+    <main className="bg-white space-y-4 sm:space-y-8">
       <PageIntro
         title={pt ? "Política de Cookies" : "Cookie Policy"}
         subtitle={
@@ -143,10 +143,10 @@ export default async function CookiesPage({
       />
 
       {/* Band 1: 2-Column Editorial Explanation */}
-      <section id="conteudo" className="scroll-mt-20 py-14 sm:py-20 lg:py-24 bg-white">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-16 items-start">
+      <section id="conteudo" className="scroll-mt-20 py-10 sm:py-20 lg:py-24 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8 lg:gap-16 items-start">
           <div className="lg:col-span-5">
-            <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[42px] leading-[1.08] text-ink">
+            <h2 className="font-serif text-[22px] sm:text-[34px] lg:text-[42px] leading-[1.1] sm:leading-[1.08] text-ink">
               <MaskedLine>
                 {pt
                   ? "O que são cookies e armazenamento local?"
@@ -156,7 +156,7 @@ export default async function CookiesPage({
           </div>
 
           <FadeIn delay={0.08} className="lg:col-span-7">
-            <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.78]">
+            <p className="text-[13.5px] sm:text-[15px] text-body font-light leading-[1.7] sm:leading-[1.78]">
               {pt
                 ? `Cookies são pequenos ficheiros de texto armazenados no seu navegador quando visita um website. Tecnologias semelhantes, como o armazenamento local (localStorage e sessionStorage), permitem guardar preferências técnicas diretamente no dispositivo. No website da ${COMPANY.name}, utilizamos apenas os mecanismos estritamente necessários ao funcionamento e, mediante o seu consentimento prévio, serviços de estatística sem cookies invasivos e mapas interativos.`
                 : `Cookies are small text files stored in your browser when you visit a website. Similar technologies, such as localStorage and sessionStorage, allow technical preferences to be saved directly on your device. On the ${COMPANY.name} website, we use only mechanisms strictly necessary for technical operation and, subject to your prior consent, privacy-friendly statistics and interactive maps.`}
@@ -166,15 +166,15 @@ export default async function CookiesPage({
       </section>
 
       {/* Band 2: Full-Container Technical Inventory Table on Warm Stone */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-stone">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 space-y-6 sm:space-y-8">
-          <div className="max-w-2xl space-y-2.5 sm:space-y-3">
-            <h2 className="font-serif text-[24px] sm:text-[32px] lg:text-[38px] leading-tight text-ink">
+      <section className="py-10 sm:py-20 lg:py-24 bg-stone">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 space-y-5 sm:space-y-8">
+          <div className="max-w-2xl space-y-2 sm:space-y-3">
+            <h2 className="font-serif text-[21px] sm:text-[32px] lg:text-[38px] leading-tight text-ink">
               {pt
                 ? "Cookies e armazenamento utilizados"
                 : "Cookies and storage technologies used"}
             </h2>
-            <p className="text-[14px] sm:text-[15px] text-body font-light leading-relaxed">
+            <p className="text-[13.5px] sm:text-[15px] text-body font-light leading-relaxed">
               {pt
                 ? "A tabela seguinte reflete exclusivamente os cookies e entradas de armazenamento efetivamente utilizados por este website e pelas suas integrações:"
                 : "The table below lists exclusively the cookies and browser storage entries actually used by this website and its integrations:"}
@@ -229,33 +229,33 @@ export default async function CookiesPage({
       </section>
 
       {/* Band 3: Split Preference Control & Privacy Cross-Link */}
-      <section className="py-14 sm:py-20 lg:py-24 bg-white">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-start">
-          <FadeIn className="lg:col-span-7 space-y-4 sm:space-y-5">
-            <h2 className="font-serif text-[24px] sm:text-[32px] lg:text-[38px] leading-tight text-ink">
+      <section className="py-10 sm:py-20 lg:py-24 bg-white">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-14 items-start">
+          <FadeIn className="lg:col-span-7 space-y-3 sm:space-y-5">
+            <h2 className="font-serif text-[21px] sm:text-[32px] lg:text-[38px] leading-tight text-ink">
               {pt
                 ? "Como gerir ou retirar o consentimento"
                 : "How to manage or withdraw consent"}
             </h2>
-            <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.75]">
+            <p className="text-[13.5px] sm:text-[15px] text-body font-light leading-[1.7] sm:leading-[1.75]">
               {pt
                 ? "Pode alterar ou retirar o seu consentimento a qualquer momento clicando no botão abaixo ou através da ligação «Gerir cookies» disponível no rodapé de todas as páginas. Pode também configurar o seu navegador para bloquear ou eliminar cookies existentes."
                 : "You can change or withdraw your consent at any time by clicking the button below or via the 'Manage cookies' link in the footer of every page. You may also configure your browser to block or delete existing cookies."}
             </p>
-            <div className="pt-2">
+            <div className="pt-1 sm:pt-2">
               <ManageCookiesButton
                 label={
                   pt
                     ? "Alterar preferências de cookies"
                     : "Change cookie preferences"
                 }
-                className="btn-dsc-orange inline-flex items-center px-6 py-3 rounded-full bg-ink text-white text-[13px] font-medium tracking-[0.015em] cursor-pointer"
+                className="btn-dsc-orange inline-flex items-center px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-ink text-white text-[12px] sm:text-[13px] font-medium tracking-[0.015em] cursor-pointer"
               />
             </div>
           </FadeIn>
 
           <FadeIn delay={0.08} className="lg:col-span-5">
-            <aside className="p-6 sm:p-8 bg-stone border border-line text-[13px] text-muted font-light leading-relaxed space-y-3">
+            <aside className="p-5 sm:p-8 bg-stone border border-line text-[12.5px] sm:text-[13px] text-muted font-light leading-relaxed space-y-2.5 sm:space-y-3">
               <p>
                 {pt
                   ? "Nota informativa: este documento tem caráter informativo e deve ser validado por aconselhamento jurídico antes da publicação final."

@@ -197,37 +197,37 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
   }
 
   function inputClass(hasError: boolean) {
-    return `contact-input w-full bg-transparent border-0 border-b py-2.5 text-[15px] text-ink caret-gold placeholder:text-muted/40 focus:outline-none focus-visible:outline-none focus:ring-0 transition-colors duration-200 ${
+    return `contact-input w-full bg-transparent border-0 border-b py-2 sm:py-2.5 text-[14px] sm:text-[15px] text-ink caret-gold placeholder:text-muted/40 focus:outline-none focus-visible:outline-none focus:ring-0 transition-colors duration-200 ${
       hasError ? "border-red-600" : "border-ink/18 hover:border-ink/40"
     }`;
   }
 
   function labelClass(hasError: boolean) {
-    return `block text-[13px] font-normal mb-1 transition-colors duration-300 ${
+    return `block text-[12px] sm:text-[13px] font-normal mb-1 transition-colors duration-300 ${
       hasError ? "text-red-700" : "text-ink/70 group-focus-within:text-gold"
     }`;
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
       {/* Left Column: Pure Minimalist Contact Details (logo + name + address/phone/email) */}
-      <div className="lg:col-span-5 lg:pt-2 space-y-5 sm:space-y-6">
-        <div className="space-y-4 sm:space-y-5">
+      <div className="lg:col-span-5 lg:pt-2 space-y-4 sm:space-y-6">
+        <div className="space-y-3 sm:space-y-5">
           <Image
             src="/images/brand/dsc-confeccoes-logo-dark.webp"
             alt="DSC Confecções"
             width={150}
             height={141}
-            className="h-12 sm:h-16 lg:h-20 w-auto object-contain"
+            className="h-10 sm:h-16 lg:h-20 w-auto object-contain"
           />
-          <h2 className="font-serif text-[24px] sm:text-[28px] lg:text-[32px] leading-[1.2] text-ink">
+          <h2 className="font-serif text-[21px] sm:text-[28px] lg:text-[32px] leading-[1.2] text-ink">
             {COMPANY.name}
           </h2>
         </div>
 
-        <dl className="space-y-5 sm:space-y-6 text-[14px] sm:text-[15px] text-body font-light leading-relaxed">
-          <div className="space-y-1">
-            <dt className="text-[12px] font-medium text-gold tracking-[0.02em]">
+        <dl className="space-y-4 sm:space-y-6 text-[13.5px] sm:text-[15px] text-body font-light leading-relaxed">
+          <div className="space-y-0.5 sm:space-y-1">
+            <dt className="text-[11.5px] sm:text-[12px] font-medium text-gold tracking-[0.02em]">
               {pt ? "Localização" : "Location"}
             </dt>
             <dd className="text-ink">
@@ -237,8 +237,8 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
             </dd>
           </div>
 
-          <div className="space-y-1">
-            <dt className="text-[12px] font-medium text-gold tracking-[0.02em]">
+          <div className="space-y-0.5 sm:space-y-1">
+            <dt className="text-[11.5px] sm:text-[12px] font-medium text-gold tracking-[0.02em]">
               {pt ? "Telefone" : "Phone"}
             </dt>
             <dd>
@@ -251,8 +251,8 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
             </dd>
           </div>
 
-          <div className="space-y-1">
-            <dt className="text-[12px] font-medium text-gold tracking-[0.02em]">
+          <div className="space-y-0.5 sm:space-y-1">
+            <dt className="text-[11.5px] sm:text-[12px] font-medium text-gold tracking-[0.02em]">
               Email
             </dt>
             <dd>
@@ -269,18 +269,18 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
 
       {/* Right Column: Clean, Airy Editorial Contact Form */}
       <div className="lg:col-span-7 lg:pl-6 lg:pt-2">
-        <div className="mb-8 sm:mb-10 space-y-1.5 sm:space-y-2">
-          <h2 className="font-serif text-[26px] sm:text-[34px] lg:text-[40px] leading-[1.12] text-ink">
+        <div className="mb-6 sm:mb-10 space-y-1.5 sm:space-y-2">
+          <h2 className="font-serif text-[22px] sm:text-[34px] lg:text-[40px] leading-[1.12] text-ink">
             {pt ? "Enviar mensagem." : "Send a message."}
           </h2>
-          <p className="text-[13px] sm:text-[14px] text-muted font-light">
+          <p className="text-[12.5px] sm:text-[14px] text-muted font-light">
             {pt
               ? "Partilhe o seu pedido - respondemos com brevidade."
               : "Share your inquiry - we will get back to you promptly."}
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8" noValidate>
+        <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-8" noValidate>
           {/* Honeypot field */}
           <input
             type="text"
@@ -293,7 +293,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
             className="hidden"
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8">
             <div className="group">
               <label
                 htmlFor="nome"
@@ -377,7 +377,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8">
             <div className="group">
               <label
                 htmlFor="email"
@@ -510,7 +510,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
           </div>
 
           <div>
-            <label className="flex items-start gap-3 text-[13px] text-muted font-light leading-relaxed cursor-pointer">
+            <label className="flex items-start gap-2.5 sm:gap-3 text-[12px] sm:text-[13px] text-muted font-light leading-relaxed cursor-pointer">
               <input
                 ref={rgpdRef}
                 id="rgpd"
@@ -597,7 +597,7 @@ export function ContactInteractive({ locale }: { locale: Locale }) {
               type="submit"
               disabled={formState === "loading"}
               aria-busy={formState === "loading"}
-              className="btn-dsc-orange group inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-ink text-white text-[13px] font-medium tracking-[0.015em] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+              className="btn-dsc-orange group inline-flex items-center gap-2 sm:gap-2.5 px-5.5 py-2.5 sm:px-7 sm:py-3 rounded-full bg-ink text-white text-[12px] sm:text-[13px] font-medium tracking-[0.015em] cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {formState === "loading" ? (
                 <>

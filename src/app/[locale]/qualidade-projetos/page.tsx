@@ -88,7 +88,7 @@ export default async function QualidadeProjetosPage({
   ];
 
   return (
-    <main className="bg-white space-y-6 sm:space-y-8">
+    <main className="bg-white space-y-4 sm:space-y-8">
       <PageIntro
         title={
           pt
@@ -101,6 +101,7 @@ export default async function QualidadeProjetosPage({
             : "Certifications, clean energy transition, and co-funded projects"
         }
         imageSrc="/images/hero/hero-certificacoes.webp"
+        mobileImageSrc="/images/hero/hero-certificacoes-mobile.webp"
         imageAlt={
           pt
             ? "Toalhas dobradas e etiquetadas em linha de controlo de qualidade na DSC"
@@ -109,10 +110,10 @@ export default async function QualidadeProjetosPage({
       />
 
       {/* Section 1: Certifications & Industrial Standards Showcase */}
-      <section id="conteudo" className="scroll-mt-20 py-14 sm:py-20 lg:py-28 bg-white">
+      <section id="conteudo" className="scroll-mt-20 py-10 sm:py-20 lg:py-28 bg-white">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-3xl mb-10 sm:mb-14 lg:mb-16 space-y-4 sm:space-y-5">
-            <h2 className="font-serif text-[28px] sm:text-[38px] md:text-[42px] lg:text-[48px] leading-[1.08] text-ink">
+          <div className="max-w-3xl mb-7 sm:mb-14 lg:mb-16 space-y-3 sm:space-y-5">
+            <h2 className="font-serif text-[23px] sm:text-[38px] md:text-[42px] lg:text-[48px] leading-[1.1] sm:leading-[1.08] text-ink">
               <MaskedLine>
                 {pt
                   ? "Certificações e compromisso industrial."
@@ -120,7 +121,7 @@ export default async function QualidadeProjetosPage({
               </MaskedLine>
             </h2>
             <FadeIn delay={0.08}>
-              <p className="text-[14px] sm:text-[15px] lg:text-[16px] text-body font-light leading-[1.78]">
+              <p className="text-[13.5px] sm:text-[15px] lg:text-[16px] text-body font-light leading-[1.7] sm:leading-[1.78]">
                 {pt
                   ? "A confiança dos nossos clientes nacionais e internacionais assenta em provas concretas - processos auditados sob a norma ISO 9001, formação contínua da equipa e investimento direto na descarbonização da unidade fabril em Roriz."
                   : "The trust of our domestic and international clients rests on measurable standards - ISO 9001 audited processes, continuous workforce training, and direct investment in decarbonizing our Roriz facility."}
@@ -129,21 +130,21 @@ export default async function QualidadeProjetosPage({
           </div>
 
           {/* Highlighted ISO 9001 Certificate Feature Banner */}
-          <FadeIn delay={0.1} className="mb-10 sm:mb-14 lg:mb-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center bg-stone p-6 sm:p-8 lg:p-14 border border-line/80">
-              <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+          <FadeIn delay={0.1} className="mb-8 sm:mb-14 lg:mb-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center bg-stone p-5 sm:p-8 lg:p-14 border border-line/80">
+              <div className="lg:col-span-7 space-y-2.5 sm:space-y-4">
                 <div className="inline-flex items-center gap-2 text-gold">
                   <Award className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.6} aria-hidden="true" />
                   <span className="text-[11px] sm:text-[12px] tracking-[0.14em] uppercase font-medium">
                     ISO 9001
                   </span>
                 </div>
-                <h3 className="font-serif text-[24px] sm:text-[30px] lg:text-[38px] leading-[1.12] text-ink">
+                <h3 className="font-serif text-[20px] sm:text-[30px] lg:text-[38px] leading-[1.14] sm:leading-[1.12] text-ink">
                   {pt
                     ? "Qualidade certificada em toda a cadeia produtiva."
                     : "Certified quality across the entire production chain."}
                 </h3>
-                <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.78] max-w-2xl">
+                <p className="text-[13.5px] sm:text-[15px] text-body font-light leading-[1.7] sm:leading-[1.78] max-w-2xl">
                   {pt
                     ? "O nosso Sistema de Gestão da Qualidade cobre a fabricação, comercialização e serviços de confeção de atoalhados, garantindo conformidade técnica, legal e regulamentar, rastreabilidade de lotes e melhoria contínua."
                     : "Our Quality Management System spans terry manufacturing, commercialization, and client confection services, ensuring technical, legal, and regulatory compliance, batch traceability, and continuous improvement."}
@@ -174,28 +175,28 @@ export default async function QualidadeProjetosPage({
           </FadeIn>
 
           {/* 3 Certification & Sustainability Pillars (clean, no top or side divider lines) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-14 pt-2 sm:pt-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10 lg:gap-14 pt-1 sm:pt-4">
             {certifications.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <FadeIn
                   key={item.title}
                   delay={idx * 0.06}
-                  className="space-y-3 sm:space-y-4"
+                  className="space-y-2 sm:space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="inline-flex items-center gap-2 text-[11px] sm:text-[12px] tracking-[0.12em] uppercase text-gold font-medium">
-                      <Icon className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                    <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[12px] tracking-[0.12em] uppercase text-gold font-medium">
+                      <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={1.6} aria-hidden="true" />
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="font-serif text-[22px] sm:text-[26px] lg:text-[30px] leading-tight text-ink">
+                  <h3 className="font-serif text-[19px] sm:text-[26px] lg:text-[30px] leading-tight text-ink">
                     {item.title}
                   </h3>
-                  <p className="text-[14px] text-body font-light leading-[1.75]">
+                  <p className="text-[13.5px] sm:text-[14px] text-body font-light leading-[1.7] sm:leading-[1.75]">
                     {item.detail}
                   </p>
-                  <p className="text-[12px] text-muted font-light pt-0.5">
+                  <p className="text-[11.5px] sm:text-[12px] text-muted font-light pt-0.5">
                     {item.meta}
                   </p>
                 </FadeIn>
@@ -206,16 +207,16 @@ export default async function QualidadeProjetosPage({
       </section>
 
       {/* Section 2: EU Co-Funded Official Project Dossier Cards on Warm Stone */}
-      <section id="projetos" className="scroll-mt-20 py-14 sm:py-20 lg:py-28 bg-stone">
+      <section id="projetos" className="scroll-mt-20 py-10 sm:py-20 lg:py-28 bg-stone">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-2xl space-y-3 sm:space-y-4 mb-8 sm:mb-10 lg:mb-12">
-            <h2 className="font-serif text-[28px] sm:text-[38px] md:text-[42px] lg:text-[48px] leading-[1.08] text-ink">
+          <div className="max-w-2xl space-y-2.5 sm:space-y-4 mb-6 sm:mb-10 lg:mb-12">
+            <h2 className="font-serif text-[23px] sm:text-[38px] md:text-[42px] lg:text-[48px] leading-[1.1] sm:leading-[1.08] text-ink">
               <MaskedLine>
                 {pt ? "Projetos cofinanciados." : "EU co-funded projects."}
               </MaskedLine>
             </h2>
             <FadeIn delay={0.08}>
-              <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.75]">
+              <p className="text-[13.5px] sm:text-[15px] text-body font-light leading-[1.7] sm:leading-[1.75]">
                 {pt
                   ? "Transparência integral nos projetos apoiados por fundos europeus e nacionais que impulsionaram a qualificação, a exportação e a descarbonização da DSC."
                   : "Full transparency across the European and national co-funded programs driving qualification, international growth, and decarbonization at DSC."}
@@ -223,56 +224,56 @@ export default async function QualidadeProjetosPage({
             </FadeIn>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mb-8 sm:mb-10 lg:mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 mb-6 sm:mb-10 lg:mb-12">
             {impactSummary.map((stat, idx) => (
               <FadeIn
                 key={stat.label}
                 delay={0.06 + idx * 0.05}
-                className="bg-white border border-line/80 px-5 py-4 sm:px-7 sm:py-6 flex flex-col justify-between"
+                className="bg-white border border-line/80 px-4 py-3.5 sm:px-7 sm:py-6 flex flex-col justify-between"
               >
-                <p className="font-serif text-[26px] sm:text-[30px] lg:text-[34px] leading-none text-ink tabular-nums whitespace-nowrap">
+                <p className="font-serif text-[22px] sm:text-[30px] lg:text-[34px] leading-none text-ink tabular-nums whitespace-nowrap">
                   {stat.figure}
                 </p>
-                <p className="text-[12px] sm:text-[13px] text-muted font-light mt-2.5 sm:mt-3 leading-snug">
+                <p className="text-[11.5px] sm:text-[13px] text-muted font-light mt-1.5 sm:mt-3 leading-snug">
                   {stat.label}
                 </p>
               </FadeIn>
             ))}
           </div>
 
-          <div className="space-y-5 sm:space-y-7">
+          <div className="space-y-4 sm:space-y-7">
             {FUNDED_PROJECTS.map((project, idx) => (
               <FadeIn key={project.id} delay={idx * 0.06}>
                 <article
                   id={project.id}
-                  className="scroll-mt-24 bg-white border border-line/80 p-6 sm:p-8 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center"
+                  className="scroll-mt-24 bg-white border border-line/80 p-5 sm:p-8 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center"
                 >
-                  <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-                    <p className="text-[12px] tracking-[0.04em] tabular-nums text-gold font-medium">
+                  <div className="lg:col-span-7 space-y-2.5 sm:space-y-4">
+                    <p className="text-[11px] sm:text-[12px] tracking-[0.04em] tabular-nums text-gold font-medium">
                       {project.tag[locale]}
                     </p>
-                    <h3 className="font-serif text-[24px] sm:text-[30px] lg:text-[36px] leading-tight text-ink">
+                    <h3 className="font-serif text-[20px] sm:text-[30px] lg:text-[36px] leading-tight text-ink">
                       {project.title[locale]}
                     </h3>
-                    <p className="text-[14px] sm:text-[15px] text-body font-light leading-[1.75] max-w-2xl">
+                    <p className="text-[13.5px] sm:text-[15px] text-body font-light leading-[1.7] sm:leading-[1.75] max-w-2xl">
                       {project.description[locale]}
                     </p>
-                    <p className="text-[12px] sm:text-[13px] text-muted font-light">
+                    <p className="text-[11.5px] sm:text-[13px] text-muted font-light">
                       {project.note[locale]}
                     </p>
                   </div>
 
-                  <dl className="lg:col-span-5 bg-stone/65 p-5 sm:p-6 lg:p-8 space-y-3 sm:space-y-3.5 text-[12px] sm:text-[13px]">
+                  <dl className="lg:col-span-5 bg-stone/65 p-4 sm:p-6 lg:p-8 space-y-2.5 sm:space-y-3.5 text-[11.5px] sm:text-[13px]">
                     {project.details.map((row) => (
                       <div
                         key={row.label.pt}
-                        className="flex justify-between gap-4 items-baseline border-b border-line/70 last:border-b-0 pb-3 last:pb-0"
+                        className="flex justify-between gap-3 sm:gap-4 items-baseline border-b border-line/70 last:border-b-0 pb-2.5 sm:pb-3 last:pb-0"
                       >
                         <dt className="text-muted">{row.label[locale]}</dt>
                         <dd
                           className={
                             row.prominent
-                              ? "font-serif text-[20px] sm:text-[24px] lg:text-[26px] text-ink leading-none tabular-nums whitespace-nowrap"
+                              ? "font-serif text-[17px] sm:text-[24px] lg:text-[26px] text-ink leading-none tabular-nums whitespace-nowrap"
                               : "text-ink font-medium text-right tabular-nums"
                           }
                         >

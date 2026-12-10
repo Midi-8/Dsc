@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { m, useScroll, useSpring, useTransform } from "framer-motion";
 import { LUXURY_EASE, SCROLL_SPRING } from "@/components/ui/Reveal";
 
@@ -10,12 +9,16 @@ export function PageIntro({
   subtitle,
   imageAlt = "DSC Têxteis - Roriz, Santo Tirso",
   imageSrc,
+  mobileImageSrc,
+  imagePositionClass = "object-center",
   topScrim = false,
 }: {
   title: string;
   subtitle: string;
   imageAlt?: string;
   imageSrc?: string;
+  mobileImageSrc?: string;
+  imagePositionClass?: string;
   topScrim?: boolean;
 }) {
   const ref = useRef<HTMLElement | null>(null);
@@ -34,7 +37,7 @@ export function PageIntro({
     <section
       id="hero-section"
       ref={ref}
-      className="relative h-[100svh] min-h-[540px] sm:min-h-[600px] lg:min-h-[620px] flex items-end pb-12 sm:pb-16 lg:pb-24 pt-28 sm:pt-36 lg:pt-44 bg-ink overflow-hidden"
+      className="relative h-[100svh] min-h-[540px] sm:min-h-[600px] lg:min-h-[620px] flex items-end pb-10 sm:pb-16 lg:pb-24 pt-24 sm:pt-36 lg:pt-44 bg-ink overflow-hidden"
     >
       <m.div
         style={{ y: imageY, scale: imageScale }}
@@ -49,17 +52,21 @@ export function PageIntro({
           >
             <div className="absolute inset-0 animate-hero-breathe">
               {imageSrc && (
-                <Image
-                  src={imageSrc}
-                  alt={imageAlt}
-                  fill
-                  priority
-                  unoptimized
-                  decoding="sync"
-                  fetchPriority="high"
-                  sizes="100vw"
-                  className="object-cover object-center"
-                />
+                <picture className="block w-full h-full">
+                  {mobileImageSrc && (
+                    <source
+                      media="(max-width: 639px)"
+                      srcSet={mobileImageSrc}
+                    />
+                  )}
+                  <img
+                    src={imageSrc}
+                    alt={imageAlt}
+                    decoding="sync"
+                    fetchPriority="high"
+                    className={`w-full h-full object-cover ${imagePositionClass}`}
+                  />
+                </picture>
               )}
             </div>
           </m.div>
@@ -85,7 +92,7 @@ export function PageIntro({
               initial={{ y: "20%", opacity: 1 }}
               animate={{ y: "0%", opacity: 1 }}
               transition={{ duration: 0.78, ease: LUXURY_EASE }}
-              className="font-serif text-white drop-shadow-[0_2px_18px_rgba(14,34,53,0.45)] text-[34px] sm:text-[50px] md:text-[60px] lg:text-[80px] leading-[1.06] sm:leading-[1.03]"
+              className="font-serif text-white drop-shadow-[0_2px_18px_rgba(14,34,53,0.45)] text-[32px] sm:text-[50px] md:text-[60px] lg:text-[80px] leading-[1.06] sm:leading-[1.03]"
             >
               {title}
             </m.h1>
@@ -95,7 +102,7 @@ export function PageIntro({
             initial={{ opacity: 0.6, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.72, delay: 0.08, ease: LUXURY_EASE }}
-            className="font-sans font-light text-white/90 drop-shadow-[0_1px_12px_rgba(14,34,53,0.45)] text-[15px] sm:text-[18px] lg:text-[22px] mt-3.5 sm:mt-5 tracking-[0.01em]"
+            className="font-sans font-light text-white/90 drop-shadow-[0_1px_12px_rgba(14,34,53,0.45)] text-[14px] sm:text-[18px] lg:text-[22px] mt-3 sm:mt-5 tracking-[0.01em]"
           >
             {subtitle}
           </m.p>

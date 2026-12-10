@@ -14,18 +14,33 @@ const TRANSITION_MS = 1050;
 const NAV_CLOSE_MS = 520;
 const MENU_PERSIST_KEY = "dsc_keep_menu_open";
 
-const HERO_PRELOAD_URLS = [
-  "/images/hero/hero-palete-toalhas.webp",
-  "/images/hero/hero-quem-somos.webp",
-  "/images/hero/hero-servicos-linhas.webp",
-  "/images/hero/hero-certificacoes.webp",
-  "/images/hero/hero-contactos.webp",
-] as const;
+const HERO_PRELOAD_URLS = {
+  desktop: [
+    "/images/hero/hero-palete-toalhas.webp",
+    "/images/hero/hero-quem-somos.webp",
+    "/images/hero/hero-servicos-linhas.webp",
+    "/images/hero/hero-certificacoes.webp",
+    "/images/hero/hero-contactos.webp",
+  ],
+  mobile: [
+    "/images/hero/hero-palete-toalhas-mobile.webp",
+    "/images/hero/hero-quem-somos-mobile.webp",
+    "/images/hero/hero-servicos-linhas-mobile.webp",
+    "/images/hero/hero-certificacoes-mobile.webp",
+    "/images/hero/hero-contactos-mobile.webp",
+  ],
+} as const;
 
 const preloadedHeroes = new Set<string>();
 
-function preloadHeroImage(url: string) {
-  if (typeof window === "undefined" || preloadedHeroes.has(url)) return;
+function isMobileViewport() {
+  return typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
+}
+
+function preloadHeroImage(desktopUrl: string, mobileUrl: string) {
+  if (typeof window === "undefined") return;
+  const url = isMobileViewport() ? mobileUrl : desktopUrl;
+  if (preloadedHeroes.has(url)) return;
   preloadedHeroes.add(url);
   const img = new window.Image();
   img.decoding = "async";
@@ -36,8 +51,18 @@ function preloadHeroImage(url: string) {
 }
 
 function preloadAllMainHeroes() {
-  for (const url of HERO_PRELOAD_URLS) {
-    preloadHeroImage(url);
+  const urls = isMobileViewport()
+    ? HERO_PRELOAD_URLS.mobile
+    : HERO_PRELOAD_URLS.desktop;
+  for (const url of urls) {
+    if (preloadedHeroes.has(url)) continue;
+    preloadedHeroes.add(url);
+    const img = new window.Image();
+    img.decoding = "async";
+    img.src = url;
+    if (typeof img.decode === "function") {
+      img.decode().catch(() => {});
+    }
   }
 }
 
@@ -89,30 +114,35 @@ export function SiteShell({
         label: t.nav.home,
         route: `/${locale}`,
         hero: "/images/hero/hero-palete-toalhas.webp",
+        heroMobile: "/images/hero/hero-palete-toalhas-mobile.webp",
       },
       {
         key: "quem-somos",
         label: t.nav.about,
         route: `/${locale}/quem-somos`,
         hero: "/images/hero/hero-quem-somos.webp",
+        heroMobile: "/images/hero/hero-quem-somos-mobile.webp",
       },
       {
         key: "servicos",
         label: t.nav.services,
         route: `/${locale}/servicos`,
         hero: "/images/hero/hero-servicos-linhas.webp",
+        heroMobile: "/images/hero/hero-servicos-linhas-mobile.webp",
       },
       {
         key: "qualidade",
         label: t.nav.quality,
         route: `/${locale}/qualidade-projetos`,
         hero: "/images/hero/hero-certificacoes.webp",
+        heroMobile: "/images/hero/hero-certificacoes-mobile.webp",
       },
       {
         key: "contactos",
         label: t.nav.contact,
         route: `/${locale}/contactos`,
         hero: "/images/hero/hero-contactos.webp",
+        heroMobile: "/images/hero/hero-contactos-mobile.webp",
       },
     ],
     [locale, t.nav]
@@ -214,7 +244,7 @@ export function SiteShell({
       <aside
         aria-label={pt ? "Menu de navegação" : "Navigation menu"}
         aria-hidden={!menuOpen}
-        className={`fixed inset-y-0 right-0 z-10 w-full md:w-[37vw] lg:w-[25.5vw] bg-white flex flex-col justify-between px-7 sm:px-10 lg:px-14 py-10 md:py-[18vh] lg:py-[14vh] ${
+        className={`fixed inset-y-0 right-0 z-10 w-full md:w-[37vw] lg:w-[25.5vw] bg-white flex flex-col justify-between px-6 sm:px-10 lg:px-14 py-8 md:py-[18vh] lg:py-[14vh] ${
           isFramed
             ? menuOpen
               ? "visible pointer-events-auto"
@@ -226,7 +256,7 @@ export function SiteShell({
         <div className="hidden md:block h-4" aria-hidden="true" />
 
         {/* Airy Light Sans Navigation Links with calm, understated hover */}
-        <nav className="my-auto flex flex-col items-start gap-4 sm:gap-5 lg:gap-6">
+        <nav className="my-auto flex flex-col items-start gap-3.5 sm:gap-5 lg:gap-6">
           {navItems.map((item) => {
             const isActive =
               item.key === "inicio"
@@ -238,11 +268,11 @@ export function SiteShell({
                 key={item.key}
                 href={item.route}
                 prefetch={true}
-                onMouseEnter={() => preloadHeroImage(item.hero)}
-                onFocus={() => preloadHeroImage(item.hero)}
+                onMouseEnter={() => preloadHeroImage(item.hero, item.heroMobile)}
+                onFocus={() => preloadHeroImage(item.hero, item.heroMobile)}
                 onClick={() => handleNavClick(isActive)}
                 tabIndex={menuOpen ? 0 : -1}
-                className={`inline-block font-sans font-light text-[22px] sm:text-[25px] lg:text-[31px] leading-[1.2] tracking-[-0.01em] transition-[color,opacity,translate] duration-500 ease-out ${
+                className={`inline-block font-sans font-light text-[20px] sm:text-[25px] lg:text-[31px] leading-[1.2] tracking-[-0.01em] transition-[color,opacity,translate] duration-500 ease-out ${
                   isActive
                     ? "text-gold"
                     : "text-ink/85 hover:text-gold hover:translate-x-[3px]"
@@ -341,7 +371,7 @@ export function SiteShell({
         onClick={closeMenu}
         tabIndex={menuOpen ? 0 : -1}
         aria-label={pt ? "Fechar menu" : "Close menu"}
-        className={`fixed top-5 right-5 sm:top-7 sm:right-7 md:top-1/2 md:-translate-y-1/2 md:right-[37vw] lg:right-[25.5vw] md:translate-x-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white text-ink shadow-[0_10px_32px_rgba(14,34,53,0.18)] border border-black/5 flex items-center justify-center hover:scale-105 hover:text-gold transition-[scale,rotate,opacity] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] cursor-pointer ${
+        className={`fixed top-4 right-4 sm:top-7 sm:right-7 md:top-1/2 md:-translate-y-1/2 md:right-[37vw] lg:right-[25.5vw] md:translate-x-1/2 z-30 w-9 h-9 sm:w-12 sm:h-12 rounded-full bg-white text-ink shadow-[0_10px_32px_rgba(14,34,53,0.18)] border border-black/5 flex items-center justify-center hover:scale-105 hover:text-gold transition-[scale,rotate,opacity] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] cursor-pointer ${
           menuOpen
             ? "scale-100 rotate-0 opacity-100 delay-300 pointer-events-auto"
             : "scale-75 rotate-90 opacity-0 delay-0 pointer-events-none"

@@ -226,12 +226,12 @@ export default async function PrivacidadePage({
       />
 
       {/* Sticky Section Index + Structured Legal Clauses */}
-      <section id="conteudo" className="scroll-mt-20 py-14 sm:py-20 lg:py-28 bg-white">
+      <section id="conteudo" className="scroll-mt-20 py-10 sm:py-20 lg:py-28 bg-white">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-            <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6 sm:space-y-8">
-              <div className="bg-stone p-5 sm:p-7 lg:p-8 space-y-4 sm:space-y-5">
-                <p className="font-serif text-[20px] sm:text-[22px] text-ink">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-16 items-start">
+            <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-5 sm:space-y-8">
+              <div className="bg-stone p-4.5 sm:p-7 lg:p-8 space-y-3 sm:space-y-5">
+                <p className="font-serif text-[18px] sm:text-[22px] text-ink">
                   {pt ? "Índice" : "Contents"}
                 </p>
                 <nav
@@ -240,7 +240,7 @@ export default async function PrivacidadePage({
                       ? "Índice da Política de Privacidade"
                       : "Privacy Policy contents"
                   }
-                  className="flex flex-col space-y-2.5 text-[13px]"
+                  className="flex flex-col space-y-2 sm:space-y-2.5 text-[12.5px] sm:text-[13px]"
                 >
                   {sections.map((section) => (
                     <a
@@ -261,30 +261,30 @@ export default async function PrivacidadePage({
               </div>
             </aside>
 
-            <div className="lg:col-span-8 space-y-8 sm:space-y-10">
+            <div className="lg:col-span-8 space-y-6 sm:space-y-10">
               {sections.map((section, sectionIdx) => (
                 <div key={section.id}>
                   {sectionIdx > 0 && <DrawLine delay={0.03} />}
                   <FadeIn delay={0.04}>
                     <article
                       id={section.id}
-                      className={`scroll-mt-24 space-y-3.5 sm:space-y-4 ${
-                        sectionIdx > 0 ? "pt-8 sm:pt-10" : ""
+                      className={`scroll-mt-24 space-y-2.5 sm:space-y-4 ${
+                        sectionIdx > 0 ? "pt-6 sm:pt-10" : ""
                       }`}
                     >
-                      <h2 className="font-serif text-[22px] sm:text-[26px] lg:text-[32px] leading-tight text-ink">
+                      <h2 className="font-serif text-[20px] sm:text-[26px] lg:text-[32px] leading-tight text-ink">
                         {section.title}
                       </h2>
                       {section.paragraphs.map((paragraph, idx) => (
                         <p
                           key={idx}
-                          className="text-[14px] sm:text-[15px] text-body font-light leading-[1.75]"
+                          className="text-[13.5px] sm:text-[15px] text-body font-light leading-[1.7] sm:leading-[1.75]"
                         >
                           {paragraph}
                         </p>
                       ))}
                       {section.list && (
-                        <ul className="list-disc pl-5 space-y-2.5 text-[14px] text-body font-light leading-relaxed">
+                        <ul className="list-disc pl-5 space-y-2 sm:space-y-2.5 text-[13px] sm:text-[14px] text-body font-light leading-relaxed">
                           {section.list.map((item, idx) => (
                             <li key={idx}>{item}</li>
                           ))}
@@ -294,7 +294,7 @@ export default async function PrivacidadePage({
                         section.afterList.map((paragraph, idx) => (
                           <p
                             key={idx}
-                            className="text-[15px] text-body font-light leading-[1.75]"
+                            className="text-[13.5px] sm:text-[15px] text-body font-light leading-[1.7] sm:leading-[1.75]"
                           >
                             {paragraph}
                           </p>
@@ -304,7 +304,7 @@ export default async function PrivacidadePage({
                 </div>
               ))}
 
-              <aside className="p-6 sm:p-8 bg-stone border border-line text-[13px] text-muted font-light leading-relaxed space-y-3">
+              <aside className="p-5 sm:p-8 bg-stone border border-line text-[12.5px] sm:text-[13px] text-muted font-light leading-relaxed space-y-2.5 sm:space-y-3">
                 <p>
                   {pt
                     ? "Nota informativa: este documento tem caráter informativo e deve ser validado por aconselhamento jurídico antes da publicação final."

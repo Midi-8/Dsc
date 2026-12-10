@@ -67,7 +67,7 @@ export default async function QuemSomosPage({
   ];
 
   return (
-    <main className="bg-white space-y-6 sm:space-y-8">
+    <main className="bg-white space-y-4 sm:space-y-8">
       <PageIntro
         title="Domingos Silva & Cunha, Lda."
         subtitle={
@@ -76,6 +76,7 @@ export default async function QuemSomosPage({
             : "Family-owned since 2001 · Experience since 1993"
         }
         imageSrc="/images/hero/hero-quem-somos.webp"
+        mobileImageSrc="/images/hero/hero-quem-somos-mobile.webp"
         imageAlt={
           pt
             ? "Equipa de confeção têxtil na unidade fabril da DSC em Roriz, Santo Tirso"
@@ -84,10 +85,10 @@ export default async function QuemSomosPage({
       />
 
       {/* Section 1: Centered Editorial Monograph + 2-Column Magazine Prose */}
-      <section id="conteudo" className="scroll-mt-20 py-14 sm:py-20 lg:py-28 bg-white">
+      <section id="conteudo" className="scroll-mt-20 py-10 sm:py-20 lg:py-28 bg-white">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-14 lg:mb-20">
-            <h2 className="font-serif text-[28px] sm:text-[40px] md:text-[46px] lg:text-[56px] leading-[1.08] text-ink">
+          <div className="max-w-4xl mx-auto text-center mb-6 sm:mb-14 lg:mb-20">
+            <h2 className="font-serif text-[23px] sm:text-[40px] md:text-[46px] lg:text-[56px] leading-[1.1] sm:leading-[1.08] text-ink">
               <MaskedLine>
                 {pt
                   ? "Continuidade familiar e especialização têxtil."
@@ -98,7 +99,7 @@ export default async function QuemSomosPage({
 
           <FadeIn
             delay={0.08}
-            className="max-w-5xl mx-auto md:columns-2 md:gap-10 lg:gap-16 space-y-4 sm:space-y-5 text-[14px] sm:text-[15px] text-body font-light leading-[1.78]"
+            className="max-w-5xl mx-auto md:columns-2 md:gap-10 lg:gap-16 space-y-3.5 sm:space-y-5 text-[13.5px] sm:text-[15px] text-body font-light leading-[1.72] sm:leading-[1.78]"
           >
             {pt ? (
               <>
@@ -163,21 +164,21 @@ export default async function QuemSomosPage({
       </section>
 
       {/* Section 2: Horizontal Timeline + Scroll-Expanding Full-Bleed Visual */}
-      <section className="pt-14 sm:pt-20 lg:pt-28 pb-8 sm:pb-12 lg:pb-16 bg-stone space-y-12 sm:space-y-16 lg:space-y-20">
+      <section className="pt-10 sm:pt-20 lg:pt-28 pb-6 sm:pb-12 lg:pb-16 bg-stone space-y-8 sm:space-y-16 lg:space-y-20">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10 lg:gap-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-10 lg:gap-14">
             {milestones.map((item, idx) => (
               <FadeIn
                 key={item.year}
                 delay={idx * 0.06}
-                className="space-y-3 sm:space-y-4"
+                className="space-y-2.5 sm:space-y-4"
               >
-                <p className="font-serif text-[34px] sm:text-[42px] lg:text-[54px] text-ink leading-none tabular-nums">
+                <p className="font-serif text-[26px] sm:text-[42px] lg:text-[54px] text-ink leading-none tabular-nums">
                   {item.year}
                 </p>
                 <DrawLine delay={idx * 0.06} />
-                <div className="pt-1 space-y-1.5 sm:space-y-2">
-                  <p className="font-serif text-[19px] sm:text-[21px] text-ink">
+                <div className="pt-0.5 sm:pt-1 space-y-1 sm:space-y-2">
+                  <p className="font-serif text-[17px] sm:text-[21px] text-ink">
                     {item.title}
                   </p>
                   <p className="text-[13px] sm:text-[14px] text-body font-light leading-relaxed">
@@ -189,7 +190,7 @@ export default async function QuemSomosPage({
           </div>
         </div>
 
-        <ScrollExpandImage className="h-[34svh] sm:h-[46svh] lg:h-[62svh] min-h-[230px] sm:min-h-[320px] max-h-[640px] bg-ink">
+        <ScrollExpandImage className="h-[28svh] sm:h-[46svh] lg:h-[62svh] min-h-[200px] sm:min-h-[320px] max-h-[640px] bg-ink">
           <Image
             src="/images/factory/quem-somos-equipa.webp"
             alt={
@@ -208,15 +209,15 @@ export default async function QuemSomosPage({
       </section>
 
       {/* Section 3: Sticky Left Quality Policy + 6 ISO 9001 Principles */}
-      <section id="qualidade" className="scroll-mt-20 py-14 sm:py-20 lg:py-28 bg-white">
+      <section id="qualidade" className="scroll-mt-20 py-10 sm:py-20 lg:py-28 bg-white">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-5 lg:sticky lg:top-24">
-              <h2 className="font-serif text-[28px] sm:text-[36px] lg:text-[44px] leading-[1.08] text-ink mb-4 sm:mb-5">
+              <h2 className="font-serif text-[23px] sm:text-[36px] lg:text-[44px] leading-[1.1] sm:leading-[1.08] text-ink mb-3 sm:mb-5">
                 <MaskedLine>{t.qualityPolicy.title}</MaskedLine>
               </h2>
               <FadeIn delay={0.08}>
-                <p className="text-[14px] sm:text-[15px] text-body font-light leading-relaxed mb-6 sm:mb-8">
+                <p className="text-[13.5px] sm:text-[15px] text-body font-light leading-relaxed mb-5 sm:mb-8">
                   {t.qualityPolicy.intro}
                 </p>
                 <EditorialLink
@@ -231,8 +232,8 @@ export default async function QuemSomosPage({
                 <li key={idx}>
                   <DrawLine delay={idx * 0.04} />
                   <FadeIn delay={idx * 0.04}>
-                    <div className="py-5 sm:py-6">
-                      <p className="text-[14px] sm:text-[15px] text-body font-light leading-relaxed">
+                    <div className="py-4 sm:py-6">
+                      <p className="text-[13.5px] sm:text-[15px] text-body font-light leading-relaxed">
                         {item}
                       </p>
                     </div>

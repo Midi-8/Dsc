@@ -20,13 +20,13 @@ export function SiteHeader({
 
   return (
     <div className="absolute inset-x-0 top-0 z-30 pointer-events-none">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 pt-4 sm:pt-6 lg:pt-8 flex items-center justify-between gap-4">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 pt-3.5 sm:pt-6 lg:pt-8 flex items-center justify-between gap-4">
         {/* Proportional Brand Logo - static, clickable, hero only */}
         <Link
           href={`/${locale}`}
           prefetch={true}
           aria-label="DSC Confecções - Início"
-          className="pointer-events-auto relative flex items-center shrink-0 h-[62px] sm:h-[86px] md:h-[98px] lg:h-[128px]"
+          className="pointer-events-auto relative flex items-center shrink-0 h-[50px] sm:h-[86px] md:h-[98px] lg:h-[128px]"
         >
           <Image
             src="/images/brand/dsc-confeccoes-logo-light.webp"
@@ -63,10 +63,10 @@ export function SiteHeader({
             }}
             aria-label={pt ? "Abrir menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="btn-dsc-orange w-10 h-10 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center cursor-pointer bg-[#091522]/90 text-white border border-white/15 backdrop-blur-sm"
+            className="btn-dsc-orange w-9 h-9 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-full flex items-center justify-center cursor-pointer bg-[#091522]/90 text-white border border-white/15 backdrop-blur-sm"
           >
             <span
-              className="flex flex-col justify-center gap-[4px] sm:gap-[4.5px] w-[16px] sm:w-[18px]"
+              className="flex flex-col justify-center gap-[3.5px] sm:gap-[4.5px] w-[15px] sm:w-[18px]"
               aria-hidden="true"
             >
               <span className="block h-[1.5px] w-full rounded-full bg-current" />

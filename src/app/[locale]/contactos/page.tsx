@@ -42,6 +42,7 @@ export default async function ContactosPage({
           pt ? "Alinhados com a missão da DSC" : "Aligned with DSC's mission"
         }
         imageSrc="/images/hero/hero-contactos.webp"
+        mobileImageSrc="/images/hero/hero-contactos-mobile.webp"
         imageAlt={
           pt
             ? "Fachada da unidade fabril da Domingos Silva & Cunha, Lda. em Roriz, Santo Tirso"
@@ -51,7 +52,7 @@ export default async function ContactosPage({
       />
 
       {/* LASA Contacts Section 2: WHERE TO FIND US + LET'S TALK Minimal Form */}
-      <section id="conteudo" className="scroll-mt-20 py-14 sm:py-20 lg:py-28 bg-white">
+      <section id="conteudo" className="scroll-mt-20 py-10 sm:py-20 lg:py-28 bg-white">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14">
           <Suspense
             fallback={
@@ -68,7 +69,7 @@ export default async function ContactosPage({
       {/* LASA Contacts Section 3: Full-Width Edge-to-Edge Interactive Map (Consent-Gated Facade) */}
       <section
         aria-label={pt ? "Mapa de localização DSC" : "DSC location map"}
-        className="w-full h-[340px] sm:h-[440px] lg:h-[540px] bg-stone border-t border-line"
+        className="w-full h-[280px] sm:h-[440px] lg:h-[540px] bg-stone border-t border-line"
       >
         <GoogleMapFacade locale={locale} />
       </section>
