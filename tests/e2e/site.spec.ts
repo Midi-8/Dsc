@@ -390,6 +390,16 @@ test.describe("Bloco B: SEO, Accessibility Focus Trap, Legal Footer & Resilience
       page.locator('a[href="/docs/ficha-internacionalizacao-012955.pdf"]')
     ).toHaveCount(1);
     await expect(page.locator("[data-expected-logo]")).toHaveCount(4);
+    const fundImgs = page.locator("[data-expected-logo] img");
+    await expect(fundImgs).toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
+      await fundImgs.nth(i).scrollIntoViewIfNeeded();
+      await expect
+        .poll(() =>
+          fundImgs.nth(i).evaluate((el: HTMLImageElement) => el.naturalWidth)
+        )
+        .toBeGreaterThan(0);
+    }
 
     expect(failedAssets).toEqual([]);
   });
