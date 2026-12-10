@@ -78,16 +78,14 @@ test.describe("Navigation, i18n PT/EN, and Curtain Drawer", () => {
   });
 });
 
-test.describe("GDPR Cookie Consent & Google Maps Facade", () => {
-  test("blocks Google Maps & analytics before consent, supports reject & customize, and loads map on 1-click consent", async ({
+test.describe("GDPR Cookie Consent & Always-Visible Satellite Map", () => {
+  test("blocks analytics before consent, persists preferences, and renders localized Google Maps iframe", async ({
     page,
   }) => {
     const blockedRequests: string[] = [];
     page.on("request", (req) => {
       const url = req.url();
       if (
-        url.includes("google.com/maps") ||
-        url.includes("maps.google.com") ||
         url.includes("/_vercel/insights") ||
         url.includes("/_vercel/speed-insights")
       ) {
@@ -105,39 +103,27 @@ test.describe("GDPR Cookie Consent & Google Maps Facade", () => {
     await expect(rejectBtn).toBeVisible();
     await expect(acceptBtn).toBeVisible();
 
-    // Map iframe must NOT be mounted before consent
-    await expect(page.locator('iframe[src*="google.com/maps"]')).toHaveCount(
-      0
-    );
+    // Analytics must NOT be loaded before consent
     expect(blockedRequests).toEqual([]);
 
-    // Reject all cookies
+    // PT satellite map iframe is always visible
+    const ptIframe = page.locator('iframe[src*="google.com/maps"]');
+    await expect(ptIframe).toHaveCount(1);
+    await expect(ptIframe).toHaveAttribute("src", /hl=pt-PT/);
+
+    // Reject optional cookies
     await rejectBtn.click();
     await expect(dialog).toBeHidden();
-    await expect(page.locator('iframe[src*="google.com/maps"]')).toHaveCount(
-      0
-    );
 
     // Reload preserves choice (banner stays hidden)
     await page.reload();
     await expect(dialog).toBeHidden();
-    await expect(page.locator('iframe[src*="google.com/maps"]')).toHaveCount(
-      0
-    );
 
     // Footer "Gerir cookies" reopens preferences, Esc closes it
     await page.locator("footer").getByRole("button", { name: "Gerir cookies" }).click();
     await expect(dialog).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
-
-    // 1-click Map Facade grants third-party consent and mounts PT map iframe
-    await page
-      .getByRole("button", { name: "Aceitar e carregar mapa" })
-      .click();
-    const ptIframe = page.locator('iframe[src*="google.com/maps"]');
-    await expect(ptIframe).toHaveCount(1);
-    await expect(ptIframe).toHaveAttribute("src", /hl=pt-PT/);
 
     // English contacts page loads EN map
     await page.goto("/en/contactos");
