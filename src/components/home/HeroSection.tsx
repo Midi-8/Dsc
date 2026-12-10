@@ -40,7 +40,7 @@ export function HeroSection({ locale }: { locale: Locale }) {
               }
               fill
               priority
-              quality={100}
+              quality={95}
               sizes="100vw"
               className="object-cover object-center"
             />

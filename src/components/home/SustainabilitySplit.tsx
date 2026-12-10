@@ -22,7 +22,7 @@ export function SustainabilitySplit({ locale }: { locale: Locale }) {
     <section className="bg-white">
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Left 50%: Curtain reveal + discreet scroll parallax */}
-        <ImageReveal className="min-h-[300px] sm:min-h-[420px] md:min-h-[480px] lg:min-h-[680px] bg-beige-deep order-2 lg:order-1">
+        <ImageReveal className="min-h-[300px] sm:min-h-[420px] md:min-h-[480px] lg:min-h-[680px] bg-stone order-2 lg:order-1">
           <Image
             src="/images/factory/home-unidade-fabril.webp"
             alt={
@@ -31,7 +31,7 @@ export function SustainabilitySplit({ locale }: { locale: Locale }) {
                 : "Confection line and specialized team at the DSC factory in Roriz, Santo Tirso"
             }
             fill
-            quality={100}
+            quality={95}
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-center"
           />

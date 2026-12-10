@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ManageCookiesButton } from "@/components/legal/ManageCookiesButton";
@@ -31,7 +30,7 @@ interface CookieRow {
   category: string;
 }
 
-async function CookiesContent({
+export default async function CookiesPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -277,17 +276,5 @@ async function CookiesContent({
         </div>
       </section>
     </main>
-  );
-}
-
-export default function CookiesPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  return (
-    <Suspense fallback={<main className="min-h-screen bg-white" />}>
-      <CookiesContent params={params} />
-    </Suspense>
   );
 }

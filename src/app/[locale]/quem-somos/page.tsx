@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { DICTIONARY } from "@/i18n/dictionary";
@@ -30,7 +29,7 @@ export async function generateMetadata({
   };
 }
 
-async function QuemSomosContent({
+export default async function QuemSomosPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -198,7 +197,7 @@ async function QuemSomosContent({
                 : "DSC textile confection team at work at the Roriz factory"
             }
             fill
-            quality={100}
+            quality={95}
             sizes="100vw"
             className="object-cover object-[center_42%]"
           />
@@ -243,17 +242,5 @@ async function QuemSomosContent({
         </div>
       </section>
     </main>
-  );
-}
-
-export default function QuemSomosPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  return (
-    <Suspense fallback={<main className="min-h-screen bg-white" />}>
-      <QuemSomosContent params={params} />
-    </Suspense>
   );
 }

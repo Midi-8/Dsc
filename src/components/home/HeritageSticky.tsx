@@ -71,7 +71,7 @@ export function HeritageSticky({ locale }: { locale: Locale }) {
                 : "Terry cloth cutting at the DSC factory in Roriz, Santo Tirso"
             }
             fill
-            quality={100}
+            quality={95}
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-[65%_center]"
           />

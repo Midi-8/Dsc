@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -24,7 +23,7 @@ export async function generateMetadata({
   };
 }
 
-async function HomeContent({
+export default async function HomePage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -39,17 +38,5 @@ async function HomeContent({
       <SustainabilitySplit locale={locale} />
       <SustainabilityAndContact locale={locale} />
     </main>
-  );
-}
-
-export default function HomePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  return (
-    <Suspense fallback={<main className="min-h-screen bg-cream" />}>
-      <HomeContent params={params} />
-    </Suspense>
   );
 }

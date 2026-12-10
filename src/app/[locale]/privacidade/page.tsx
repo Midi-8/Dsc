@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { COMPANY, COMPANY_LEGAL } from "@/data/company";
@@ -22,7 +21,7 @@ export async function generateMetadata({
   };
 }
 
-async function PrivacidadeContent({
+export default async function PrivacidadePage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -325,17 +324,5 @@ async function PrivacidadeContent({
         </div>
       </section>
     </main>
-  );
-}
-
-export default function PrivacidadePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  return (
-    <Suspense fallback={<main className="min-h-screen bg-white" />}>
-      <PrivacidadeContent params={params} />
-    </Suspense>
   );
 }

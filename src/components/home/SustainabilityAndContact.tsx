@@ -43,7 +43,7 @@ export function SustainabilityAndContact({ locale }: { locale: Locale }) {
                   : "Detail of terry textiles and finishes manufactured at DSC in Roriz, Santo Tirso"
               }
               fill
-              quality={100}
+              quality={95}
               sizes="100vw"
               className="object-cover object-center"
             />

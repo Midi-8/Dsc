@@ -155,10 +155,10 @@ const nextConfig: NextConfig = {
   // per-request CSP nonces in `src/proxy.ts` require dynamic server rendering so every
   // HTML document and framework bootstrap `<script>` receives the fresh request nonce.
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
     qualities: [75, 82, 92, 95, 100],
     minimumCacheTTL: 31536000,
-    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2560, 3840],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2400],
   },
   turbopack: {
     rules: {

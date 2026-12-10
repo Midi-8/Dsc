@@ -21,7 +21,7 @@ export async function generateMetadata({
   };
 }
 
-async function ContactosContent({
+export default async function ContactosPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -73,17 +73,5 @@ async function ContactosContent({
         <GoogleMapFacade locale={locale} />
       </section>
     </main>
-  );
-}
-
-export default function ContactosPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  return (
-    <Suspense fallback={<main className="min-h-screen bg-white" />}>
-      <ContactosContent params={params} />
-    </Suspense>
   );
 }

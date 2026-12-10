@@ -108,19 +108,17 @@ export function ImageReveal({
     >
       <m.div
         initial={{
-          clipPath: "inset(10% 0% 0% 0%)",
-          scale: 1.09,
-          opacity: 0.82,
-          filter: "blur(4px)",
+          clipPath: "inset(8% 0% 0% 0%)",
+          scale: 1.06,
+          opacity: 0.88,
         }}
         whileInView={{
           clipPath: "inset(0% 0% 0% 0%)",
           scale: 1,
           opacity: 1,
-          filter: "blur(0px)",
         }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 1.05, ease: LUXURY_EASE }}
+        transition={{ duration: 0.85, ease: LUXURY_EASE }}
         className="absolute inset-0 will-change-transform"
       >
         {parallax ? (

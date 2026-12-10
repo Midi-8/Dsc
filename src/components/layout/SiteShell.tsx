@@ -92,6 +92,12 @@ export function SiteShell({
   }
 
   useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [pathname]);
+
+  useEffect(() => {
     if (!closingFrame) return;
     const timer = window.setTimeout(() => {
       setClosingFrame(false);
@@ -159,6 +165,7 @@ export function SiteShell({
               <Link
                 key={item.key}
                 href={item.route}
+                prefetch={true}
                 onClick={() => handleNavClick(isActive)}
                 tabIndex={menuOpen ? 0 : -1}
                 className={`inline-block font-sans font-light text-[22px] sm:text-[25px] lg:text-[31px] leading-[1.2] tracking-[-0.01em] transition-[color,opacity,translate] duration-500 ease-out ${

@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Award, ShieldCheck, Sun, Zap } from "lucide-react";
@@ -27,7 +26,7 @@ export async function generateMetadata({
   };
 }
 
-async function QualidadeProjetosContent({
+export default async function QualidadeProjetosPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -160,7 +159,7 @@ async function QualidadeProjetosContent({
                         : "Finished and labeled terry towel batches under ISO 9001 control at DSC"
                     }
                     fill
-                    quality={100}
+                    quality={95}
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-center"
                   />
@@ -284,17 +283,5 @@ async function QualidadeProjetosContent({
         </div>
       </section>
     </main>
-  );
-}
-
-export default function QualidadeProjetosPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  return (
-    <Suspense fallback={<main className="min-h-screen bg-white" />}>
-      <QualidadeProjetosContent params={params} />
-    </Suspense>
   );
 }

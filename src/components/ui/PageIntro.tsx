@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Image from "next/image";
 import { m, useScroll, useTransform } from "framer-motion";
 import { LUXURY_EASE } from "@/components/ui/Reveal";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 
 export function PageIntro({
   title,
@@ -42,22 +41,15 @@ export function PageIntro({
       >
         <div className="absolute -inset-[2%] transition-[translate,scale] duration-[1050ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-data-[menu-open=true]/shell:-translate-x-[2%] group-data-[menu-open=true]/shell:scale-[1.05]">
           <div className="absolute inset-0 animate-hero-breathe">
-            {imageSrc ? (
+            {imageSrc && (
               <Image
                 src={imageSrc}
                 alt={imageAlt}
                 fill
                 priority
-                quality={100}
+                quality={95}
                 sizes="100vw"
                 className="object-cover object-center"
-              />
-            ) : (
-              <ImagePlaceholder
-                tone="dark"
-                label={imageAlt}
-                hint="1920×1080"
-                className="items-start pt-44"
               />
             )}
           </div>

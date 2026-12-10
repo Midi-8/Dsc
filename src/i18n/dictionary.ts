@@ -8,90 +8,48 @@ export const DICTIONARY = {
       contact: "Contactos",
       cta: "Fale Connosco",
     },
-    hero: {
-      location: "Roriz, Santo Tirso - Portugal",
-      title: "Atoalhados e confeção têxtil, feitos em Portugal.",
-      captionLeft: "Domingos Silva & Cunha, Lda.",
-      captionRight: "Experiência desde 1993 · ISO 9001",
-    },
     heritage: {
-      eyebrow: "Quem Somos",
-      title: "Mais de trinta anos dedicados à confeção de atoalhados.",
       lead: "A Domingos Silva & Cunha, Lda. (DSC) é uma empresa familiar constituída em 2001 por iniciativa de Domingos Magalhães da Silva, dando continuidade a uma experiência iniciada em 1993 em Roriz, Santo Tirso.",
       cta: "Saber mais",
     },
     servicesSection: {
-      eyebrow: "Serviços",
-      title: "Confeção integrada na cadeia de valor dos nossos clientes.",
-      lead: "Além da gama própria, prestamos serviços especializados de confeção dos artigos dos nossos clientes - com rigor, resposta ágil e acompanhamento direto.",
-      cta: "Serviços",
       items: [
         {
           num: "01",
           title: "Confeção de artigos de clientes",
-          summary:
-            "Corte, costura e acabamento executados segundo as fichas técnicas de cada cliente.",
           detail:
             "Integramo-nos diretamente na operação produtiva de marcas e produtores têxteis, assegurando regularidade dimensional, bainhas limpas e cumprimento rigoroso de prazos.",
         },
         {
           num: "02",
           title: "Gama própria & Marca própria",
-          summary:
-            "Desenvolvimento de atoalhados adaptados a retalho, hotelaria e coleções exclusivas.",
           detail:
             "Personalização de medidas, etiquetagem, bordados e apresentações de expedição, mantendo consistência de toque e durabilidade em todas as encomendas.",
         },
         {
           num: "03",
           title: "Controlo sob ISO 9001",
-          summary:
-            "Conformidade técnica, legal e regulamentar assegurada em todo o processo.",
           detail:
             "Cada etapa é acompanhada segundo o nosso Sistema de Gestão da Qualidade, sustentado pela formação contínua dos colaboradores e atualização tecnológica.",
         },
         {
           num: "04",
           title: "Proximidade & Exportação",
-          summary:
-            "Resposta pronta para o mercado nacional e internacional a partir do Norte de Portugal.",
           detail:
             "Localizados em Roriz, Santo Tirso - no eixo logístico do Porto - garantimos comunicação direta, flexibilidade e expedição eficiente para a Europa e além-fronteiras.",
         },
       ],
     },
     sustainabilitySection: {
-      eyebrow: "Certificações & Projetos",
-      title: "Energia solar, mobilidade elétrica e transparência europeia.",
-      lead: "A modernização da DSC assenta em projetos concretos cofinanciados - da transição energética à certificação ISO 9001 e internacionalização.",
       cta: "Certificações",
-      metrics: [
-        {
-          figure: "168.253 €",
-          label: "Projeto de Descarbonização",
-          desc: "Instalação de UPAC para produção e armazenamento de energia solar e substituição de empilhadores fósseis.",
-        },
-        {
-          figure: "ISO 9001",
-          label: "Projeto n.º 1447 · Qualificação",
-          desc: "Qualificação dos processos internos e certificação da qualidade (86.201,09 € elegíveis · apoio UE 38.790,49 €).",
-        },
-        {
-          figure: "FEDER",
-          label: "Internacionalização",
-          desc: "Promoção e exportação do produto nacional (NORTE-02-0752-FEDER-012955 · 166.125,61 € · apoio 74.756,52 €).",
-        },
-      ],
     },
     contactBand: {
-      eyebrow: "Contacto Direto",
       title: "Vamos falar.",
       lead: "Estamos disponíveis para responder ao seu pedido.",
-      primaryCta: "Enviar mensagem",
     },
     qualityPolicy: {
-      eyebrow: "Política da Qualidade · ISO 9001",
-      title: "A qualidade dos nossos serviços é uma garantia da nossa competitividade.",
+      title:
+        "A qualidade dos nossos serviços é uma garantia da nossa competitividade.",
       intro:
         "A implementação e melhoria contínua do nosso Sistema de Gestão da Qualidade permite identificar e avaliar permanentemente os fatores de dinamização e sucesso da Domingos Silva & Cunha.",
       principles: [
@@ -107,14 +65,7 @@ export const DICTIONARY = {
       tagline:
         "Fabricação, comercialização e serviços de confeção de atoalhados em Portugal.",
       navTitle: "Navegação",
-      instTitle: "Institucional",
       contactTitle: "Contactos",
-      qualityLink: "Política da Qualidade (ISO 9001)",
-      decarbLink: "Projeto de Descarbonização",
-      qualLink: "Projeto de Qualificação",
-      interLink: "Projeto de Internacionalização",
-      privacy: "Privacidade",
-      cookies: "Cookies",
       manageCookies: "Gerir cookies",
       rights: "Todos os direitos reservados.",
     },
@@ -150,25 +101,9 @@ export const DICTIONARY = {
       },
     },
     mapFacade: {
-      eyebrow: "Localização · Google Maps",
-      description:
-        "O mapa interativo é um serviço externo da Google que pode definir cookies de terceiros. Consulte a nossa",
-      policyLink: "Política de Cookies",
-      acceptButton: "Aceitar e carregar mapa",
-      externalLink: "Abrir no Google Maps",
       iframeTitle: "Localização DSC Têxteis - Roriz, Santo Tirso",
     },
     contactForm: {
-      heading: "Enviar mensagem",
-      phoneLabel: "Telefone: ",
-      emailLabel: "Email: ",
-      fields: {
-        nome: "Nome *",
-        telefone: "Telefone (opcional)",
-        email: "Endereço de Email *",
-        assunto: "Assunto (opcional)",
-        mensagem: "Mensagem *",
-      },
       consentPrefix:
         "Ao submeter os dados do formulário, autoriza a Domingos Silva & Cunha, Lda. a utilizar a informação fornecida para responder ao seu pedido, nos termos da ",
       consentLink: "Política de Privacidade",
@@ -219,90 +154,48 @@ export const DICTIONARY = {
       contact: "Contacts",
       cta: "Talk With Us",
     },
-    hero: {
-      location: "Roriz, Santo Tirso - Portugal",
-      title: "Terry textiles and tailored manufacturing, made in Portugal.",
-      captionLeft: "Domingos Silva & Cunha, Lda.",
-      captionRight: "Craftsmanship since 1993 · ISO 9001",
-    },
     heritage: {
-      eyebrow: "About Us",
-      title: "Over thirty years dedicated to terry textile manufacturing.",
       lead: "Domingos Silva & Cunha, Lda. (DSC) is a family-owned company founded in 2001 by Domingos Magalhães da Silva, building upon textile craftsmanship dating back to 1993 in Roriz, Santo Tirso.",
       cta: "Learn more",
     },
     servicesSection: {
-      eyebrow: "Services",
-      title: "Tailoring integrated directly into our clients' value chain.",
-      lead: "Alongside our own range, we provide specialized manufacturing and confection services for partner brands - combining precision, agility, and direct communication.",
-      cta: "Services",
       items: [
         {
           num: "01",
           title: "Client garment & terry confection",
-          summary:
-            "Cutting, sewing, and finishing executed to each client's exact technical sheet.",
           detail:
             "We integrate seamlessly into the production flow of textile brands and mills, ensuring dimensional accuracy, crisp hems, and reliable lead times.",
         },
         {
           num: "02",
           title: "Own range & Private Label",
-          summary:
-            "Home and hospitality terry products tailored for retail and exclusive collections.",
           detail:
             "Custom sizing, woven labels, embroidery, and retail-ready packaging with consistent hand feel across every batch.",
         },
         {
           num: "03",
           title: "ISO 9001 quality assurance",
-          summary:
-            "Technical, legal, and regulatory compliance verified throughout production.",
           detail:
             "Every stage operates under our certified Quality Management System, backed by continuous workforce training and modern equipment.",
         },
         {
           num: "04",
           title: "Proximity & European export",
-          summary:
-            "Responsive partner in northern Portugal serving domestic and international markets.",
           detail:
             "Located in Roriz, Santo Tirso near Porto's logistics hub, enabling close collaboration and efficient international shipping.",
         },
       ],
     },
     sustainabilitySection: {
-      eyebrow: "Certifications & Projects",
-      title: "Solar power, electric logistics, and EU-backed transparency.",
-      lead: "DSC's modernization rests on measurable investments - spanning solar self-consumption, ISO 9001 process qualification, and international expansion.",
       cta: "Certifications",
-      metrics: [
-        {
-          figure: "€168,253",
-          label: "Decarbonization Project",
-          desc: "Installation of solar UPAC with energy storage and replacement of fossil-fuel forklifts with electric equipment.",
-        },
-        {
-          figure: "ISO 9001",
-          label: "Project No. 1447 · Qualification",
-          desc: "Internal process qualification and ISO 9001 certification (€86,201.09 eligible · €38,790.49 EU grant).",
-        },
-        {
-          figure: "FEDER",
-          label: "Internationalization",
-          desc: "Export promotion and international market expansion (NORTE-02-0752-FEDER-012955 · €166,125.61 · €74,756.52 grant).",
-        },
-      ],
     },
     contactBand: {
-      eyebrow: "Direct Contact",
       title: "Let's talk.",
       lead: "We are available to assist with your inquiry.",
-      primaryCta: "Send a message",
     },
     qualityPolicy: {
-      eyebrow: "Quality Policy · ISO 9001",
-      title: "The quality of our services is the guarantee of our competitiveness.",
+      title:
+        "The quality of our services is the guarantee of our competitiveness.",
       intro:
         "The implementation and continuous improvement of our Quality Management System ensures permanent evaluation of the drivers of success at Domingos Silva & Cunha.",
       principles: [
@@ -318,14 +211,7 @@ export const DICTIONARY = {
       tagline:
         "Manufacturing, commercialization, and terry textile confection in Portugal.",
       navTitle: "Navigation",
-      instTitle: "Institutional",
       contactTitle: "Contacts",
-      qualityLink: "Quality Policy (ISO 9001)",
-      decarbLink: "Decarbonization Project",
-      qualLink: "Qualification Project",
-      interLink: "Internationalization Project",
-      privacy: "Privacy",
-      cookies: "Cookies",
       manageCookies: "Manage cookies",
       rights: "All rights reserved.",
     },
@@ -361,25 +247,9 @@ export const DICTIONARY = {
       },
     },
     mapFacade: {
-      eyebrow: "Location · Google Maps",
-      description:
-        "The interactive map is an external Google service that may set third-party cookies. See our",
-      policyLink: "Cookie Policy",
-      acceptButton: "Accept and load map",
-      externalLink: "Open in Google Maps",
       iframeTitle: "DSC Têxteis Location - Roriz, Santo Tirso",
     },
     contactForm: {
-      heading: "Send a message",
-      phoneLabel: "Phone: ",
-      emailLabel: "Email: ",
-      fields: {
-        nome: "Name *",
-        telefone: "Phone Number (optional)",
-        email: "Email Address *",
-        assunto: "Subject (optional)",
-        mensagem: "Message *",
-      },
       consentPrefix:
         "By submitting the form data, you consent to Domingos Silva & Cunha, Lda. using the information to respond to your inquiry, in accordance with our ",
       consentLink: "Privacy Policy",

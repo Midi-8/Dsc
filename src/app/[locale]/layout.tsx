@@ -1,4 +1,4 @@
-import { Suspense, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { AnalyticsGate } from "@/components/analytics/AnalyticsGate";
 import { ConsentProvider } from "@/components/legal/ConsentProvider";
@@ -32,7 +32,7 @@ const ORG_JSON_LD = {
   email: COMPANY.email,
 };
 
-async function LocaleShell({
+export default async function LocaleLayout({
   children,
   params,
 }: {
@@ -60,19 +60,5 @@ async function LocaleShell({
         <AnalyticsGate />
       </MotionProvider>
     </ConsentProvider>
-  );
-}
-
-export default function LocaleLayout({
-  children,
-  params,
-}: {
-  children: ReactNode;
-  params: Promise<{ locale: string }>;
-}) {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-cream" />}>
-      <LocaleShell params={params}>{children}</LocaleShell>
-    </Suspense>
   );
 }

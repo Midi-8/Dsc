@@ -24,6 +24,7 @@ export function SiteHeader({
         {/* Proportional Brand Logo - static, clickable, hero only */}
         <Link
           href={`/${locale}`}
+          prefetch={true}
           aria-label="DSC Confecções - Início"
           className="pointer-events-auto relative flex items-center shrink-0 h-[62px] sm:h-[86px] md:h-[98px] lg:h-[128px]"
         >
@@ -42,6 +43,7 @@ export function SiteHeader({
         <div className="pointer-events-auto flex items-center gap-2.5 sm:gap-3.5 lg:gap-4">
           <Link
             href={`/${locale}/contactos`}
+            prefetch={true}
             onClick={(e) => e.stopPropagation()}
             className="btn-dsc-orange group hidden sm:inline-flex items-center gap-2 lg:gap-2.5 px-4 py-2 lg:px-5 lg:py-2.5 rounded-full text-[12px] lg:text-[13px] font-medium tracking-[0.015em] shadow-sm bg-white text-ink"
           >

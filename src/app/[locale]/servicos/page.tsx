@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +23,7 @@ export async function generateMetadata({
   };
 }
 
-async function ServicosContent({
+export default async function ServicosPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -139,7 +138,7 @@ async function ServicosContent({
                       : "Finished terry textiles organized by order at the DSC facility"
                   }
                   fill
-                  quality={100}
+                  quality={95}
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover object-center"
                 />
@@ -175,17 +174,5 @@ async function ServicosContent({
         </div>
       </section>
     </main>
-  );
-}
-
-export default function ServicosPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  return (
-    <Suspense fallback={<main className="min-h-screen bg-white" />}>
-      <ServicosContent params={params} />
-    </Suspense>
   );
 }
