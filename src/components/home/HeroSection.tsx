@@ -4,7 +4,9 @@ import { useRef } from "react";
 import Image from "next/image";
 import { m, useScroll, useTransform } from "framer-motion";
 import type { Locale } from "@/i18n/locales";
-import { LUXURY_EASE } from "@/components/ui/Reveal";
+
+const HERO_BLUR_DATA_URL =
+  "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACwAQCdASoQAAkAAwBSJZwAAp1UHGwQAP75G2J4CIadMPoMYiFEvqDBJpWgFMVlrAeE3faW1fPRpgAA";
 
 export function HeroSection({ locale }: { locale: Locale }) {
   const pt = locale === "pt";
@@ -39,8 +41,10 @@ export function HeroSection({ locale }: { locale: Locale }) {
                   : "DSC terry towel pallet ready for dispatch in Roriz, Santo Tirso"
               }
               fill
-              priority
-              quality={95}
+              preload
+              placeholder="blur"
+              blurDataURL={HERO_BLUR_DATA_URL}
+              quality={82}
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -62,29 +66,17 @@ export function HeroSection({ locale }: { locale: Locale }) {
         className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 w-full will-change-transform"
       >
         <div className="max-w-3xl">
-          <div className="overflow-hidden">
-            <m.h1
-              initial={{ y: "100%", opacity: 0.15 }}
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 0.95, delay: 0.12, ease: LUXURY_EASE }}
-              className="font-serif text-white drop-shadow-[0_2px_18px_rgba(14,34,53,0.45)] text-[34px] sm:text-[50px] md:text-[60px] lg:text-[80px] leading-[1.06] sm:leading-[1.03]"
-            >
-              {pt
-                ? "Atoalhados feitos em Portugal."
-                : "Terry textiles made in Portugal."}
-            </m.h1>
-          </div>
+          <h1 className="font-serif text-white drop-shadow-[0_2px_18px_rgba(14,34,53,0.45)] text-[34px] sm:text-[50px] md:text-[60px] lg:text-[80px] leading-[1.06] sm:leading-[1.03]">
+            {pt
+              ? "Atoalhados feitos em Portugal."
+              : "Terry textiles made in Portugal."}
+          </h1>
 
-          <m.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.28, ease: LUXURY_EASE }}
-            className="font-sans font-light text-white/90 drop-shadow-[0_1px_12px_rgba(14,34,53,0.45)] text-[15px] sm:text-[18px] lg:text-[22px] mt-3.5 sm:mt-5 tracking-[0.01em]"
-          >
+          <p className="font-sans font-light text-white/90 drop-shadow-[0_1px_12px_rgba(14,34,53,0.45)] text-[15px] sm:text-[18px] lg:text-[22px] mt-3.5 sm:mt-5 tracking-[0.01em]">
             {pt
               ? "Confeção têxtil desde 1993."
               : "Textile manufacturing since 1993."}
-          </m.p>
+          </p>
         </div>
       </m.div>
     </section>

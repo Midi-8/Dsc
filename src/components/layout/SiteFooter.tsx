@@ -28,12 +28,18 @@ export function SiteFooter({ locale }: { locale: Locale }) {
           {/* Col 1: Brand Identity */}
           <div className="lg:col-span-4 space-y-4 sm:space-y-5">
             <div className="space-y-2.5 sm:space-y-3">
-              <Link href={`/${locale}`} className="inline-block">
+              <Link
+                href={`/${locale}`}
+                aria-label={pt ? "DSC Confecções — Início" : "DSC Confecções — Home"}
+                className="inline-block"
+              >
                 <Image
                   src="/images/brand/dsc-confeccoes-logo-dark.webp"
                   alt="DSC Confecções"
                   width={150}
                   height={141}
+                  sizes="150px"
+                  loading="lazy"
                   className="h-11 sm:h-13 lg:h-14 w-auto object-contain"
                 />
               </Link>

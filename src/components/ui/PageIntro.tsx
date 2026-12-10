@@ -3,19 +3,35 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { m, useScroll, useTransform } from "framer-motion";
-import { LUXURY_EASE } from "@/components/ui/Reveal";
+
+const HERO_BLUR_MAP: Record<string, string> = {
+  "/images/hero/hero-quem-somos.webp":
+    "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADwAQCdASoQAAkAAwBSJYwBTAAtarNL8/AA/t22G7nCokwwO9tw13LVfbXbHInNyXHVpRk11nxSvNPUxaz1gr/2kSUy+gVZ8KpoFzlN/BFJKcxnQAA=",
+  "/images/hero/hero-servicos-linhas.webp":
+    "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoQAAkAAwBSJZwAAueGz+X8YAD+8YIMvPlx6VPRdJgrgQ0BW/4sGTuAmyO3nP/JxIkZdRGdczukTsVy2GGFWg3lptzA3/7XqgREgQAA",
+  "/images/hero/hero-certificacoes.webp":
+    "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADQAQCdASoQAAkAAwBSJZwAAud+jCI64AD++U6rpb0oSR445S2YmpZYzg8VoJCEPkabnTzisbWaQlVJR8GtCPD3x0CAAA==",
+  "/images/hero/hero-contactos.webp":
+    "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkAAwBSJZwCdAEO7EwIgAD+sj8A2Fl1SPCQCUViqL36yOi4QXsxXJAudL5Ocevus3Q2AzRIwK2dDp0h5xz4QAA=",
+  "/images/hero/hero-privacidade.webp":
+    "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAkAAwBSJaQAAxUuWgSr8AD+7y4qgbK6TJ7TBIkvJ0Qf7UN1SugM4MymoAAA",
+  "/images/hero/hero-cookies-producao.webp":
+    "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAACwAQCdASoQAAkAAwBSJbACdACTbu3AAP4f7P4ic7kurLcE5Ndlvnjpis2Bz1kvWLcgKnOs4aMJxbEkb6KLZMpEqRsLTxNjvJi7rS6S0BJfydAAAAA=",
+};
 
 export function PageIntro({
   title,
   subtitle,
   imageAlt = "DSC Têxteis - Roriz, Santo Tirso",
   imageSrc,
+  blurDataURL,
   topScrim = false,
 }: {
   title: string;
   subtitle: string;
   imageAlt?: string;
   imageSrc?: string;
+  blurDataURL?: string;
   topScrim?: boolean;
 }) {
   const ref = useRef<HTMLElement | null>(null);
@@ -28,6 +44,8 @@ export function PageIntro({
   const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0]);
+  const resolvedBlur =
+    blurDataURL ?? (imageSrc ? HERO_BLUR_MAP[imageSrc] : undefined);
 
   return (
     <section
@@ -46,8 +64,10 @@ export function PageIntro({
                 src={imageSrc}
                 alt={imageAlt}
                 fill
-                priority
-                quality={95}
+                preload
+                placeholder={resolvedBlur ? "blur" : "empty"}
+                blurDataURL={resolvedBlur}
+                quality={82}
                 sizes="100vw"
                 className="object-cover object-center"
               />
@@ -70,25 +90,13 @@ export function PageIntro({
         className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-14 w-full will-change-transform"
       >
         <div className="max-w-3xl">
-          <div className="overflow-hidden">
-            <m.h1
-              initial={{ y: "100%", opacity: 0.15 }}
-              animate={{ y: "0%", opacity: 1 }}
-              transition={{ duration: 0.95, delay: 0.12, ease: LUXURY_EASE }}
-              className="font-serif text-white drop-shadow-[0_2px_18px_rgba(14,34,53,0.45)] text-[34px] sm:text-[50px] md:text-[60px] lg:text-[80px] leading-[1.06] sm:leading-[1.03]"
-            >
-              {title}
-            </m.h1>
-          </div>
+          <h1 className="font-serif text-white drop-shadow-[0_2px_18px_rgba(14,34,53,0.45)] text-[34px] sm:text-[50px] md:text-[60px] lg:text-[80px] leading-[1.06] sm:leading-[1.03]">
+            {title}
+          </h1>
 
-          <m.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.28, ease: LUXURY_EASE }}
-            className="font-sans font-light text-white/90 drop-shadow-[0_1px_12px_rgba(14,34,53,0.45)] text-[15px] sm:text-[18px] lg:text-[22px] mt-3.5 sm:mt-5 tracking-[0.01em]"
-          >
+          <p className="font-sans font-light text-white/90 drop-shadow-[0_1px_12px_rgba(14,34,53,0.45)] text-[15px] sm:text-[18px] lg:text-[22px] mt-3.5 sm:mt-5 tracking-[0.01em]">
             {subtitle}
-          </m.p>
+          </p>
         </div>
       </m.div>
     </section>

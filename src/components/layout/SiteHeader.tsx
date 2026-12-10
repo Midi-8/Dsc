@@ -25,7 +25,7 @@ export function SiteHeader({
         <Link
           href={`/${locale}`}
           prefetch={true}
-          aria-label="DSC Confecções - Início"
+          aria-label={pt ? "DSC Confecções — Início" : "DSC Confecções — Home"}
           className="pointer-events-auto relative flex items-center shrink-0 h-[62px] sm:h-[86px] md:h-[98px] lg:h-[128px]"
         >
           <Image
@@ -34,7 +34,7 @@ export function SiteHeader({
             width={220}
             height={206}
             sizes="(max-width: 640px) 100px, (max-width: 1024px) 160px, 220px"
-            priority
+            loading="eager"
             className="h-full w-auto object-contain"
           />
         </Link>
