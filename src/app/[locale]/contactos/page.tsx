@@ -1,6 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { headers } from "next/headers";
+import { DICTIONARY } from "@/i18n/dictionary";
+import { normalizeLocale } from "@/i18n/locales";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { ContactInteractive } from "@/components/contact/ContactInteractive";
 import { GoogleMapFacade } from "@/components/contact/GoogleMapFacade";
 import { PageIntro } from "@/components/ui/PageIntro";
@@ -12,13 +15,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = normalizeLocale((await params).locale);
   const pt = locale === "pt";
-  return {
+  return buildPageMetadata({
+    locale,
+    routePath: "/contactos",
     title: pt ? "Contactos - Fale Connosco" : "Contacts - Talk With Us",
     description: pt
       ? "Contactos oficiais da Domingos Silva & Cunha, Lda. (DSC) em Roriz, Santo Tirso. Telefone: +351 252 881 145 · Email: geral@dsc-texteis.com."
       : "Official contacts for Domingos Silva & Cunha, Lda. (DSC) in Roriz, Santo Tirso, Portugal. Phone: +351 252 881 145 · Email: geral@dsc-texteis.com.",
-    alternates: buildLocaleAlternates(locale, "/contactos"),
-  };
+  });
 }
 
 export default async function ContactosPage({
@@ -29,9 +33,20 @@ export default async function ContactosPage({
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const pt = locale === "pt";
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: DICTIONARY[locale].nav.contact, path: "/contactos" },
+  ]);
 
   return (
     <main className="bg-white">
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageIntro
         title={
           pt

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { COMPANY, COMPANY_LEGAL } from "@/data/company";
-import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { normalizeLocale } from "@/i18n/locales";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { DrawLine, FadeIn } from "@/components/ui/Reveal";
 import { PageIntro } from "@/components/ui/PageIntro";
 
@@ -12,13 +14,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = normalizeLocale((await params).locale);
   const pt = locale === "pt";
-  return {
+  return buildPageMetadata({
+    locale,
+    routePath: "/privacidade",
     title: pt ? "Política de Privacidade" : "Privacy Policy",
     description: pt
       ? "Política de Privacidade e tratamento de dados pessoais da Domingos Silva & Cunha, Lda. (DSC Têxteis) em conformidade com o RGPD."
       : "Privacy Policy and personal data processing practices of Domingos Silva & Cunha, Lda. (DSC Têxteis) under the GDPR.",
-    alternates: buildLocaleAlternates(locale, "/privacidade"),
-  };
+  });
 }
 
 export default async function PrivacidadePage({
@@ -29,6 +32,13 @@ export default async function PrivacidadePage({
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const pt = locale === "pt";
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    {
+      name: pt ? "Política de Privacidade" : "Privacy Policy",
+      path: "/privacidade",
+    },
+  ]);
 
   const sections = pt
     ? [
@@ -210,6 +220,13 @@ export default async function PrivacidadePage({
 
   return (
     <main className="bg-white">
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageIntro
         title={pt ? "Política de Privacidade" : "Privacy Policy"}
         subtitle={

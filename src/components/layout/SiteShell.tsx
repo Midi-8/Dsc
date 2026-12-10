@@ -108,6 +108,10 @@ export function SiteShell({
   const isFramed = menuOpen || closingFrame;
 
   useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  useEffect(() => {
     document.body.style.overflow = isFramed ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";

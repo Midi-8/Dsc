@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Navigation, i18n PT/EN, and Curtain Drawer", () => {
-  test("redirects root to /pt, switches language PT <-> EN, and handles drawer Esc & outside click", async ({
+  test("detects Accept-Language on /, switches language PT <-> EN, and handles drawer Esc & outside click", async ({
     page,
+    request,
   }) => {
     const cspViolations: string[] = [];
     page.on("console", (msg) => {
@@ -14,8 +15,31 @@ test.describe("Navigation, i18n PT/EN, and Curtain Drawer", () => {
       }
     });
 
-    await page.goto("/");
+    // Verify Accept-Language detection on / (en -> /en, pt -> /pt, fallback -> /pt)
+    const rootEn = await request.get("/", {
+      headers: { "accept-language": "en-US,en;q=0.9,pt;q=0.8" },
+      maxRedirects: 0,
+    });
+    expect([307, 308]).toContain(rootEn.status());
+    expect(rootEn.headers()["location"]).toMatch(/\/en$/);
+
+    const rootPt = await request.get("/", {
+      headers: { "accept-language": "pt-PT,pt;q=0.9,en;q=0.8" },
+      maxRedirects: 0,
+    });
+    expect([307, 308]).toContain(rootPt.status());
+    expect(rootPt.headers()["location"]).toMatch(/\/pt$/);
+
+    const rootFallback = await request.get("/", {
+      headers: { "accept-language": "fr-FR,fr;q=0.9" },
+      maxRedirects: 0,
+    });
+    expect([307, 308]).toContain(rootFallback.status());
+    expect(rootFallback.headers()["location"]).toMatch(/\/pt$/);
+
+    await page.goto("/pt");
     await expect(page).toHaveURL(/\/pt$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "pt");
     await expect(page.locator("h1")).toContainText(
       "Atoalhados feitos em Portugal."
     );
@@ -58,12 +82,14 @@ test.describe("Navigation, i18n PT/EN, and Curtain Drawer", () => {
     // Switch language via footer PT / EN link
     await page.locator("footer").getByRole("link", { name: "English" }).click();
     await expect(page).toHaveURL(/\/en$/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("h1")).toContainText(
       "Terry textiles made in Portugal."
     );
 
     // Navigate to core English routes
     await page.goto("/en/quem-somos");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator("h1")).toContainText(
       "Domingos Silva & Cunha, Lda."
     );

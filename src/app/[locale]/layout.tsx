@@ -19,6 +19,11 @@ const ORG_JSON_LD = {
   name: `${COMPANY.short} - ${COMPANY.name}`,
   alternateName: COMPANY.brand,
   url: SITE_URL,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/images/brand/dsc-confeccoes-logo-dark.webp`,
+  },
+  image: `${SITE_URL}/opengraph-image`,
   foundingDate: COMPANY.founded,
   address: {
     "@type": "PostalAddress",
@@ -27,6 +32,11 @@ const ORG_JSON_LD = {
     addressRegion: "Santo Tirso",
     postalCode: "4795-512",
     addressCountry: "PT",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: COMPANY.coordinates.lat,
+    longitude: COMPANY.coordinates.lng,
   },
   telephone: "+351-252-881-145",
   email: COMPANY.email,

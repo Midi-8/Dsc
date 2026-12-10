@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { ArrowRight } from "lucide-react";
 import { DICTIONARY } from "@/i18n/dictionary";
-import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { normalizeLocale } from "@/i18n/locales";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import { FadeIn, ImageReveal, MaskedLine } from "@/components/ui/Reveal";
 import { PageIntro } from "@/components/ui/PageIntro";
 
@@ -14,13 +16,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = normalizeLocale((await params).locale);
   const pt = locale === "pt";
-  return {
+  return buildPageMetadata({
+    locale,
+    routePath: "/servicos",
     title: pt ? "Serviços de Confeção Têxtil" : "Textile Confection Services",
     description: pt
       ? "A DSC presta serviços especializados de confeção dos artigos dos seus clientes, integrada na cadeia de valor com certificação ISO 9001."
       : "DSC provides specialized terry and home textile confection integrated directly into our clients' value chains under ISO 9001.",
-    alternates: buildLocaleAlternates(locale, "/servicos"),
-  };
+  });
 }
 
 export default async function ServicosPage({
@@ -32,9 +35,20 @@ export default async function ServicosPage({
   const locale = normalizeLocale(raw);
   const pt = locale === "pt";
   const t = DICTIONARY[locale].servicesSection;
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: DICTIONARY[locale].nav.services, path: "/servicos" },
+  ]);
 
   return (
     <main className="bg-white space-y-6 sm:space-y-8">
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageIntro
         title={pt ? "Serviços de confeção." : "Confection services."}
         subtitle={

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { headers } from "next/headers";
 import { DICTIONARY } from "@/i18n/dictionary";
-import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { normalizeLocale } from "@/i18n/locales";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import {
   DrawLine,
   FadeIn,
@@ -18,15 +20,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = normalizeLocale((await params).locale);
   const pt = locale === "pt";
-  return {
+  return buildPageMetadata({
+    locale,
+    routePath: "/quem-somos",
     title: pt
       ? "Quem Somos & Política da Qualidade"
       : "About Us & Quality Policy",
     description: pt
       ? "História da Domingos Silva & Cunha, Lda. (DSC): empresa familiar constituída em 2001 com experiência desde 1993 em Roriz, Santo Tirso, certificada ISO 9001."
       : "The story of Domingos Silva & Cunha, Lda. (DSC): family-owned terry textile manufacturer founded in 2001 with roots dating back to 1993. ISO 9001 certified.",
-    alternates: buildLocaleAlternates(locale, "/quem-somos"),
-  };
+  });
 }
 
 export default async function QuemSomosPage({
@@ -38,6 +41,10 @@ export default async function QuemSomosPage({
   const locale = normalizeLocale(raw);
   const pt = locale === "pt";
   const t = DICTIONARY[locale];
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: t.nav.about, path: "/quem-somos" },
+  ]);
 
   const milestones = [
     {
@@ -67,6 +74,13 @@ export default async function QuemSomosPage({
 
   return (
     <main className="bg-white space-y-6 sm:space-y-8">
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageIntro
         title="Domingos Silva & Cunha, Lda."
         subtitle={

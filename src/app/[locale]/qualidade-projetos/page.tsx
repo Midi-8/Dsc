@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { headers } from "next/headers";
 import { Award, ShieldCheck, Sun, Zap } from "lucide-react";
 import { FUNDED_PROJECTS } from "@/data/company";
-import { buildLocaleAlternates, normalizeLocale } from "@/i18n/locales";
+import { DICTIONARY } from "@/i18n/dictionary";
+import { normalizeLocale } from "@/i18n/locales";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import {
   FadeIn,
   ImageReveal,
@@ -17,13 +20,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = normalizeLocale((await params).locale);
   const pt = locale === "pt";
-  return {
+  return buildPageMetadata({
+    locale,
+    routePath: "/qualidade-projetos",
     title: pt ? "Certificações & Projetos" : "Certifications & Projects",
     description: pt
       ? "Certificação ISO 9001, descarbonização industrial (UPAC solar e frota elétrica) e projetos cofinanciados pela União Europeia na DSC."
       : "ISO 9001 certification, industrial decarbonization (solar UPAC and electric fleet), and EU co-funded projects at DSC.",
-    alternates: buildLocaleAlternates(locale, "/qualidade-projetos"),
-  };
+  });
 }
 
 export default async function QualidadeProjetosPage({
@@ -34,6 +38,10 @@ export default async function QualidadeProjetosPage({
   const { locale: raw } = await params;
   const locale = normalizeLocale(raw);
   const pt = locale === "pt";
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd(locale, [
+    { name: DICTIONARY[locale].nav.quality, path: "/qualidade-projetos" },
+  ]);
 
   const certifications = [
     {
@@ -88,6 +96,13 @@ export default async function QualidadeProjetosPage({
 
   return (
     <main className="bg-white space-y-6 sm:space-y-8">
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageIntro
         title={
           pt
